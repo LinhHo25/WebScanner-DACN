@@ -1,0 +1,33 @@
+@startuml architecture
+!include _style.puml
+!pragma layout smetana
+left to right direction
+
+rectangle "Tầng giao diện" as UI {
+  rectangle "CLI" as CLI
+  rectangle "Giao diện web\n(dự kiến)" as WEB
+}
+
+rectangle "Tầng lõi (Scanner Engine)" as CORE {
+  rectangle "Engine" as ENG
+  rectangle "Crawler" as CRW
+  rectangle "Plugin kiểm tra\n(headers, ...)" as PLG
+  rectangle "Điểm cắm xử lý sau" as HOOK
+}
+
+rectangle "Tầng lưu trữ\n(dự kiến)" as ST {
+  database "SQLite" as DB
+  rectangle "Báo cáo\nHTML / PDF" as RPT
+}
+
+rectangle "Website lab\n(DVWA, Juice Shop)" as LAB
+
+CLI --> ENG
+WEB --> ENG
+ENG --> CRW
+ENG --> PLG
+ENG --> HOOK
+CRW --> LAB : HTTP
+ENG --> DB
+ENG --> RPT
+@enduml
