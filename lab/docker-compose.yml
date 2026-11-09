@@ -1,0 +1,19 @@
+# Lab thử nghiệm - CHƯA KIỂM CHỨNG trên máy nhóm (máy chưa cài Docker khi viết file này).
+# Chạy:  docker compose up -d      Dừng:  docker compose down
+# Các cổng chỉ mở trên 127.0.0.1 để lab không bị truy cập từ mạng ngoài.
+# Hai ứng dụng này CỐ TÌNH có lỗ hổng - không được đưa lên Internet.
+
+services:
+  dvwa:
+    image: vulnerables/web-dvwa
+    container_name: lab-dvwa
+    ports:
+      - "127.0.0.1:8081:80"
+    restart: unless-stopped
+
+  juiceshop:
+    image: bkimminich/juice-shop
+    container_name: lab-juiceshop
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped

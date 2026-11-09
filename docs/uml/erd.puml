@@ -1,0 +1,55 @@
+@startuml erd
+!include _style.puml
+!pragma layout smetana
+hide circle
+skinparam linetype ortho
+
+entity "scans" as scans {
+  *id : INTEGER <<PK>>
+  --
+  *target : TEXT
+  *started_at : TEXT
+  finished_at : TEXT
+  *status : TEXT
+  *max_depth : INTEGER
+  *max_pages : INTEGER
+}
+
+entity "pages" as pages {
+  *id : INTEGER <<PK>>
+  --
+  *scan_id : INTEGER <<FK>>
+  *url : TEXT
+  *status_code : INTEGER
+  *depth : INTEGER
+  *content_type : TEXT
+}
+
+entity "forms" as forms {
+  *id : INTEGER <<PK>>
+  --
+  *page_id : INTEGER <<FK>>
+  *action : TEXT
+  *method : TEXT
+  *inputs : TEXT (JSON)
+}
+
+entity "findings" as findings {
+  *id : INTEGER <<PK>>
+  --
+  *scan_id : INTEGER <<FK>>
+  page_id : INTEGER <<FK>>
+  *type : TEXT
+  *url : TEXT
+  *param : TEXT
+  *severity : TEXT
+  *evidence : TEXT
+  *description : TEXT
+  *recommendation : TEXT
+}
+
+scans ||--o{ pages
+pages ||--o{ forms
+scans ||--o{ findings
+pages |o--o{ findings
+@enduml

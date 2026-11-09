@@ -1,0 +1,35 @@
+@startuml sequence
+!include _style.puml
+skinparam sequenceMessageAlign center
+actor "Người dùng" as U
+participant "CLI" as C
+participant "Engine" as E
+participant "Crawler" as CR
+participant "HttpClient" as H
+participant "Website lab" as W
+participant "Plugin kiểm tra" as K
+database "CSDL / Báo cáo" as D
+
+U -> C : python -m scanner <url>
+C -> C : kiểm tra phạm vi (is_lab_target)
+C -> E : scan(url)
+E -> CR : crawl(url)
+loop mỗi URL trong hàng đợi
+  CR -> H : get(url)
+  H -> W : HTTP GET
+  W --> H : phản hồi
+  H --> CR : Response
+  CR -> CR : trích xuất link, form
+end
+CR --> E : danh sách Page
+loop mỗi plugin
+  E -> K : run(target, pages)
+  K --> E : danh sách Finding
+end
+E -> E : hậu xử lý, sắp xếp
+E --> C : ScanResult
+C --> U : in trang, form, phát hiện
+opt tuần 7 (dự kiến)
+  C -> D : lưu lần quét, xuất báo cáo
+end
+@enduml

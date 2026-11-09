@@ -1,0 +1,101 @@
+@startuml class
+!include _style.puml
+!pragma layout smetana
+hide empty members
+
+enum Severity {
+  INFO
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+  +rank : int
+}
+
+class Finding {
+  +type : str
+  +url : str
+  +param : str
+  +severity : Severity
+  +evidence : str
+  +description : str
+  +recommendation : str
+  +to_dict() : dict
+}
+
+class FormInput {
+  +name : str
+  +type : str
+  +value : str
+}
+
+class Form {
+  +action : str
+  +method : str
+  +inputs : list[FormInput]
+}
+
+class Page {
+  +url : str
+  +status_code : int
+  +depth : int
+  +content_type : str
+  +headers : dict
+  +set_cookies : list[str]
+  +links : list[str]
+  +forms : list[Form]
+  +is_html : bool
+}
+
+class HttpClient {
+  +timeout : float
+  +delay : float
+  +request_count : int
+  +last_error : str
+  +get(url) : Response
+}
+
+class Crawler {
+  +max_depth : int
+  +max_pages : int
+  +crawl(start_url) : list[Page]
+}
+
+abstract class BaseCheck {
+  +name : str
+  {abstract} +run(target, pages) : list[Finding]
+}
+
+class SecurityHeadersCheck {
+  +run(target, pages) : list[Finding]
+}
+
+class Engine {
+  +checks : list[BaseCheck]
+  +postprocessors : list
+  +scan(target) : ScanResult
+}
+
+class ScanResult {
+  +target : str
+  +started_at : datetime
+  +finished_at : datetime
+  +pages : list[Page]
+  +findings : list[Finding]
+  +errors : list[str]
+}
+
+Finding --> Severity
+Page "1" *-- "0..*" Form
+Form "1" *-- "0..*" FormInput
+Crawler --> HttpClient : dùng
+Crawler ..> Page : tạo
+Engine *-- Crawler
+Engine o-- "1..*" BaseCheck
+Engine ..> ScanResult : trả về
+ScanResult o-- "0..*" Page
+ScanResult o-- "0..*" Finding
+BaseCheck <|-- SecurityHeadersCheck
+BaseCheck ..> Finding : tạo
+BaseCheck ..> Page : đọc
+@enduml

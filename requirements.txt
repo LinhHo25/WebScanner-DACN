@@ -1,0 +1,6 @@
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+# Chỉ để chạy kiểm thử
+pytest>=8.0
+# Sẽ thêm ở tuần 7: Flask, Jinja2

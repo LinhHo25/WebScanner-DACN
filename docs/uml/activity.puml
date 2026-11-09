@@ -1,0 +1,31 @@
+@startuml activity
+!include _style.puml
+start
+:Nhập URL mục tiêu và cấu hình quét;
+if (Mục tiêu là localhost / IP nội bộ?) then (không)
+  :Từ chối, báo lỗi;
+  stop
+else (có)
+endif
+:Đưa URL gốc vào hàng đợi (độ sâu 0);
+while (Hàng đợi còn URL và chưa đủ số trang tối đa?) is (còn)
+  :Lấy URL đầu hàng đợi;
+  :Gửi yêu cầu GET;
+  if (Có phản hồi và vẫn cùng origin?) then (có)
+    :Ghi lại trang (mã trạng thái, header, cookie);
+    if (Là trang HTML?) then (có)
+      :Trích xuất link và form;
+    endif
+    if (Độ sâu < độ sâu tối đa?) then (có)
+      :Thêm link mới, cùng origin, không phải\nlogout hoặc tài nguyên tĩnh vào hàng đợi;
+    endif
+  else (không)
+    :Bỏ qua URL này;
+  endif
+endwhile (hết)
+:Chạy lần lượt từng plugin kiểm tra\ntrên danh sách trang;
+:Hậu xử lý danh sách Finding\n(điểm cắm dành cho AI);
+:Sắp xếp theo mức độ nghiêm trọng;
+:In kết quả / lưu CSDL / xuất báo cáo;
+stop
+@enduml
