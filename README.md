@@ -12,7 +12,7 @@ GVHD: ThS. Đặng Văn Thành Nhân.
 Quét website của người khác khi chưa được phép là vi phạm pháp luật. Chương trình từ chối
 mục tiêu có địa chỉ công cộng (xem `scanner/scope.py`), nhưng trách nhiệm vẫn thuộc người dùng.
 
-## Trạng thái (cuối tuần 4 -> đầu tuần 5)
+## Trạng thái (cuối tuần 5)
 
 | Thành phần | Trạng thái |
 |---|---|
@@ -21,10 +21,10 @@ mục tiêu có địa chỉ công cộng (xem `scanner/scope.py`), nhưng trác
 | Crawler BFS cùng origin, lấy link + form | xong |
 | Khung plugin `BaseCheck`, `Engine`, điểm cắm xử lý sau (cho AI nếu quyết định làm) | xong |
 | Plugin header bảo mật + cờ cookie | xong |
-| CLI | **bản xem trước** (`python -m scanner <url>`), CLI đầy đủ làm ở tuần 5 |
+| CLI đầy đủ (`scan`, `history`, `show`, `checks`, xuất JSON) | xong |
+| Lưu CSDL SQLite (`ScanStore`, `db/schema.sql`) | xong |
 | SQL Injection, XSS, lộ file/thư mục | chưa làm (tuần 6) |
-| Web UI Flask, xuất báo cáo | chưa làm (tuần 7) |
-| Lưu CSDL SQLite | mới có lược đồ `db/schema.sql`, chưa có mã ghi dữ liệu |
+| Web UI Flask, xuất báo cáo HTML/PDF | chưa làm (tuần 7) |
 | Lab Docker | có file cấu hình, **chưa kiểm chứng** (chưa cài Docker) |
 
 ## Cài đặt và chạy
@@ -38,11 +38,45 @@ python -m venv .venv
 pip install -r requirements.txt
 
 # Chạy thử trên máy chủ cục bộ
-python -X utf8 -m scanner http://localhost:8081/ --max-depth 2 --max-pages 50
+python -X utf8 -m scanner scan http://localhost:8081/ --max-depth 2 --max-pages 50
 ```
 
-Tùy chọn: `--delay <giây>` (nghỉ giữa các request), `--timeout`, `--cookie "PHPSESSID=...; security=low"`,
-`-v` (log từng request). Chi tiết dựng lab: [`lab/HUONG_DAN_LAB.md`](lab/HUONG_DAN_LAB.md).
+Chi tiết dựng lab: [`lab/HUONG_DAN_LAB.md`](lab/HUONG_DAN_LAB.md).
+
+## Các lệnh CLI
+
+| Lệnh | Chức năng |
+|---|---|
+| `python -m scanner scan <url>` | quét một mục tiêu, in kết quả và lưu vào SQLite |
+| `python -m scanner history` | liệt kê các lần quét đã lưu (`--limit`, `--db`) |
+| `python -m scanner show <id>` | xem lại chi tiết một lần quét (`--format text\|json`, `--db`) |
+| `python -m scanner checks` | liệt kê các plugin kiểm tra hiện có |
+
+Gõ tắt `python -m scanner <url>` tương đương `scan <url>`.
+
+Tùy chọn của `scan`:
+
+| Tùy chọn | Ý nghĩa |
+|---|---|
+| `--max-depth N` | độ sâu crawl tối đa (mặc định 2) |
+| `--max-pages N` | số trang tối đa (mặc định 50) |
+| `--delay <giây>` | nghỉ giữa hai request |
+| `--timeout <giây>` | timeout mỗi request |
+| `--cookie "PHPSESSID=...; security=low"` | cookie phiên (để quét sau khi đăng nhập lab) |
+| `--checks a,b` | chỉ chạy các plugin được liệt kê (xem `checks`) |
+| `--format text\|json` | định dạng kết quả (mặc định `text`) |
+| `-o, --output <file>` | ghi kết quả ra file thay vì màn hình |
+| `--db <file>` | file SQLite lưu lịch sử (mặc định `scanner.db`) |
+| `--no-save` | không lưu lần quét vào CSDL |
+| `-v, --verbose` | in log từng request |
+
+Ví dụ:
+
+```powershell
+python -X utf8 -m scanner scan http://localhost:8081/ --format json -o ketqua.json
+python -X utf8 -m scanner history
+python -X utf8 -m scanner show 1
+```
 
 ## Kiểm thử
 
@@ -62,8 +96,10 @@ scanner/
   engine.py        crawler -> plugin -> Finding (+ điểm cắm postprocessors)
   checks/base.py   BaseCheck (giao diện plugin)
   checks/headers.py  header bảo mật + cờ cookie   (Linh)
-  __main__.py      CLI bản xem trước
-db/schema.sql      SQLite: scans, pages, forms, findings
+  cli.py           CLI: scan / history / show / checks, xuất text/JSON
+  storage.py       ScanStore: lưu và đọc lịch sử quét bằng SQLite
+  __main__.py      điểm vào `python -m scanner`, gọi cli
+db/schema.sql      SQLite: scans, pages, forms, findings (do ScanStore dùng)
 lab/               docker-compose + hướng dẫn dựng lab
 docs/uml/          nguồn PlantUML và ảnh PNG
 tests/             pytest
