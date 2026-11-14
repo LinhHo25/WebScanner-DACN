@@ -99,7 +99,7 @@ def test_cli_refuses_public_target(capsys):
 
 
 def test_cli_prints_pages_forms_and_findings(lab_server, capsys):
-    assert main([lab_server + "/", "--max-depth", "1", "--timeout", "3"]) == 0
+    assert main([lab_server + "/", "--max-depth", "1", "--timeout", "3", "--no-save"]) == 0
     out = capsys.readouterr().out
     assert "== Trang đã crawl (4) ==" in out
     assert "== Form (3) ==" in out
@@ -108,7 +108,7 @@ def test_cli_prints_pages_forms_and_findings(lab_server, capsys):
 
 
 def test_cli_exit_code_1_when_nothing_crawled(capsys):
-    assert main(["http://127.0.0.1:1/", "--timeout", "1"]) == 1
+    assert main(["http://127.0.0.1:1/", "--timeout", "1", "--no-save"]) == 1
 
 
 def test_print_result_writes_to_given_stream(lab_server):
