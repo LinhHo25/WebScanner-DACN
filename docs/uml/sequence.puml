@@ -8,9 +8,9 @@ participant "Crawler" as CR
 participant "HttpClient" as H
 participant "Website lab" as W
 participant "Plugin kiểm tra" as K
-database "CSDL / Báo cáo" as D
+database "ScanStore\n(SQLite)" as D
 
-U -> C : python -m scanner <url>
+U -> C : python -m scanner scan <url>
 C -> C : kiểm tra phạm vi (is_lab_target)
 C -> E : scan(url)
 E -> CR : crawl(url)
@@ -28,8 +28,9 @@ loop mỗi plugin
 end
 E -> E : hậu xử lý, sắp xếp
 E --> C : ScanResult
-C --> U : in trang, form, phát hiện
-opt tuần 7 (dự kiến)
-  C -> D : lưu lần quét, xuất báo cáo
+C --> U : in kết quả (text / JSON)
+opt không có --no-save
+  C -> D : save(result)
+  D --> C : scan_id
 end
 @enduml

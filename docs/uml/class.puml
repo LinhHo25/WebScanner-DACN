@@ -85,6 +85,13 @@ class ScanResult {
   +errors : list[str]
 }
 
+class ScanStore {
+  +path : str
+  +save(result, max_depth, max_pages) : int
+  +list_scans(limit) : list[dict]
+  +get_scan(scan_id) : dict
+}
+
 Finding --> Severity
 Page "1" *-- "0..*" Form
 Form "1" *-- "0..*" FormInput
@@ -93,6 +100,7 @@ Crawler ..> Page : tạo
 Engine *-- Crawler
 Engine o-- "1..*" BaseCheck
 Engine ..> ScanResult : trả về
+ScanStore ..> ScanResult : lưu
 ScanResult o-- "0..*" Page
 ScanResult o-- "0..*" Finding
 BaseCheck <|-- SecurityHeadersCheck

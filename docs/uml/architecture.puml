@@ -15,9 +15,9 @@ rectangle "Tầng lõi (Scanner Engine)" as CORE {
   rectangle "Điểm cắm xử lý sau" as HOOK
 }
 
-rectangle "Tầng lưu trữ\n(dự kiến)" as ST {
-  database "SQLite" as DB
-  rectangle "Báo cáo\nHTML / PDF" as RPT
+rectangle "Tầng lưu trữ" as ST {
+  database "SQLite\n(ScanStore)" as DB
+  rectangle "Báo cáo HTML / PDF\n(dự kiến)" as RPT
 }
 
 rectangle "Website lab\n(DVWA, Juice Shop)" as LAB
@@ -28,6 +28,7 @@ ENG --> CRW
 ENG --> PLG
 ENG --> HOOK
 CRW --> LAB : HTTP
-ENG --> DB
-ENG --> RPT
+CLI --> DB : lưu / đọc lịch sử
+WEB --> DB
+CLI --> RPT
 @enduml

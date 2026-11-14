@@ -5,5 +5,5 @@ $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $jar = Join-Path $root "tools\plantuml.jar"
 if (-not (Test-Path $jar)) { throw "Thiếu $jar - hãy tải plantuml.jar về thư mục tools." }
 Get-ChildItem $PSScriptRoot -Filter *.puml | Where-Object { $_.Name -notlike "_*" } | ForEach-Object {
-    java -Dfile.encoding=UTF-8 -jar $jar -charset UTF-8 -tpng $_.FullName
+    java "-Dfile.encoding=UTF-8" -jar $jar -charset UTF-8 -tpng $_.FullName
 }
