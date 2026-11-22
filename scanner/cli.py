@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 from . import USER_AGENT, __version__
-from .checks import AVAILABLE_CHECKS, checks_by_name, default_checks
+from .checks import AVAILABLE_CHECKS, ActiveCheck, checks_by_name, default_checks
 from .engine import Engine, ScanResult
 from .http_client import HttpClient
 from .scope import is_lab_target
@@ -42,6 +42,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--max-pages", type=int, default=50, help="số trang tối đa (mặc định 50)")
     s.add_argument("--delay", type=float, default=0.0, help="giây nghỉ giữa hai request")
     s.add_argument("--timeout", type=float, default=10.0, help="timeout mỗi request (giây)")
+    s.add_argument("--max-requests", type=int, default=400,
+                   help="số request tối đa cho MỖI plugin chủ động (sqli, xss, exposed_files; mặc định 400)")
     s.add_argument("--cookie", help='cookie phiên, ví dụ "PHPSESSID=abc; security=low"')
     s.add_argument("--checks", help=f"plugin cần chạy, cách nhau bởi dấu phẩy (có: {', '.join(AVAILABLE_CHECKS)})")
     s.add_argument("--format", choices=["text", "json"], default="text", help="định dạng kết quả")
@@ -158,6 +160,10 @@ def cmd_scan(args) -> int:
     except ValueError as exc:
         print(f"Lỗi: {exc}", file=sys.stderr)
         return 2
+
+    for check in checks:
+        if isinstance(check, ActiveCheck):
+            check.max_requests = args.max_requests
 
     headers = {"Cookie": args.cookie} if args.cookie else None
     client = HttpClient(timeout=args.timeout, delay=args.delay, headers=headers)

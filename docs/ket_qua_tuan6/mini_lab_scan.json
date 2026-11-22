@@ -1,0 +1,500 @@
+{
+  "target": "http://127.0.0.1:8000/",
+  "started_at": "2026-11-22T20:57:12",
+  "finished_at": "2026-11-22T20:57:14",
+  "pages": [
+    {
+      "url": "http://127.0.0.1:8000/",
+      "status_code": 200,
+      "depth": 0,
+      "content_type": "text/html; charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/search",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "q",
+              "type": "text",
+              "value": "ao"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8000/search?q=ao",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html; charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/search?q=ao",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "q",
+              "type": "text",
+              "value": "ao"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8000/item?id=1",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html; charset=utf-8",
+      "forms": []
+    },
+    {
+      "url": "http://127.0.0.1:8000/safe?id=1",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html; charset=utf-8",
+      "forms": []
+    },
+    {
+      "url": "http://127.0.0.1:8000/xss?q=hello",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html; charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/xss?q=hello",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "q",
+              "type": "text",
+              "value": "hello"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8000/echo?msg=hello",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html; charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/echo?msg=hello",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "msg",
+              "type": "text",
+              "value": "hello"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8000/guestbook",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html; charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8000/guestbook",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "name",
+              "type": "text",
+              "value": ""
+            },
+            {
+              "name": "message",
+              "type": "textarea",
+              "value": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8000/files/",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html; charset=utf-8",
+      "forms": []
+    }
+  ],
+  "findings": [
+    {
+      "type": "exposed-file",
+      "url": "http://127.0.0.1:8000/.env",
+      "param": ".env",
+      "severity": "HIGH",
+      "evidence": "HTTP 200, nội dung khớp chữ ký của .env: 'APP_ENV=lab DB_PASSWORD=mat_khau_gia_cho_lab SECRET_KEY=khoa-bi-mat-gia'",
+      "description": "File biến môi trường bị lộ, thường chứa mật khẩu CSDL và khóa bí mật.",
+      "recommendation": "Xóa file khỏi thư mục web hoặc chặn truy cập ở cấp máy chủ (deny ... / location ~ /\\.); không đặt bản sao lưu, file cấu hình và thư mục điều khiển phiên bản trong webroot."
+    },
+    {
+      "type": "exposed-file",
+      "url": "http://127.0.0.1:8000/.git/HEAD",
+      "param": ".git/HEAD",
+      "severity": "HIGH",
+      "evidence": "HTTP 200, nội dung khớp chữ ký của .git/HEAD: 'ref: refs/heads/main'",
+      "description": "Kho Git bị lộ: có thể tải lại toàn bộ mã nguồn và lịch sử commit.",
+      "recommendation": "Xóa file khỏi thư mục web hoặc chặn truy cập ở cấp máy chủ (deny ... / location ~ /\\.); không đặt bản sao lưu, file cấu hình và thư mục điều khiển phiên bản trong webroot."
+    },
+    {
+      "type": "exposed-file",
+      "url": "http://127.0.0.1:8000/.git/config",
+      "param": ".git/config",
+      "severity": "HIGH",
+      "evidence": "HTTP 200, nội dung khớp chữ ký của .git/config: '[core] repositoryformatversion = 0 [remote \"origin\"] url = https://example.inv'",
+      "description": "Cấu hình Git bị lộ (có thể chứa URL remote, thông tin xác thực).",
+      "recommendation": "Xóa file khỏi thư mục web hoặc chặn truy cập ở cấp máy chủ (deny ... / location ~ /\\.); không đặt bản sao lưu, file cấu hình và thư mục điều khiển phiên bản trong webroot."
+    },
+    {
+      "type": "sql-injection",
+      "url": "http://127.0.0.1:8000/item",
+      "param": "id",
+      "severity": "HIGH",
+      "evidence": "GET | Cặp payload: '1 AND 1=1' (đúng) / '1 AND 1=2' (sai) | độ giống đúng-gốc = 1.00, đúng-sai = 0.84",
+      "description": "Phát hiện SQL Injection dựa trên so sánh đúng/sai (ngữ cảnh số): điều kiện đúng cho trang giống bình thường, điều kiện sai cho trang khác hẳn, lặp lại với hai cặp payload.",
+      "recommendation": "Dùng câu lệnh tham số hóa (prepared statement / parameterized query) hoặc ORM thay vì nối chuỗi vào câu SQL; kiểm tra kiểu và độ dài dữ liệu đầu vào; cấp cho tài khoản CSDL quyền tối thiểu; không hiển thị thông báo lỗi CSDL cho người dùng."
+    },
+    {
+      "type": "sql-injection",
+      "url": "http://127.0.0.1:8000/search",
+      "param": "q",
+      "severity": "HIGH",
+      "evidence": "GET | Payload: \"ao'\" | Lỗi SQLite: m</h1> <p>Lỗi CSDL: sqlite3.OperationalError: unrecognized token: &quot;&#x27;&quot;</p> <hr><p><a href=",
+      "description": "Phát hiện SQL Injection dựa trên lỗi (SQLite): chèn ký tự \"'\" vào tham số làm CSDL trả về thông báo lỗi cú pháp.",
+      "recommendation": "Dùng câu lệnh tham số hóa (prepared statement / parameterized query) hoặc ORM thay vì nối chuỗi vào câu SQL; kiểm tra kiểu và độ dài dữ liệu đầu vào; cấp cho tài khoản CSDL quyền tối thiểu; không hiển thị thông báo lỗi CSDL cho người dùng."
+    },
+    {
+      "type": "xss-stored",
+      "url": "http://127.0.0.1:8000/guestbook",
+      "param": "name, message",
+      "severity": "HIGH",
+      "evidence": "POST | Payload: xs5fc960d2'\"<zzxs5fc960d2> | Sau khi gửi form, tải lại http://127.0.0.1:8000/guestbook vẫn thấy marker không mã hóa (ngữ cảnh thẻ HTML): >: test\" AND \"1\"=\"2</li><li><b>xs5fc960d2'\"<zzxs5fc960d2></b>: xs5fc960d2'\"<zzxs5fc960d2></li></ul><form action=\"/guestb",
+      "description": "Dữ liệu người dùng gửi qua form được lưu và xuất ra trang mà không mã hóa HTML, mọi người xem trang đều bị ảnh hưởng (XSS lưu trữ).",
+      "recommendation": "Mã hóa dữ liệu khi xuất ra HTML theo ngữ cảnh (HTML body, thuộc tính, JavaScript, URL) bằng thư viện của framework; kiểm tra và lọc dữ liệu đầu vào; thêm header Content-Security-Policy để hạn chế script chạy trái phép; đặt cờ HttpOnly cho cookie phiên."
+    },
+    {
+      "type": "directory-listing",
+      "url": "http://127.0.0.1:8000/files/",
+      "param": "",
+      "severity": "MEDIUM",
+      "evidence": "HTTP 200, nội dung chứa: '<title>Index of /'",
+      "description": "Máy chủ liệt kê nội dung thư mục, kẻ tấn công thấy được file không được liên kết.",
+      "recommendation": "Tắt directory listing (Apache: Options -Indexes; Nginx: autoindex off) và thêm file index."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/echo?msg=hello",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/echo?msg=hello",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/files/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/files/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/guestbook",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/guestbook",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/item?id=1",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/item?id=1",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/safe?id=1",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/safe?id=1",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/search?q=ao",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/search?q=ao",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/xss?q=hello",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/xss?q=hello",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "xss-reflected",
+      "url": "http://127.0.0.1:8000/xss",
+      "param": "q",
+      "severity": "MEDIUM",
+      "evidence": "GET | Payload: xs77ff7400'\"<zzxs77ff7400> | Phản chiếu không mã hóa (ngữ cảnh thẻ HTML): d=\"get\"><input name=\"q\" value=\"xs77ff7400'\"<zzxs77ff7400>\"></form><p>Kết quả cho: xs77ff7400'\"<zzxs77ff7400></p> <hr><p>",
+      "description": "Giá trị của tham số được phản chiếu trong trang mà không mã hóa HTML, kẻ tấn công có thể chèn thẻ/script vào trang nạn nhân (XSS phản chiếu).",
+      "recommendation": "Mã hóa dữ liệu khi xuất ra HTML theo ngữ cảnh (HTML body, thuộc tính, JavaScript, URL) bằng thư viện của framework; kiểm tra và lọc dữ liệu đầu vào; thêm header Content-Security-Policy để hạn chế script chạy trái phép; đặt cờ HttpOnly cho cookie phiên."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/echo?msg=hello",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/echo?msg=hello",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/files/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/files/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/guestbook",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/guestbook",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/item?id=1",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/item?id=1",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/safe?id=1",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/safe?id=1",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/search?q=ao",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/search?q=ao",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/xss?q=hello",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8000/xss?q=hello",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "robots-txt",
+      "url": "http://127.0.0.1:8000/robots.txt",
+      "param": "",
+      "severity": "INFO",
+      "evidence": "3 dòng Disallow: /admin/, /backup/, /private/",
+      "description": "robots.txt công khai; các đường dẫn Disallow cho kẻ tấn công biết nơi cần dò. Đường dẫn có vẻ nhạy cảm: /admin/, /backup/, /private/.",
+      "recommendation": "Không dùng robots.txt để giấu tài nguyên nhạy cảm; bảo vệ chúng bằng xác thực."
+    }
+  ],
+  "errors": []
+}

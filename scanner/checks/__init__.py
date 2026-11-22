@@ -1,15 +1,21 @@
 """Đăng ký các plugin kiểm tra.
 
-Tuần 6–7 sẽ thêm: sqli (SQL Injection), xss, exposed_files (lộ file/thư mục nhạy cảm).
+Gồm: headers (thụ động), sqli, xss, exposed_files (chủ động, kế thừa ActiveCheck).
 Plugin mới chỉ cần thêm vào AVAILABLE_CHECKS là CLI và Web UI đều dùng được.
 """
 
-from .base import BaseCheck
+from .base import ActiveCheck, BaseCheck
+from .exposed_files import ExposedFilesCheck
 from .headers import SecurityHeadersCheck
+from .sqli import SqlInjectionCheck
+from .xss import XssCheck
 
 # tên ngắn -> lớp plugin (tên dùng cho tùy chọn --checks của CLI)
 AVAILABLE_CHECKS: dict[str, type[BaseCheck]] = {
     SecurityHeadersCheck.name: SecurityHeadersCheck,
+    SqlInjectionCheck.name: SqlInjectionCheck,
+    XssCheck.name: XssCheck,
+    ExposedFilesCheck.name: ExposedFilesCheck,
 }
 
 
@@ -27,4 +33,7 @@ def checks_by_name(names: list[str]) -> list[BaseCheck]:
     return [AVAILABLE_CHECKS[n]() for n in names]
 
 
-__all__ = ["AVAILABLE_CHECKS", "BaseCheck", "SecurityHeadersCheck", "checks_by_name", "default_checks"]
+__all__ = [
+    "AVAILABLE_CHECKS", "ActiveCheck", "BaseCheck", "ExposedFilesCheck", "SecurityHeadersCheck",
+    "SqlInjectionCheck", "XssCheck", "checks_by_name", "default_checks",
+]

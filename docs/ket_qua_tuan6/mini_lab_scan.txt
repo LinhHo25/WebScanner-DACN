@@ -1,0 +1,110 @@
+Mục tiêu: http://127.0.0.1:8000/
+Thời gian: 1.5s
+
+== Trang đã crawl (8) ==
+  [200] depth=0 http://127.0.0.1:8000/  (link: 8, form: 1)
+  [200] depth=1 http://127.0.0.1:8000/search?q=ao  (link: 1, form: 1)
+  [200] depth=1 http://127.0.0.1:8000/item?id=1  (link: 1, form: 0)
+  [200] depth=1 http://127.0.0.1:8000/safe?id=1  (link: 1, form: 0)
+  [200] depth=1 http://127.0.0.1:8000/xss?q=hello  (link: 1, form: 1)
+  [200] depth=1 http://127.0.0.1:8000/echo?msg=hello  (link: 1, form: 1)
+  [200] depth=1 http://127.0.0.1:8000/guestbook  (link: 1, form: 1)
+  [200] depth=1 http://127.0.0.1:8000/files/  (link: 0, form: 0)
+
+== Form (5) ==
+  GET http://127.0.0.1:8000/search  <- http://127.0.0.1:8000/
+      ô nhập: q:text
+  GET http://127.0.0.1:8000/search?q=ao  <- http://127.0.0.1:8000/search?q=ao
+      ô nhập: q:text
+  GET http://127.0.0.1:8000/xss?q=hello  <- http://127.0.0.1:8000/xss?q=hello
+      ô nhập: q:text
+  GET http://127.0.0.1:8000/echo?msg=hello  <- http://127.0.0.1:8000/echo?msg=hello
+      ô nhập: msg:text
+  POST http://127.0.0.1:8000/guestbook  <- http://127.0.0.1:8000/guestbook
+      ô nhập: name:text, message:textarea
+
+== Phát hiện (41) ==
+  [HIGH] exposed-file | .env | http://127.0.0.1:8000/.env
+      File biến môi trường bị lộ, thường chứa mật khẩu CSDL và khóa bí mật.
+  [HIGH] exposed-file | .git/HEAD | http://127.0.0.1:8000/.git/HEAD
+      Kho Git bị lộ: có thể tải lại toàn bộ mã nguồn và lịch sử commit.
+  [HIGH] exposed-file | .git/config | http://127.0.0.1:8000/.git/config
+      Cấu hình Git bị lộ (có thể chứa URL remote, thông tin xác thực).
+  [HIGH] sql-injection | id | http://127.0.0.1:8000/item
+      Phát hiện SQL Injection dựa trên so sánh đúng/sai (ngữ cảnh số): điều kiện đúng cho trang giống bình thường, điều kiện sai cho trang khác hẳn, lặp lại với hai cặp payload.
+  [HIGH] sql-injection | q | http://127.0.0.1:8000/search
+      Phát hiện SQL Injection dựa trên lỗi (SQLite): chèn ký tự "'" vào tham số làm CSDL trả về thông báo lỗi cú pháp.
+  [HIGH] xss-stored | name, message | http://127.0.0.1:8000/guestbook
+      Dữ liệu người dùng gửi qua form được lưu và xuất ra trang mà không mã hóa HTML, mọi người xem trang đều bị ảnh hưởng (XSS lưu trữ).
+  [MEDIUM] directory-listing |  | http://127.0.0.1:8000/files/
+      Máy chủ liệt kê nội dung thư mục, kẻ tấn công thấy được file không được liên kết.
+  [MEDIUM] missing-security-header | Content-Security-Policy | http://127.0.0.1:8000/
+      Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.
+  [MEDIUM] missing-security-header | X-Frame-Options | http://127.0.0.1:8000/
+      Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.
+  [MEDIUM] missing-security-header | Content-Security-Policy | http://127.0.0.1:8000/echo?msg=hello
+      Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.
+  [MEDIUM] missing-security-header | X-Frame-Options | http://127.0.0.1:8000/echo?msg=hello
+      Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.
+  [MEDIUM] missing-security-header | Content-Security-Policy | http://127.0.0.1:8000/files/
+      Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.
+  [MEDIUM] missing-security-header | X-Frame-Options | http://127.0.0.1:8000/files/
+      Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.
+  [MEDIUM] missing-security-header | Content-Security-Policy | http://127.0.0.1:8000/guestbook
+      Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.
+  [MEDIUM] missing-security-header | X-Frame-Options | http://127.0.0.1:8000/guestbook
+      Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.
+  [MEDIUM] missing-security-header | Content-Security-Policy | http://127.0.0.1:8000/item?id=1
+      Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.
+  [MEDIUM] missing-security-header | X-Frame-Options | http://127.0.0.1:8000/item?id=1
+      Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.
+  [MEDIUM] missing-security-header | Content-Security-Policy | http://127.0.0.1:8000/safe?id=1
+      Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.
+  [MEDIUM] missing-security-header | X-Frame-Options | http://127.0.0.1:8000/safe?id=1
+      Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.
+  [MEDIUM] missing-security-header | Content-Security-Policy | http://127.0.0.1:8000/search?q=ao
+      Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.
+  [MEDIUM] missing-security-header | X-Frame-Options | http://127.0.0.1:8000/search?q=ao
+      Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.
+  [MEDIUM] missing-security-header | Content-Security-Policy | http://127.0.0.1:8000/xss?q=hello
+      Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.
+  [MEDIUM] missing-security-header | X-Frame-Options | http://127.0.0.1:8000/xss?q=hello
+      Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.
+  [MEDIUM] xss-reflected | q | http://127.0.0.1:8000/xss
+      Giá trị của tham số được phản chiếu trong trang mà không mã hóa HTML, kẻ tấn công có thể chèn thẻ/script vào trang nạn nhân (XSS phản chiếu).
+  [LOW] missing-security-header | Referrer-Policy | http://127.0.0.1:8000/
+      Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.
+  [LOW] missing-security-header | X-Content-Type-Options | http://127.0.0.1:8000/
+      Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).
+  [LOW] missing-security-header | Referrer-Policy | http://127.0.0.1:8000/echo?msg=hello
+      Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.
+  [LOW] missing-security-header | X-Content-Type-Options | http://127.0.0.1:8000/echo?msg=hello
+      Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).
+  [LOW] missing-security-header | Referrer-Policy | http://127.0.0.1:8000/files/
+      Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.
+  [LOW] missing-security-header | X-Content-Type-Options | http://127.0.0.1:8000/files/
+      Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).
+  [LOW] missing-security-header | Referrer-Policy | http://127.0.0.1:8000/guestbook
+      Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.
+  [LOW] missing-security-header | X-Content-Type-Options | http://127.0.0.1:8000/guestbook
+      Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).
+  [LOW] missing-security-header | Referrer-Policy | http://127.0.0.1:8000/item?id=1
+      Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.
+  [LOW] missing-security-header | X-Content-Type-Options | http://127.0.0.1:8000/item?id=1
+      Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).
+  [LOW] missing-security-header | Referrer-Policy | http://127.0.0.1:8000/safe?id=1
+      Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.
+  [LOW] missing-security-header | X-Content-Type-Options | http://127.0.0.1:8000/safe?id=1
+      Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).
+  [LOW] missing-security-header | Referrer-Policy | http://127.0.0.1:8000/search?q=ao
+      Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.
+  [LOW] missing-security-header | X-Content-Type-Options | http://127.0.0.1:8000/search?q=ao
+      Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).
+  [LOW] missing-security-header | Referrer-Policy | http://127.0.0.1:8000/xss?q=hello
+      Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.
+  [LOW] missing-security-header | X-Content-Type-Options | http://127.0.0.1:8000/xss?q=hello
+      Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).
+  [INFO] robots-txt |  | http://127.0.0.1:8000/robots.txt
+      robots.txt công khai; các đường dẫn Disallow cho kẻ tấn công biết nơi cần dò. Đường dẫn có vẻ nhạy cảm: /admin/, /backup/, /private/.
+
+Tổng hợp theo mức độ: HIGH: 6, MEDIUM: 18, LOW: 16, INFO: 1

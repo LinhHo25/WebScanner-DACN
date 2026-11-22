@@ -106,3 +106,34 @@ def _reset_hits():
     LabHandler.hits.clear()
     LabHandler.user_agents.clear()
     yield
+
+
+# ---------- mini lab (lab/mini_lab.py) chạy trong thread ----------
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lab"))
+
+
+def _serve(soft404: bool):
+    import mini_lab
+
+    server = mini_lab.create_server(0, soft404=soft404)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server, f"http://127.0.0.1:{server.server_address[1]}"
+
+
+@pytest.fixture(scope="session")
+def mini_lab_url():
+    server, url = _serve(False)
+    yield url
+    server.shutdown()
+    server.server_close()
+
+
+@pytest.fixture(scope="session")
+def mini_lab_soft404_url():
+    server, url = _serve(True)
+    yield url
+    server.shutdown()
+    server.server_close()

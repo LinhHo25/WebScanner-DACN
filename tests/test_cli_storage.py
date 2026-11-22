@@ -99,7 +99,7 @@ def test_checks_by_name():
     assert [c.name for c in checks_by_name(["headers"])] == ["headers"]
     assert "headers" in AVAILABLE_CHECKS
     with pytest.raises(ValueError):
-        checks_by_name(["sqli"])
+        checks_by_name(["khong_ton_tai"])
 
 
 def test_cli_shortcut_url_without_subcommand(lab_server, capsys):
