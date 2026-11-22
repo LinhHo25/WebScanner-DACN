@@ -41,16 +41,36 @@ class HttpClient:
             if wait > 0:
                 time.sleep(wait)
 
-    def get(self, url: str) -> requests.Response | None:
-        """GET một URL; trả về None nếu lỗi mạng/timeout (lý do nằm trong last_error)."""
+    def request(
+        self,
+        method: str,
+        url: str,
+        params: dict[str, str] | None = None,
+        data: dict[str, str] | None = None,
+    ) -> requests.Response | None:
+        """Gửi một request; trả về None nếu lỗi mạng/timeout (lý do nằm trong last_error).
+
+        params: query string (GET); data: thân form x-www-form-urlencoded (POST).
+        """
+        method = method.upper()
         self._throttle()
         try:
-            resp = self.session.get(url, timeout=self.timeout, allow_redirects=True)
+            resp = self.session.request(
+                method, url, params=params, data=data, timeout=self.timeout, allow_redirects=True
+            )
         except requests.RequestException as exc:
             self.last_error = f"{type(exc).__name__}: {exc}"
-            log.warning("GET %s thất bại: %s", url, self.last_error)
+            log.warning("%s %s thất bại: %s", method, url, self.last_error)
             return None
         finally:
             self._last_request_at = time.monotonic()
             self.request_count += 1
         return resp
+
+    def get(self, url: str, params: dict[str, str] | None = None) -> requests.Response | None:
+        """GET một URL (xem `request`)."""
+        return self.request("GET", url, params=params)
+
+    def post(self, url: str, data: dict[str, str] | None = None) -> requests.Response | None:
+        """POST form tới một URL (xem `request`)."""
+        return self.request("POST", url, data=data)

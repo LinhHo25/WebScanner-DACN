@@ -57,6 +57,7 @@ class Engine:
         findings: list[Finding] = []
         for check in self.checks:
             try:
+                check.bind(self.client)  # plugin chủ động dùng chung HttpClient (throttle, đếm request)
                 findings += check.run(target, pages)
             except Exception as exc:  # một plugin lỗi không được làm hỏng cả lần quét
                 log.exception("Plugin %s lỗi", check.name)
