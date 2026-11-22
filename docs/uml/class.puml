@@ -52,7 +52,9 @@ class HttpClient {
   +delay : float
   +request_count : int
   +last_error : str
-  +get(url) : Response
+  +request(method, url, params, data) : Response
+  +get(url, params) : Response
+  +post(url, data) : Response
 }
 
 class Crawler {
@@ -63,7 +65,35 @@ class Crawler {
 
 abstract class BaseCheck {
   +name : str
+  +client : HttpClient
+  +bind(client)
   {abstract} +run(target, pages) : list[Finding]
+}
+
+abstract class ActiveCheck {
+  +max_requests : int
+  +used : int
+  +send(method, url, params, data) : Response
+}
+
+class InjectionPoint {
+  +method : str
+  +url : str
+  +param : str
+  +base : dict
+  +with_value(value) : dict
+}
+
+class SqlInjectionCheck {
+  +run(target, pages) : list[Finding]
+}
+
+class XssCheck {
+  +run(target, pages) : list[Finding]
+}
+
+class ExposedFilesCheck {
+  +run(target, pages) : list[Finding]
 }
 
 class SecurityHeadersCheck {
@@ -104,6 +134,14 @@ ScanStore ..> ScanResult : lưu
 ScanResult o-- "0..*" Page
 ScanResult o-- "0..*" Finding
 BaseCheck <|-- SecurityHeadersCheck
+BaseCheck <|-- ActiveCheck
+ActiveCheck <|-- SqlInjectionCheck
+ActiveCheck <|-- XssCheck
+ActiveCheck <|-- ExposedFilesCheck
+BaseCheck --> "0..1" HttpClient : bind(client)
+SqlInjectionCheck ..> InjectionPoint : dùng
+XssCheck ..> InjectionPoint : dùng
+InjectionPoint ..> Page : dựng từ
 BaseCheck ..> Finding : tạo
 BaseCheck ..> Page : đọc
 @enduml

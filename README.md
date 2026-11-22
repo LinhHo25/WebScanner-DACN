@@ -12,7 +12,7 @@ GVHD: ThS. Đặng Văn Thành Nhân.
 Quét website của người khác khi chưa được phép là vi phạm pháp luật. Chương trình từ chối
 mục tiêu có địa chỉ công cộng (xem `scanner/scope.py`), nhưng trách nhiệm vẫn thuộc người dùng.
 
-## Trạng thái (cuối tuần 5)
+## Trạng thái (cuối tuần 6)
 
 | Thành phần | Trạng thái |
 |---|---|
@@ -23,9 +23,13 @@ mục tiêu có địa chỉ công cộng (xem `scanner/scope.py`), nhưng trác
 | Plugin header bảo mật + cờ cookie | xong |
 | CLI đầy đủ (`scan`, `history`, `show`, `checks`, xuất JSON) | xong |
 | Lưu CSDL SQLite (`ScanStore`, `db/schema.sql`) | xong |
-| SQL Injection, XSS, lộ file/thư mục | chưa làm (tuần 6) |
+| Khung plugin chủ động (`ActiveCheck`, `HttpClient.request/post`, hạn mức `--max-requests`, dựng điểm chèn) | xong |
+| Plugin `sqli` (lỗi CSDL + so sánh đúng/sai) - Đăng | xong |
+| Plugin `xss` (phản chiếu + lưu trữ) - Đăng | xong |
+| Plugin `exposed_files` (file nhạy cảm, directory listing, robots.txt) - Linh | xong |
+| Mini lab cục bộ `lab/mini_lab.py` (thay Docker tạm thời) | xong |
 | Web UI Flask, xuất báo cáo HTML/PDF | chưa làm (tuần 7) |
-| Lab Docker | có file cấu hình, **chưa kiểm chứng** (chưa cài Docker) |
+| Lab Docker (DVWA, Juice Shop) | có file cấu hình, **chưa kiểm chứng** (chưa cài Docker) |
 
 ## Cài đặt và chạy
 
@@ -41,7 +45,8 @@ pip install -r requirements.txt
 python -X utf8 -m scanner scan http://localhost:8081/ --max-depth 2 --max-pages 50
 ```
 
-Chi tiết dựng lab: [`lab/HUONG_DAN_LAB.md`](lab/HUONG_DAN_LAB.md).
+Thử nhanh không cần Docker: `python -X utf8 lab/mini_lab.py`, rồi quét `http://127.0.0.1:8000/`
+(xem [`lab/HUONG_DAN_MINI_LAB.md`](lab/HUONG_DAN_MINI_LAB.md)). Chi tiết dựng lab Docker: [`lab/HUONG_DAN_LAB.md`](lab/HUONG_DAN_LAB.md).
 
 ## Các lệnh CLI
 
@@ -62,6 +67,7 @@ Tùy chọn của `scan`:
 | `--max-pages N` | số trang tối đa (mặc định 50) |
 | `--delay <giây>` | nghỉ giữa hai request |
 | `--timeout <giây>` | timeout mỗi request |
+| `--max-requests N` | số request tối đa cho mỗi plugin chủ động (mặc định 400) |
 | `--cookie "PHPSESSID=...; security=low"` | cookie phiên (để quét sau khi đăng nhập lab) |
 | `--checks a,b` | chỉ chạy các plugin được liệt kê (xem `checks`) |
 | `--format text\|json` | định dạng kết quả (mặc định `text`) |
@@ -78,12 +84,31 @@ python -X utf8 -m scanner history
 python -X utf8 -m scanner show 1
 ```
 
+## Các plugin kiểm tra
+
+| Plugin | Loại | Cách phát hiện | Mức |
+|---|---|---|---|
+| `headers` | thụ động | thiếu header bảo mật, cookie thiếu cờ | LOW-MEDIUM |
+| `sqli` | chủ động | chèn `'`, `"`... đối chiếu chữ ký lỗi MySQL/PostgreSQL/SQLite/MSSQL/Oracle; so sánh trang `AND 1=1` với `AND 1=2` (difflib) và xác nhận bằng cặp thứ hai | HIGH |
+| `xss` | chủ động | chèn marker duy nhất + thẻ giả, kiểm tra có phản chiếu không mã hóa (thân trang/thuộc tính); gửi form POST rồi tải lại trang để tìm XSS lưu trữ | MEDIUM (phản chiếu), HIGH (lưu trữ) |
+| `exposed_files` | chủ động | dò đường dẫn nhạy cảm, đối chiếu chữ ký nội dung, so với baseline soft 404; tìm directory listing; phân tích robots.txt | HIGH/MEDIUM/INFO |
+
+Plugin chủ động chỉ gửi payload không phá hủy, không gửi vào form/URL có `logout`, `delete`, `password`...,
+và bị giới hạn số request (`--max-requests`).
+
+### Hạn chế hiện tại
+
+- Chưa có time-based SQLi (blind dựa trên thời gian), chưa có UNION/stacked.
+- Chưa phát hiện DOM-based XSS (cần trình duyệt thật); XSS chỉ xét ngữ cảnh thân trang và thuộc tính.
+- Chưa thử trên DVWA và Juice Shop vì máy chưa cài được Docker; hiện kiểm chứng bằng mini lab và pytest.
+- Crawler chưa đăng nhập tự động (dùng `--cookie`), chưa chạy JavaScript.
+
 ## Kiểm thử
 
 ```powershell
 python -X utf8 -m pytest -q
 ```
-Các test dùng máy chủ HTTP cục bộ (`127.0.0.1`, cổng ngẫu nhiên), không cần Docker hay Internet.
+Các test dùng máy chủ HTTP cục bộ (`127.0.0.1`, cổng ngẫu nhiên) và mini lab, không cần Docker hay Internet.
 
 ## Cấu trúc
 
@@ -96,11 +121,16 @@ scanner/
   engine.py        crawler -> plugin -> Finding (+ điểm cắm postprocessors)
   checks/base.py   BaseCheck (giao diện plugin)
   checks/headers.py  header bảo mật + cờ cookie   (Linh)
+  checks/exposed_files.py  file nhạy cảm, directory listing, robots.txt   (Linh)
+  checks/sqli.py   SQL Injection   (Đăng)
+  checks/xss.py    XSS phản chiếu / lưu trữ   (Đăng)
+  injection.py     dựng điểm chèn từ URL/form đã crawl (khử trùng lặp, bỏ form nguy hiểm)
   cli.py           CLI: scan / history / show / checks, xuất text/JSON
   storage.py       ScanStore: lưu và đọc lịch sử quét bằng SQLite
   __main__.py      điểm vào `python -m scanner`, gọi cli
 db/schema.sql      SQLite: scans, pages, forms, findings (do ScanStore dùng)
-lab/               docker-compose + hướng dẫn dựng lab
+lab/               docker-compose + hướng dẫn dựng lab; mini_lab.py (lab cục bộ có lỗ hổng cố ý)
+docs/ket_qua_tuan6/  kết quả quét thử mini lab
 docs/uml/          nguồn PlantUML và ảnh PNG
 tests/             pytest
 tools/             plantuml.jar (tải riêng, không đưa vào git)
@@ -109,7 +139,8 @@ tools/             plantuml.jar (tải riêng, không đưa vào git)
 ## Thêm một plugin kiểm tra
 
 Tạo lớp kế thừa `BaseCheck` trong `scanner/checks/`, đặt `name`, cài `run(target, pages)` trả về
-`list[Finding]`, rồi thêm vào `default_checks()` ở `scanner/checks/__init__.py`.
+`list[Finding]`, rồi thêm vào `AVAILABLE_CHECKS` ở `scanner/checks/__init__.py`. Plugin cần gửi request thì kế thừa
+`ActiveCheck` và gọi `self.send(...)` (Engine tự `bind(client)` trước khi chạy, `send` tính hạn mức request).
 
 ## Vẽ lại sơ đồ UML
 
