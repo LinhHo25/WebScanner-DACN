@@ -103,6 +103,7 @@ class SecurityHeadersCheck {
 class Engine {
   +checks : list[BaseCheck]
   +postprocessors : list
+  +on_progress : callback
   +scan(target) : ScanResult
 }
 
@@ -117,9 +118,42 @@ class ScanResult {
 
 class ScanStore {
   +path : str
-  +save(result, max_depth, max_pages) : int
+  +save(result, max_depth, max_pages, checks, config) : int
   +list_scans(limit) : list[dict]
   +get_scan(scan_id) : dict
+  +delete_scan(scan_id) : bool
+}
+
+class ReportGenerator <<report.py>> {
+  +build_context(scan) : dict
+  +render_html(scan) : str
+  +render_pdf(scan) : bytes
+  +write_report(scan, path)
+}
+
+class JobManager <<web/jobs.py>> {
+  +start(params) : Job
+  +get(job_id) : Job
+  +running() : Job
+}
+
+class Job {
+  +status : str
+  +stage : str
+  +percent : int
+  +logs : list[str]
+  +scan_id : int
+}
+
+class WebApp <<Flask>> {
+  +index()
+  +start_scan()
+  +job_status(job_id)
+  +scan_page(scan_id)
+  +history()
+  +delete_scan(scan_id)
+  +report_html(scan_id)
+  +report_pdf(scan_id)
 }
 
 Finding --> Severity
@@ -131,6 +165,14 @@ Engine *-- Crawler
 Engine o-- "1..*" BaseCheck
 Engine ..> ScanResult : trả về
 ScanStore ..> ScanResult : lưu
+ReportGenerator ..> ScanResult : nhận
+ReportGenerator ..> ScanStore : đọc lần quét đã lưu
+WebApp --> JobManager : dùng
+WebApp ..> ReportGenerator : dùng
+WebApp ..> ScanStore : mở mới mỗi request
+JobManager "1" o-- "0..*" Job
+JobManager ..> Engine : chạy trong thread (on_progress)
+JobManager ..> ScanStore : lưu kết quả
 ScanResult o-- "0..*" Page
 ScanResult o-- "0..*" Finding
 BaseCheck <|-- SecurityHeadersCheck

@@ -12,7 +12,7 @@ GVHD: ThS. Đặng Văn Thành Nhân.
 Quét website của người khác khi chưa được phép là vi phạm pháp luật. Chương trình từ chối
 mục tiêu có địa chỉ công cộng (xem `scanner/scope.py`), nhưng trách nhiệm vẫn thuộc người dùng.
 
-## Trạng thái (cuối tuần 6)
+## Trạng thái (cuối tuần 7)
 
 | Thành phần | Trạng thái |
 |---|---|
@@ -28,7 +28,9 @@ mục tiêu có địa chỉ công cộng (xem `scanner/scope.py`), nhưng trác
 | Plugin `xss` (phản chiếu + lưu trữ) - Đăng | xong |
 | Plugin `exposed_files` (file nhạy cảm, directory listing, robots.txt) - Linh | xong |
 | Mini lab cục bộ `lab/mini_lab.py` (thay Docker tạm thời) | xong |
-| Web UI Flask, xuất báo cáo HTML/PDF | chưa làm (tuần 7) |
+| Callback tiến trình trong `Engine` (crawl, bắt đầu/kết thúc từng plugin) | xong |
+| Xuất báo cáo HTML/PDF (`scanner/report.py`, lệnh `report`, tùy chọn `--report`) - Đăng | xong |
+| Web UI Flask (quét mới, tiến trình, kết quả, lịch sử, tải báo cáo) - Linh | xong |
 | Lab Docker (DVWA, Juice Shop) | có file cấu hình, **chưa kiểm chứng** (chưa cài Docker) |
 
 ## Cài đặt và chạy
@@ -45,6 +47,28 @@ pip install -r requirements.txt
 python -X utf8 -m scanner scan http://localhost:8081/ --max-depth 2 --max-pages 50
 ```
 
+### Web UI
+
+```powershell
+python -X utf8 -m scanner.web            # hoặc: python -X utf8 run_web.py
+# mở http://127.0.0.1:5000/   (tùy chọn: --port 5000 --db scanner.db)
+```
+Web UI chỉ lắng nghe `127.0.0.1`, dùng chung file SQLite với CLI (mặc định `scanner.db`).
+Các trang: quét mới (`/`), tiến trình (`/jobs/<id>`), kết quả (`/scans/<id>`), lịch sử (`/scans`).
+Trang kết quả có nút tải báo cáo HTML/PDF. Mục tiêu không phải localhost/IP nội bộ bị từ chối ngay ở form.
+Mỗi lúc chỉ chạy một lần quét; cookie nhập ở form không được lưu vào CSDL.
+
+### Xuất báo cáo
+
+```powershell
+python -X utf8 -m scanner report 1 -o bao_cao.pdf            # báo cáo của lần quét #1 (đuôi .html hoặc .pdf)
+python -X utf8 -m scanner report 1 --format html -o bc.html
+python -X utf8 -m scanner scan http://127.0.0.1:8000/ --report bao_cao.pdf   # quét xong xuất luôn
+```
+PDF dùng font Arial (hoặc Tahoma/Times/DejaVu) có sẵn trong hệ thống để hiển thị tiếng Việt; nếu không có
+font nào, PDF rơi về Helvetica và dấu có thể sai (đặt font TTF vào `scanner/fonts/`). Báo cáo bật autoescape
+nên payload XSS trong evidence không bao giờ được thực thi.
+
 Thử nhanh không cần Docker: `python -X utf8 lab/mini_lab.py`, rồi quét `http://127.0.0.1:8000/`
 (xem [`lab/HUONG_DAN_MINI_LAB.md`](lab/HUONG_DAN_MINI_LAB.md)). Chi tiết dựng lab Docker: [`lab/HUONG_DAN_LAB.md`](lab/HUONG_DAN_LAB.md).
 
@@ -55,7 +79,9 @@ Thử nhanh không cần Docker: `python -X utf8 lab/mini_lab.py`, rồi quét `
 | `python -m scanner scan <url>` | quét một mục tiêu, in kết quả và lưu vào SQLite |
 | `python -m scanner history` | liệt kê các lần quét đã lưu (`--limit`, `--db`) |
 | `python -m scanner show <id>` | xem lại chi tiết một lần quét (`--format text\|json`, `--db`) |
+| `python -m scanner report <id> -o <file>` | xuất báo cáo HTML/PDF của lần quét đã lưu (`--format html\|pdf`, `--db`) |
 | `python -m scanner checks` | liệt kê các plugin kiểm tra hiện có |
+| `python -m scanner.web` | chạy Web UI tại 127.0.0.1:5000 |
 
 Gõ tắt `python -m scanner <url>` tương đương `scan <url>`.
 
@@ -74,6 +100,7 @@ Tùy chọn của `scan`:
 | `-o, --output <file>` | ghi kết quả ra file thay vì màn hình |
 | `--db <file>` | file SQLite lưu lịch sử (mặc định `scanner.db`) |
 | `--no-save` | không lưu lần quét vào CSDL |
+| `--report <file>` | xuất báo cáo `.html` hoặc `.pdf` sau khi quét |
 | `-v, --verbose` | in log từng request |
 
 Ví dụ:
@@ -101,6 +128,7 @@ và bị giới hạn số request (`--max-requests`).
 - Chưa có time-based SQLi (blind dựa trên thời gian), chưa có UNION/stacked.
 - Chưa phát hiện DOM-based XSS (cần trình duyệt thật); XSS chỉ xét ngữ cảnh thân trang và thuộc tính.
 - Chưa thử trên DVWA và Juice Shop vì máy chưa cài được Docker; hiện kiểm chứng bằng mini lab và pytest.
+- Web UI chưa có đăng nhập/phân quyền (chỉ nghe 127.0.0.1, một người dùng); trạng thái tiến trình nằm trong bộ nhớ nên mất khi tắt máy chủ (kết quả đã lưu vẫn còn). PDF dựng bằng xhtml2pdf nên bố cục đơn giản hơn bản HTML.
 - Crawler chưa đăng nhập tự động (dùng `--cookie`), chưa chạy JavaScript.
 
 ## Kiểm thử
@@ -125,12 +153,18 @@ scanner/
   checks/sqli.py   SQL Injection   (Đăng)
   checks/xss.py    XSS phản chiếu / lưu trữ   (Đăng)
   injection.py     dựng điểm chèn từ URL/form đã crawl (khử trùng lặp, bỏ form nguy hiểm)
-  cli.py           CLI: scan / history / show / checks, xuất text/JSON
+  report.py        xuất báo cáo HTML/PDF (Jinja2 + xhtml2pdf)   (Đăng)
+  templates/report.html  mẫu báo cáo (CSS nội tuyến)
+  web/             Web UI Flask: app.py (route), jobs.py (quét nền), templates/, static/   (Linh)
+  cli.py           CLI: scan / history / show / report / checks, xuất text/JSON
   storage.py       ScanStore: lưu và đọc lịch sử quét bằng SQLite
   __main__.py      điểm vào `python -m scanner`, gọi cli
 db/schema.sql      SQLite: scans, pages, forms, findings (do ScanStore dùng)
 lab/               docker-compose + hướng dẫn dựng lab; mini_lab.py (lab cục bộ có lỗ hổng cố ý)
 docs/ket_qua_tuan6/  kết quả quét thử mini lab
+docs/ket_qua_tuan7/  báo cáo mẫu HTML/PDF
+docs/anh_giao_dien/  ảnh chụp Web UI và báo cáo
+docs/HUONG_DAN_DEMO.md  kịch bản demo tuần 8
 docs/uml/          nguồn PlantUML và ảnh PNG
 tests/             pytest
 tools/             plantuml.jar (tải riêng, không đưa vào git)

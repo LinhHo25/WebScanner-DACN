@@ -5,7 +5,8 @@ left to right direction
 
 rectangle "Tầng giao diện" as UI {
   rectangle "CLI" as CLI
-  rectangle "Giao diện web\n(dự kiến)" as WEB
+  rectangle "Giao diện web (Flask)\n127.0.0.1" as WEB
+  rectangle "Quét nền\n(JobManager)" as JOB
 }
 
 rectangle "Tầng lõi (Scanner Engine)" as CORE {
@@ -17,18 +18,22 @@ rectangle "Tầng lõi (Scanner Engine)" as CORE {
 
 rectangle "Tầng lưu trữ" as ST {
   database "SQLite\n(ScanStore)" as DB
-  rectangle "Báo cáo HTML / PDF\n(dự kiến)" as RPT
+  rectangle "Báo cáo HTML / PDF\n(Jinja2, xhtml2pdf)" as RPT
 }
 
 rectangle "Website lab\n(DVWA, Juice Shop)" as LAB
 
 CLI --> ENG
-WEB --> ENG
+WEB --> JOB : bắt đầu quét
+JOB --> ENG : on_progress
 ENG --> CRW
 ENG --> PLG
 ENG --> HOOK
 CRW --> LAB : HTTP
 CLI --> DB : lưu / đọc lịch sử
-WEB --> DB
-CLI --> RPT
+JOB --> DB : lưu kết quả
+WEB --> DB : lịch sử, kết quả
+CLI --> RPT : report / --report
+WEB --> RPT : tải HTML / PDF
+RPT --> DB : đọc lần quét đã lưu
 @enduml

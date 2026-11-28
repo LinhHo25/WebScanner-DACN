@@ -1,0 +1,37 @@
+@startuml webflow
+!include _style.puml
+skinparam sequenceMessageAlign center
+actor "Người dùng" as U
+participant "Trình duyệt" as B
+participant "Web UI (Flask)" as F
+participant "JobManager\n(thread nền)" as J
+participant "Engine" as E
+database "ScanStore\n(SQLite)" as D
+participant "ReportGenerator" as R
+
+U -> B : nhập URL, chọn plugin
+B -> F : POST /scan (kèm mã CSRF)
+F -> F : kiểm tra is_lab_target và tham số
+alt mục tiêu không thuộc lab
+  F --> B : báo từ chối (HTTP 400)
+else hợp lệ
+  F -> J : start(params)
+  J --> F : job_id
+  F --> B : chuyển tới /jobs/<job_id>
+  J ->> E : scan(target, on_progress)
+  loop mỗi giây
+    B -> F : GET /jobs/<job_id>/status
+    F --> B : JSON (giai đoạn, %, log)
+  end
+  E -->> J : on_progress(stage, done, total, msg)
+  E --> J : ScanResult
+  J -> D : save(result) bằng kết nối riêng của thread
+  B -> F : GET /scans/<id>
+  F -> D : get_scan(id)
+  F --> B : trang kết quả
+  U -> B : bấm tải báo cáo
+  B -> F : GET /scans/<id>/report.pdf
+  F -> R : render_pdf(scan)
+  F --> B : tệp PDF
+end
+@enduml
