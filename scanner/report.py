@@ -123,7 +123,17 @@ def build_context(source: dict | ScanResult, checks: list[str] | None = None) ->
     forms = [(p["url"], f) for p in pages for f in p.get("forms", [])]
     check_names = [c for c in (scan.get("checks") or "").split(",") if c]
     cfg = scan.get("config") or {}
+    parts = []
+    if scan.get("max_depth") is not None:
+        parts.append(f"độ sâu crawl tối đa {scan['max_depth']}")
+    if scan.get("max_pages") is not None:
+        parts.append(f"tối đa {scan['max_pages']} trang")
+    if "delay" in cfg:
+        parts.append(f"nghỉ {cfg['delay']} giây giữa hai request")
+    if "max_requests" in cfg:
+        parts.append(f"tối đa {cfg['max_requests']} request cho mỗi plugin chủ động")
     return {
+        "config_text": "; ".join(parts) or "(không ghi lại)",
         "tool": USER_AGENT,
         "version": __version__,
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),

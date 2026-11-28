@@ -43,13 +43,7 @@ pre.evidence { background-color: #f3f5f7; border: 1px solid #d9e0e6; padding: 4p
     <tr><td class="k">Bắt đầu</td><td>{{ scan.started_at }}</td></tr>
     <tr><td class="k">Kết thúc</td><td>{{ scan.finished_at }}</td></tr>
     <tr><td class="k">Trạng thái</td><td>{{ scan.status }}</td></tr>
-    <tr><td class="k">Cấu hình</td><td>
-      {% if scan.max_depth is not none %}độ sâu crawl tối đa {{ scan.max_depth }}; {% endif %}
-      {% if scan.max_pages is not none %}tối đa {{ scan.max_pages }} trang{% endif %}
-      {% if config.delay is defined %}; nghỉ {{ config.delay }} s giữa hai request{% endif %}
-      {% if config.max_requests is defined %}; tối đa {{ config.max_requests }} request cho mỗi plugin chủ động{% endif %}
-      {% if scan.max_depth is none and scan.max_pages is none and not config %}(không ghi lại){% endif %}
-    </td></tr>
+    <tr><td class="k">Cấu hình</td><td>{{ config_text }}</td></tr>
     <tr><td class="k">Plugin đã chạy</td><td>{% if check_names %}{{ check_names | join(", ") }}{% else %}(không ghi lại){% endif %}</td></tr>
     <tr><td class="k">Xuất báo cáo lúc</td><td>{{ generated_at }}</td></tr>
   </table>
