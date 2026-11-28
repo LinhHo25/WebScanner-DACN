@@ -21,6 +21,16 @@ class ScanStore:
         self.con.row_factory = sqlite3.Row
         self.con.execute("PRAGMA foreign_keys = ON")
         self.con.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+        self._migrate()
+
+    def _migrate(self) -> None:
+        """Thêm cột checks/config cho CSDL tạo từ các tuần trước."""
+        cols = {r["name"] for r in self.con.execute("PRAGMA table_info(scans)")}
+        with self.con:
+            if "checks" not in cols:
+                self.con.execute("ALTER TABLE scans ADD COLUMN checks TEXT NOT NULL DEFAULT ''")
+            if "config" not in cols:
+                self.con.execute("ALTER TABLE scans ADD COLUMN config TEXT NOT NULL DEFAULT '{}'")
 
     def close(self) -> None:
         self.con.close()
@@ -32,13 +42,23 @@ class ScanStore:
         self.close()
 
     # ---- ghi ----
-    def save(self, result: ScanResult, max_depth: int, max_pages: int) -> int:
-        """Lưu một lần quét (trang, form, phát hiện) và trả về id của lần quét."""
+    def save(
+        self,
+        result: ScanResult,
+        max_depth: int,
+        max_pages: int,
+        checks: list[str] | None = None,
+        config: dict | None = None,
+    ) -> int:
+        """Lưu một lần quét (trang, form, phát hiện) và trả về id của lần quét.
+
+        checks: tên các plugin đã chạy; config: tham số quét (delay, max_requests...), KHÔNG chứa cookie.
+        """
         status = "done" if result.pages else "failed"
         with self.con:  # một transaction
             cur = self.con.execute(
-                "INSERT INTO scans(target, started_at, finished_at, status, max_depth, max_pages)"
-                " VALUES (?, ?, ?, ?, ?, ?)",
+                "INSERT INTO scans(target, started_at, finished_at, status, max_depth, max_pages,"
+                " checks, config) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     result.target,
                     result.started_at.isoformat(timespec="seconds"),
@@ -46,6 +66,8 @@ class ScanStore:
                     status,
                     max_depth,
                     max_pages,
+                    ",".join(checks or []),
+                    json.dumps(config or {}, ensure_ascii=False),
                 ),
             )
             scan_id = cur.lastrowid
@@ -86,6 +108,12 @@ class ScanStore:
                 )
         return scan_id
 
+    def delete_scan(self, scan_id: int) -> bool:
+        """Xóa một lần quét cùng trang/form/phát hiện của nó; trả về False nếu không tồn tại."""
+        with self.con:
+            cur = self.con.execute("DELETE FROM scans WHERE id = ?", (scan_id,))
+        return cur.rowcount > 0
+
     # ---- đọc ----
     def list_scans(self, limit: int = 20) -> list[dict]:
         rows = self.con.execute(
@@ -102,6 +130,10 @@ class ScanStore:
         if row is None:
             return None
         scan = dict(row)
+        try:
+            scan["config"] = json.loads(scan.get("config") or "{}")
+        except ValueError:
+            scan["config"] = {}
         pages = [dict(r) for r in self.con.execute(
             "SELECT * FROM pages WHERE scan_id = ? ORDER BY id", (scan_id,))]
         for p in pages:

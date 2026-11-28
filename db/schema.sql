@@ -13,7 +13,9 @@ CREATE TABLE IF NOT EXISTS scans (
     status      TEXT    NOT NULL DEFAULT 'running'
                 CHECK (status IN ('running', 'done', 'failed')),
     max_depth   INTEGER NOT NULL DEFAULT 2,
-    max_pages   INTEGER NOT NULL DEFAULT 50
+    max_pages   INTEGER NOT NULL DEFAULT 50,
+    checks      TEXT    NOT NULL DEFAULT '',      -- tên các plugin đã chạy, cách nhau bởi dấu phẩy
+    config      TEXT    NOT NULL DEFAULT '{}'     -- JSON: delay, max_requests, ... (không lưu cookie)
 );
 
 -- Các trang crawler đã tải trong một lần quét
