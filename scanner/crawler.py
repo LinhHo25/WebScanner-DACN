@@ -8,6 +8,7 @@ from __future__ import annotations
 import logging
 import re
 from collections import deque
+from collections.abc import Callable
 from urllib.parse import urldefrag, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
@@ -104,10 +105,17 @@ def extract_forms(html: str, base_url: str) -> list[Form]:
 
 
 class Crawler:
-    def __init__(self, client: HttpClient, max_depth: int = 2, max_pages: int = 50) -> None:
+    def __init__(
+        self,
+        client: HttpClient,
+        max_depth: int = 2,
+        max_pages: int = 50,
+        on_page: Callable[[Page], None] | None = None,
+    ) -> None:
         self.client = client
         self.max_depth = max_depth
         self.max_pages = max_pages
+        self.on_page = on_page  # gọi sau mỗi trang tải xong (để báo tiến trình)
 
     def crawl(self, start_url: str) -> list[Page]:
         start = normalize_url(start_url)
@@ -139,6 +147,8 @@ class Crawler:
                 page.links = extract_links(resp.text, final_url)
                 page.forms = extract_forms(resp.text, final_url)
             pages.append(page)
+            if self.on_page:
+                self.on_page(page)
             log.info("[%s] depth=%d %s", resp.status_code, depth, final_url)
 
             if depth >= self.max_depth:
