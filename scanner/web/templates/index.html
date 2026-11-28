@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Quét mới{% endblock %}
+{% block content %}
+<h1>Quét mục tiêu mới</h1>
+<p class="muted">Chỉ nhập địa chỉ <b>localhost</b> hoặc IP nội bộ của lab (DVWA, Juice Shop, mini lab...).
+Mục tiêu công cộng sẽ bị từ chối.</p>
+
+{% if running %}
+<div class="flash flash-warn">Đang có một lần quét chạy:
+  <a href="{{ url_for('job_page', job_id=running.id) }}">xem tiến trình</a>.</div>
+{% endif %}
+
+<form method="post" action="{{ url_for('start_scan') }}" class="card form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <label for="target">URL mục tiêu</label>
+  <input type="text" id="target" name="target" value="{{ v.target }}" placeholder="http://127.0.0.1:8000/" required>
+
+  <div class="grid4">
+    <div>
+      <label for="max_depth">Độ sâu crawl</label>
+      <input type="number" id="max_depth" name="max_depth" value="{{ v.max_depth }}" min="{{ limits.max_depth[0] }}" max="{{ limits.max_depth[1] }}">
+    </div>
+    <div>
+      <label for="max_pages">Số trang tối đa</label>
+      <input type="number" id="max_pages" name="max_pages" value="{{ v.max_pages }}" min="{{ limits.max_pages[0] }}" max="{{ limits.max_pages[1] }}">
+    </div>
+    <div>
+      <label for="delay">Trễ giữa request (giây)</label>
+      <input type="number" id="delay" name="delay" value="{{ v.delay }}" step="0.1" min="0" max="{{ limits.delay[1] }}">
+    </div>
+    <div>
+      <label for="max_requests">Request tối đa / plugin</label>
+      <input type="number" id="max_requests" name="max_requests" value="{{ v.max_requests }}" min="{{ limits.max_requests[0] }}" max="{{ limits.max_requests[1] }}">
+    </div>
+  </div>
+
+  <label for="cookie">Cookie phiên (không bắt buộc)</label>
+  <input type="text" id="cookie" name="cookie" value="{{ v.cookie }}" placeholder="PHPSESSID=abc123; security=low" autocomplete="off">
+  <div class="hint">Cookie chỉ dùng cho lần quét này, không được lưu vào CSDL.</div>
+
+  <label>Plugin kiểm tra</label>
+  <div class="checks">
+    {% for name in checks %}
+    <label class="check">
+      <input type="checkbox" name="check_{{ name }}" value="1" {% if name in v.checks %}checked{% endif %}>
+      <b>{{ name }}</b> <span class="muted">{{ check_info.get(name, '') }}</span>
+    </label>
+    {% endfor %}
+  </div>
+
+  <button type="submit" class="btn btn-primary">Bắt đầu quét</button>
+</form>
+{% endblock %}

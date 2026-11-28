@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Tiến trình quét{% endblock %}
+{% block content %}
+<h1>Tiến trình quét</h1>
+<p class="muted">Mục tiêu: <b>{{ job.target }}</b></p>
+
+<div class="card" id="job" data-status-url="{{ url_for('job_status', job_id=job.id) }}">
+  <div class="row">
+    <span class="badge" id="stage-badge">{{ job.stage }}</span>
+    <span id="message">{{ job.message }}</span>
+    <span class="muted right" id="elapsed"></span>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="row"><b id="percent">{{ job.percent }}%</b>
+    <a class="btn btn-primary hidden" id="results-link" href="#">Xem kết quả</a>
+  </div>
+  <div class="flash flash-error hidden" id="error-box"></div>
+  <h3>Nhật ký</h3>
+  <pre class="log" id="log"></pre>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='progress.js') }}"></script>{% endblock %}

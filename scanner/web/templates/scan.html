@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Kết quả #{{ scan.id }}{% endblock %}
+{% block content %}
+<div class="row">
+  <h1>Kết quả lần quét #{{ scan.id }}</h1>
+  <span class="right">
+    <a class="btn btn-primary" href="{{ url_for('report_html', scan_id=scan.id) }}">Tải báo cáo HTML</a>
+    <a class="btn btn-primary" href="{{ url_for('report_pdf', scan_id=scan.id) }}">Tải báo cáo PDF</a>
+  </span>
+</div>
+
+<div class="card">
+  <table class="kv">
+    <tr><th>Mục tiêu</th><td class="url">{{ scan.target }}</td></tr>
+    <tr><th>Thời gian</th><td>{{ scan.started_at.replace('T', ' ') }} &rarr; {{ (scan.finished_at or '').replace('T', ' ') }}</td></tr>
+    <tr><th>Trạng thái</th><td><span class="badge st-{{ scan.status }}">{{ scan.status }}</span></td></tr>
+    <tr><th>Cấu hình</th><td>độ sâu {{ scan.max_depth }}, tối đa {{ scan.max_pages }} trang{% if scan.config.max_requests is defined %}, {{ scan.config.max_requests }} request/plugin{% endif %}{% if scan.config.delay %}, trễ {{ scan.config.delay }} s{% endif %}</td></tr>
+    <tr><th>Plugin</th><td>{{ check_names | join(', ') if check_names else '(không ghi lại)' }}</td></tr>
+  </table>
+</div>
+
+<h2>Tổng hợp theo mức độ</h2>
+<div class="cards">
+  {% for sev in severities %}
+  <div class="sevcard {{ sev | sev_class }}"><div class="n">{{ counts[sev] }}</div><div>{{ sev }}</div></div>
+  {% endfor %}
+</div>
+
+<h2>Phát hiện ({{ findings | length }})</h2>
+{% if findings %}
+<div class="filters" id="filters">
+  <label>Mức độ
+    <select id="f-sev"><option value="">Tất cả</option>
+      {% for sev in severities %}{% if counts[sev] %}<option value="{{ sev }}">{{ sev }} ({{ counts[sev] }})</option>{% endif %}{% endfor %}
+    </select></label>
+  <label>Loại
+    <select id="f-type"><option value="">Tất cả</option>
+      {% for t in types %}<option value="{{ t }}">{{ t | type_title }}</option>{% endfor %}
+    </select></label>
+  <label>Tìm
+    <input type="text" id="f-text" placeholder="URL, tham số, mô tả..."></label>
+  <span class="muted" id="f-count"></span>
+</div>
+<table class="tbl" id="findings">
+  <thead><tr><th>Mức</th><th>Loại</th><th>URL</th><th>Tham số</th><th>Chi tiết</th></tr></thead>
+  <tbody>
+  {% for f in findings %}
+  <tr data-sev="{{ f.severity }}" data-type="{{ f.type }}">
+    <td><span class="badge {{ f.severity | sev_class }}">{{ f.severity }}</span></td>
+    <td>{{ f.type | type_title }}</td>
+    <td class="url">{{ f.url }}</td>
+    <td>{{ f.param }}</td>
+    <td>
+      <details><summary>{{ f.description }}</summary>
+        {% if f.evidence %}<div class="lbl">Bằng chứng</div><pre class="evidence">{{ f.evidence }}</pre>{% endif %}
+        <div class="lbl">Khuyến nghị</div><div>{{ f.recommendation }}</div>
+      </details>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="card">Không có phát hiện nào.</div>
+{% endif %}
+
+<h2>Trang đã crawl ({{ scan.pages | length }})</h2>
+<table class="tbl">
+  <thead><tr><th>Mã</th><th>Độ sâu</th><th>URL</th><th class="num">Form</th></tr></thead>
+  <tbody>
+  {% for p in scan.pages %}
+  <tr><td>{{ p.status_code }}</td><td>{{ p.depth }}</td><td class="url">{{ p.url }}</td><td class="num">{{ p.forms | length }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>Form tìm thấy ({{ forms | length }})</h2>
+{% if forms %}
+<table class="tbl">
+  <thead><tr><th>Phương thức</th><th>Action</th><th>Ô nhập</th><th>Trên trang</th></tr></thead>
+  <tbody>
+  {% for page_url, fm in forms %}
+  <tr><td>{{ fm.method }}</td><td class="url">{{ fm.action }}</td>
+      <td>{% for i in fm.inputs %}{{ i.name }}:{{ i.type }}{% if not loop.last %}, {% endif %}{% else %}(không có){% endfor %}</td>
+      <td class="url">{{ page_url }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="card">Không tìm thấy form nào.</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='results.js') }}"></script>{% endblock %}

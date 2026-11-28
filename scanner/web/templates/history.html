@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Lịch sử{% endblock %}
+{% block content %}
+<h1>Lịch sử quét</h1>
+{% if scans %}
+<table class="tbl">
+  <thead><tr><th>ID</th><th>Bắt đầu</th><th>Mục tiêu</th><th>Trạng thái</th><th class="num">Trang</th><th class="num">Phát hiện</th><th></th></tr></thead>
+  <tbody>
+  {% for s in scans %}
+  <tr>
+    <td>#{{ s.id }}</td>
+    <td>{{ s.started_at.replace('T', ' ') }}</td>
+    <td class="url">{{ s.target }}</td>
+    <td><span class="badge st-{{ s.status }}">{{ s.status }}</span></td>
+    <td class="num">{{ s.page_count }}</td>
+    <td class="num">{{ s.finding_count }}</td>
+    <td class="actions">
+      <a class="btn btn-small" href="{{ url_for('scan_page', scan_id=s.id) }}">Xem kết quả</a>
+      <form method="post" action="{{ url_for('delete_scan', scan_id=s.id) }}" class="inline" data-confirm="Xóa lần quét #{{ s.id }}?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-small btn-danger">Xóa</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="card">Chưa có lần quét nào. <a href="{{ url_for('index') }}">Quét mục tiêu đầu tiên</a>.</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='history.js') }}"></script>{% endblock %}
