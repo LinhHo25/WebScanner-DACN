@@ -104,3 +104,18 @@ def test_extract_forms_unit_unknown_method_falls_back_to_get():
 
 def test_normalize_url():
     assert normalize_url("HTTP://Example.COM/a#frag") == "http://example.com/a"
+
+
+def test_set_cookie_collected_from_redirect_hops():
+    """DVWA cấp PHPSESSID ở phản hồi 302 rồi mới chuyển tới login.php; cookie đó không được bỏ sót."""
+    from types import SimpleNamespace
+
+    from scanner.crawler import _set_cookie_lines
+
+    def fake(*cookies):
+        raw = SimpleNamespace(headers=SimpleNamespace(getlist=lambda name: list(cookies)))
+        return SimpleNamespace(raw=raw, headers={}, history=[])
+
+    hop, final = fake("PHPSESSID=abc; path=/"), fake("PHPSESSID=abc; path=/", "security=low")
+    final.history = [hop]
+    assert _set_cookie_lines(final) == ["PHPSESSID=abc; path=/", "security=low"]

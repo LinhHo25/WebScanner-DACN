@@ -180,3 +180,71 @@ def test_cli_max_requests(mini_lab_url, capsys):
 
     assert main(["scan", mini_lab_url + "/", "--checks", "sqli", "--max-requests", "1", "--no-save"]) == 0
     assert "== Phát hiện (0) ==" in capsys.readouterr().out
+
+
+def test_sqli_boolean_retries_with_valid_id_when_default_value_missing():
+    """Form có ô id trống bị điền "test": trang 'không tồn tại' không phân biệt đúng/sai.
+    Plugin phải thử lại với giá trị 1 (DVWA sqli_blind, mức Low)."""
+    from scanner.injection import InjectionPoint
+
+    class Fake(SqlInjectionCheck):
+        def _fetch(self, point, value):
+            exists = value == "1" or value.startswith("1 AND 5=5") or value.startswith("1 AND 1=1") \
+                or value.startswith("1' AND '1'='1") or value.startswith("1' AND '5'='5")
+            return "<pre>User ID exists in the database.</pre>" if exists else "<pre>User ID is MISSING from the database.</pre>"
+
+    point = InjectionPoint("GET", "http://x/blind/", "id", {"id": "test", "Submit": "Submit"})
+    finding = Fake()._test_point(point)
+    assert finding is not None and finding.param == "id"
+
+
+def test_sqli_boolean_no_retry_for_real_values():
+    from scanner.injection import InjectionPoint
+
+    calls = []
+
+    class Fake(SqlInjectionCheck):
+        def _fetch(self, point, value):
+            calls.append(value)
+            return "<p>MISSING</p>"
+
+    assert Fake()._test_point(InjectionPoint("GET", "http://x/", "id", {"id": "abc"})) is None
+    assert "1" not in calls  # giá trị gốc do người dùng/trang cung cấp thì không thay bằng 1
+
+
+def test_sqli_boolean_exact_compare_on_large_stable_page_with_csrf_token():
+    """Trang lớn, chỉ khác một câu và có token CSRF đổi mỗi lần (giống DVWA sqli_blind)."""
+    import itertools
+
+    from scanner.injection import InjectionPoint
+
+    counter = itertools.count()
+    filler = "<p>" + "nội dung cố định " * 400 + "</p>"
+
+    class Fake(SqlInjectionCheck):
+        def _fetch(self, point, value):
+            ok = value == "1" or "'1'='1" in value or "'5'='5" in value
+            msg = "User ID exists in the database." if ok else "User ID is MISSING from the database."
+            token = f"{next(counter):032x}"
+            return f"<html>{filler}<pre>{msg}</pre><input type='hidden' name='user_token' value='{token}'>{filler}</html>"
+
+    assert Fake()._test_point(InjectionPoint("GET", "http://x/blind/", "id", {"id": "1"})) is not None
+
+
+def test_sqli_boolean_no_false_positive_when_page_ignores_input():
+    from scanner.injection import InjectionPoint
+
+    class Fake(SqlInjectionCheck):
+        def _fetch(self, point, value):
+            return "<html>trang tĩnh</html>"
+
+    assert Fake()._test_point(InjectionPoint("GET", "http://x/", "id", {"id": "1"})) is None
+
+
+def test_listing_regex_recognizes_express_serve_index():
+    """Juice Shop (/ftp) dùng serve-index của Express: tiêu đề "listing directory /ftp"."""
+    from scanner.checks.exposed_files import COMMON_DIRS, LISTING_RE
+
+    assert LISTING_RE.search("<html><head><title>listing directory /ftp</title></head>")
+    assert not LISTING_RE.search("<title>Trang chủ</title>")
+    assert "ftp/" in COMMON_DIRS
