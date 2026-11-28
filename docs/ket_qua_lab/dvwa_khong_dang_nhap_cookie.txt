@@ -1,0 +1,33 @@
+Mục tiêu: http://127.0.0.1:8081/
+Thời gian: 0.0s
+
+== Trang đã crawl (1) ==
+  [200] depth=0 http://127.0.0.1:8081/login.php  (link: 1, form: 1)
+
+== Form (1) ==
+  POST http://127.0.0.1:8081/login.php  <- http://127.0.0.1:8081/login.php
+      ô nhập: username:text, password:password, Login:submit, user_token:hidden
+
+== Phát hiện (10) ==
+  [MEDIUM] insecure-cookie | PHPSESSID | http://127.0.0.1:8081/login.php
+      JavaScript đọc được cookie, nên XSS có thể đánh cắp phiên.
+  [MEDIUM] insecure-cookie | security | http://127.0.0.1:8081/login.php
+      JavaScript đọc được cookie, nên XSS có thể đánh cắp phiên.
+  [MEDIUM] missing-security-header | Content-Security-Policy | http://127.0.0.1:8081/login.php
+      Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.
+  [MEDIUM] missing-security-header | X-Frame-Options | http://127.0.0.1:8081/login.php
+      Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.
+  [LOW] insecure-cookie | PHPSESSID | http://127.0.0.1:8081/login.php
+      Cookie được gửi cả trong request chéo site, làm tăng nguy cơ CSRF.
+  [LOW] insecure-cookie | security | http://127.0.0.1:8081/login.php
+      Cookie được gửi cả trong request chéo site, làm tăng nguy cơ CSRF.
+  [LOW] missing-security-header | Referrer-Policy | http://127.0.0.1:8081/login.php
+      Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.
+  [LOW] missing-security-header | X-Content-Type-Options | http://127.0.0.1:8081/login.php
+      Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).
+  [INFO] insecure-cookie | PHPSESSID | http://127.0.0.1:8081/login.php
+      Cookie có thể bị gửi qua kết nối HTTP không mã hóa. (Trang đang chạy HTTP nên chỉ mang tính khuyến nghị.)
+  [INFO] insecure-cookie | security | http://127.0.0.1:8081/login.php
+      Cookie có thể bị gửi qua kết nối HTTP không mã hóa. (Trang đang chạy HTTP nên chỉ mang tính khuyến nghị.)
+
+Tổng hợp theo mức độ: MEDIUM: 4, LOW: 4, INFO: 2

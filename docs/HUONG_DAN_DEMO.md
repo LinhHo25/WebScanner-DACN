@@ -14,7 +14,7 @@ python -X utf8 lab/mini_lab.py
 ```
 Mở `http://127.0.0.1:8000/` trong trình duyệt. Chỉ ra: ứng dụng cố ý có lỗi (SQLi ở `/item?id=`, `/search`; XSS ở `/xss`,
 `/echo`, `/guestbook`; file `.env`, `.git/` bị lộ; thư mục `/files/` bật listing).
-Nói rõ: do máy chưa cài được Docker nên DVWA/Juice Shop sẽ thử khi cài xong.
+Mini lab dùng cho phần demo nhanh; phần thử nghiệm thật trên DVWA/Juice Shop ở mục 2b.
 
 ## 2. Quét bằng CLI (terminal 2)
 ```powershell
@@ -23,6 +23,24 @@ python -X utf8 -m scanner scan http://127.0.0.1:8000/ --max-depth 2
 python -X utf8 -m scanner scan http://example.com/        # chứng minh bị từ chối (mã thoát 2)
 ```
 Chỉ ra: danh sách trang/form đã crawl, các phát hiện theo mức độ, dòng "Đã lưu lần quét #N".
+
+## 2b. Quét DVWA thật (Docker, khoảng 2 phút)
+Chuẩn bị trước buổi demo: `cd lab; docker compose up -d` (hai container chạy sẵn, chỉ mở trên 127.0.0.1).
+```powershell
+$c = python -X utf8 lab/setup_dvwa.py --quiet      # tạo CSDL, đăng nhập admin/password, security=low, in cookie
+python -X utf8 -m scanner scan http://127.0.0.1:8081/ --cookie $c --max-depth 3 --max-pages 80 --delay 0.05 `
+  --exclude "setup\.php|security\.php|logout" --report dvwa_demo.html
+```
+Nói/chỉ ra:
+- Vì sao cần `--exclude`: không loại trừ thì plugin sẽ gửi payload vào `setup.php` (đặt lại CSDL) và `security.php`; crawler có thể mở `logout.php`.
+- Kết quả mong đợi (đã chạy thật 28/11/2026): 26 trang, 13 form, 116 phát hiện; HIGH: SQLi `sqli/?id=`, SQLi mù `sqli_blind/?id=`,
+  SQLi `brute/?username=`, XSS lưu trữ `xss_s/`; XSS phản chiếu `xss_r/?name=`; `phpinfo.php`; listing `/config/`, `/docs/`; `robots.txt`; thiếu header.
+- Bỏ sót (nói thẳng): XSS DOM `xss_d/`, listing `/external/`; không có time-based SQLi, command injection.
+- Chạy lại `setup_dvwa.py` trước mỗi lần demo để guestbook sạch (XSS lưu trữ làm bẩn trang).
+- Trong Web UI: cùng thông số, dán cookie vào ô **Cookie phiên**, regex vào ô **Loại trừ URL**; ảnh mẫu `docs/anh_giao_dien/dvwa_web_ket_qua.png`.
+- Juice Shop: `python -X utf8 -m scanner scan http://127.0.0.1:3000/` chỉ thấy trang gốc, header, `robots.txt`, `/ftp/` (SPA); thêm
+  `--seed-url "http://127.0.0.1:3000/rest/products/search?q=test"` mới phát hiện SQLi (URL do người dùng cung cấp, nói rõ).
+- Bảng đầy đủ: `docs/ket_qua_lab/README.md`.
 
 ## 3. Quét bằng Web UI (terminal 3)
 ```powershell
@@ -58,10 +76,10 @@ python -X utf8 -m pytest -q
 ```
 - Các test chạy với máy chủ cục bộ, không cần Docker/Internet; có test chứng minh `<script>` trong evidence bị escape.
 - An toàn: chỉ lab, chỉ nghe 127.0.0.1, payload không phá hủy, hạn mức request, CSRF và CSP trên Web UI, cookie không lưu vào CSDL.
-- Hạn chế trung thực: chưa time-based/UNION SQLi, chưa DOM XSS, chưa thử DVWA/Juice Shop (chờ Docker), chưa so sánh với OWASP ZAP.
+- Hạn chế trung thực: chưa time-based/UNION SQLi, chưa DOM XSS, bỏ sót XSS DOM và listing `/external/` trên DVWA, crawler không đi được vào SPA Juice Shop, chưa so sánh với OWASP ZAP (tuần 9).
 
 ## 7. Kế hoạch tiếp theo (tuần 8-9)
-Cài Docker, thử DVWA/Juice Shop, sửa theo góp ý, lập bảng kết quả thực nghiệm và so sánh với OWASP ZAP.
+Sửa theo góp ý, hoàn thiện kết quả thực nghiệm (đã có bảng DVWA/Juice Shop) và so sánh với OWASP ZAP.
 
 ## Xử lý sự cố nhanh
 - Cổng bận: `python -X utf8 -m scanner.web --port 5001`.

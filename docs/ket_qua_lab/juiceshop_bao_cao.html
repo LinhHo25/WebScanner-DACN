@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Báo cáo dò quét lỗ hổng - http://127.0.0.1:3000/</title>
+<style>
+
+@page { size: A4; margin: 1.8cm 1.6cm; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; color: #1f2933; line-height: 1.4; margin: 0; }
+.page { max-width: 980px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 20pt; margin: 0 0 4px 0; color: #12355b; }
+h2 { font-size: 14pt; color: #12355b; border-bottom: 2px solid #12355b; padding-bottom: 3px; margin: 22px 0 8px 0; }
+h3 { font-size: 11.5pt; margin: 14px 0 6px 0; color: #1f2933; }
+.cover { border: 1px solid #b8c4d0; background-color: #eef3f8; padding: 14px 16px; }
+.sub { color: #52606d; font-size: 9.5pt; }
+table { border-collapse: collapse; width: 100%; }
+th { background-color: #12355b; color: #ffffff; text-align: left; padding: 4px 6px; font-size: 9.5pt; }
+td { border: 1px solid #cbd2d9; padding: 4px 6px; vertical-align: top; font-size: 9.5pt; }
+table.kv td.k { width: 22%; background-color: #f3f5f7; font-weight: bold; }
+.badge { color: #ffffff; padding: 1px 6px; font-weight: bold; font-size: 8.5pt; }
+.sev-CRITICAL { background-color: #7b1fa2; }
+.sev-HIGH { background-color: #c62828; }
+.sev-MEDIUM { background-color: #ef6c00; }
+.sev-LOW { background-color: #1565c0; }
+.sev-INFO { background-color: #607d8b; }
+.finding { border: 1px solid #cbd2d9; margin: 0 0 8px 0; padding: 6px 8px; }
+.finding .meta { font-size: 9pt; color: #52606d; }
+pre.evidence { background-color: #f3f5f7; border: 1px solid #d9e0e6; padding: 4px 6px; font-size: 8.5pt; font-family: Consolas, monospace; white-space: pre-wrap; word-wrap: break-word; margin: 4px 0; }
+.rec { color: #1b5e20; }
+.note { border: 1px solid #e0c36a; background-color: #fff8e1; padding: 6px 10px; font-size: 9pt; margin-top: 18px; }
+.num { text-align: right; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="cover">
+  <h1>Báo cáo dò quét lỗ hổng website</h1>
+  <div class="sub">WebScanner-DACN/0.1 (phiên bản 0.1.0) - đồ án chuyên ngành, HUTECH</div>
+  <table class="kv" style="margin-top:10px;">
+    <tr><td class="k">Mục tiêu</td><td>http://127.0.0.1:3000/</td></tr>
+    <tr><td class="k">Mã lần quét</td><td>#3</td></tr>
+    <tr><td class="k">Bắt đầu</td><td>2026-11-28 19:58:46</td></tr>
+    <tr><td class="k">Kết thúc</td><td>2026-11-28 19:58:47</td></tr>
+    <tr><td class="k">Trạng thái</td><td>done</td></tr>
+    <tr><td class="k">Cấu hình</td><td>độ sâu crawl tối đa 3; tối đa 50 trang; nghỉ 0.0 giây giữa hai request; tối đa 400 request cho mỗi plugin chủ động</td></tr>
+    <tr><td class="k">Plugin đã chạy</td><td>headers, sqli, xss, exposed_files</td></tr>
+    <tr><td class="k">Xuất báo cáo lúc</td><td>2026-11-28 19:58:48</td></tr>
+  </table>
+</div>
+
+<h2>1. Tổng quan kết quả</h2>
+<p>Đã crawl <b>1</b> trang, tìm thấy <b>0</b> form và ghi nhận
+<b>4</b> phát hiện.</p>
+
+<h3>Theo mức độ nghiêm trọng</h3>
+<table>
+  <tr><th>Mức độ</th><th class="num">Số phát hiện</th></tr>
+  
+  <tr><td><span class="badge sev-CRITICAL">CRITICAL</span></td><td class="num">0</td></tr>
+  
+  <tr><td><span class="badge sev-HIGH">HIGH</span></td><td class="num">0</td></tr>
+  
+  <tr><td><span class="badge sev-MEDIUM">MEDIUM</span></td><td class="num">2</td></tr>
+  
+  <tr><td><span class="badge sev-LOW">LOW</span></td><td class="num">1</td></tr>
+  
+  <tr><td><span class="badge sev-INFO">INFO</span></td><td class="num">1</td></tr>
+  
+</table>
+
+<h3>Theo loại lỗ hổng</h3>
+
+<table>
+  <tr><th>Loại</th><th>Mức cao nhất</th><th class="num">Số phát hiện</th></tr>
+  
+  <tr><td>Bật liệt kê thư mục (Directory listing) <span class="sub">(directory-listing)</span></td>
+      <td><span class="badge sev-MEDIUM">MEDIUM</span></td>
+      <td class="num">1</td></tr>
+  
+  <tr><td>Thiếu header bảo mật <span class="sub">(missing-security-header)</span></td>
+      <td><span class="badge sev-MEDIUM">MEDIUM</span></td>
+      <td class="num">2</td></tr>
+  
+  <tr><td>robots.txt tiết lộ đường dẫn <span class="sub">(robots-txt)</span></td>
+      <td><span class="badge sev-INFO">INFO</span></td>
+      <td class="num">1</td></tr>
+  
+</table>
+
+
+
+
+<h2>2. Chi tiết các phát hiện</h2>
+
+<h3>1. Bật liệt kê thư mục (Directory listing) (1)</h3>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Bật liệt kê thư mục (Directory listing)</b>
+    <div class="meta">URL: http://127.0.0.1:3000/ftp/</div>
+    <div>Máy chủ liệt kê nội dung thư mục, kẻ tấn công thấy được file không được liên kết.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">HTTP 200, nội dung chứa: &#39;&lt;title&gt;listing directory /&#39;</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Tắt directory listing (Apache: Options -Indexes; Nginx: autoindex off) và thêm file index.</div>
+  </div>
+  
+
+<h3>2. Thiếu header bảo mật (2)</h3>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:3000/</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:3000/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+
+<h3>3. robots.txt tiết lộ đường dẫn (1)</h3>
+  
+  <div class="finding">
+    <span class="badge sev-INFO">INFO</span>
+    <b>robots.txt tiết lộ đường dẫn</b>
+    <div class="meta">URL: http://127.0.0.1:3000/robots.txt</div>
+    <div>robots.txt công khai; các đường dẫn Disallow cho kẻ tấn công biết nơi cần dò.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">1 dòng Disallow: /ftp</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Không dùng robots.txt để giấu tài nguyên nhạy cảm; bảo vệ chúng bằng xác thực.</div>
+  </div>
+  
+
+
+<h2>3. Các trang đã crawl (1)</h2>
+<table>
+  <tr><th>Mã</th><th>Độ sâu</th><th>URL</th><th class="num">Form</th></tr>
+  
+  <tr><td>200</td><td>0</td><td>http://127.0.0.1:3000/</td><td class="num">0</td></tr>
+  
+</table>
+
+<h2>4. Các form tìm thấy (0)</h2>
+
+<p>Không tìm thấy form nào.</p>
+
+
+<div class="note">
+  <b>Lưu ý:</b> WebScanner-DACN/0.1 là công cụ phục vụ học tập, <b>chỉ dùng để quét localhost hoặc lab tự dựng</b>
+  (DVWA, OWASP Juice Shop...). Kết quả tự động có thể có cảnh báo sai hoặc bỏ sót, cần được kiểm chứng thủ công.
+  Quét website của người khác khi chưa được phép là vi phạm pháp luật.
+</div>
+
+</div>
+</body>
+</html>

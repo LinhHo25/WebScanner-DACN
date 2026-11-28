@@ -1,0 +1,53 @@
+{
+  "target": "http://127.0.0.1:3000/",
+  "started_at": "2026-11-28T19:58:46",
+  "finished_at": "2026-11-28T19:58:47",
+  "pages": [
+    {
+      "url": "http://127.0.0.1:3000/",
+      "status_code": 200,
+      "depth": 0,
+      "content_type": "text/html; charset=UTF-8",
+      "forms": []
+    }
+  ],
+  "findings": [
+    {
+      "type": "directory-listing",
+      "url": "http://127.0.0.1:3000/ftp/",
+      "param": "",
+      "severity": "MEDIUM",
+      "evidence": "HTTP 200, nội dung chứa: '<title>listing directory /'",
+      "description": "Máy chủ liệt kê nội dung thư mục, kẻ tấn công thấy được file không được liên kết.",
+      "recommendation": "Tắt directory listing (Apache: Options -Indexes; Nginx: autoindex off) và thêm file index."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:3000/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:3000/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "robots-txt",
+      "url": "http://127.0.0.1:3000/robots.txt",
+      "param": "",
+      "severity": "INFO",
+      "evidence": "1 dòng Disallow: /ftp",
+      "description": "robots.txt công khai; các đường dẫn Disallow cho kẻ tấn công biết nơi cần dò.",
+      "recommendation": "Không dùng robots.txt để giấu tài nguyên nhạy cảm; bảo vệ chúng bằng xác thực."
+    }
+  ],
+  "errors": []
+}

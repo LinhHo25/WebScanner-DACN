@@ -31,7 +31,8 @@ mục tiêu có địa chỉ công cộng (xem `scanner/scope.py`), nhưng trác
 | Callback tiến trình trong `Engine` (crawl, bắt đầu/kết thúc từng plugin) | xong |
 | Xuất báo cáo HTML/PDF (`scanner/report.py`, lệnh `report`, tùy chọn `--report`) - Đăng | xong |
 | Web UI Flask (quét mới, tiến trình, kết quả, lịch sử, tải báo cáo) - Linh | xong |
-| Lab Docker (DVWA, Juice Shop) | có file cấu hình, **chưa kiểm chứng** (chưa cài Docker) |
+| Lab Docker (DVWA, Juice Shop) + `lab/setup_dvwa.py` | xong, đã chạy thật ngày 28/11/2026 |
+| Tùy chọn `--exclude`, `--seed-url`; thử nghiệm thật trên DVWA/Juice Shop | xong, kết quả ở `docs/ket_qua_lab/README.md` |
 
 ## Cài đặt và chạy
 
@@ -44,8 +45,15 @@ python -m venv .venv
 pip install -r requirements.txt
 
 # Chạy thử trên máy chủ cục bộ
-python -X utf8 -m scanner scan http://localhost:8081/ --max-depth 2 --max-pages 50
+python -X utf8 -m scanner scan http://127.0.0.1:8000/ --max-depth 2 --max-pages 50
+
+# Lab Docker: DVWA cần đăng nhập, dùng cookie do lab/setup_dvwa.py in ra và --exclude để không phá phiên
+cd lab; docker compose up -d; cd ..
+$c = python -X utf8 lab/setup_dvwa.py --quiet
+python -X utf8 -m scanner scan http://127.0.0.1:8081/ --cookie $c --exclude "setup\.php|security\.php|logout"
 ```
+Tùy chọn mới: `--exclude <regex>` (lặp lại được; URL khớp không được crawl và không bị gửi payload, có cả ô trong Web UI) và
+`--seed-url <url>` (URL xuất phát bổ sung do người dùng cung cấp, cùng origin, ví dụ endpoint API của SPA).
 
 ### Web UI
 
@@ -127,7 +135,9 @@ và bị giới hạn số request (`--max-requests`).
 
 - Chưa có time-based SQLi (blind dựa trên thời gian), chưa có UNION/stacked.
 - Chưa phát hiện DOM-based XSS (cần trình duyệt thật); XSS chỉ xét ngữ cảnh thân trang và thuộc tính.
-- Chưa thử trên DVWA và Juice Shop vì máy chưa cài được Docker; hiện kiểm chứng bằng mini lab và pytest.
+- Đã thử trên DVWA (mức low) và Juice Shop (xem `docs/ket_qua_lab/README.md`): phát hiện đủ SQLi, SQLi mù, XSS phản chiếu/lưu trữ,
+  phpinfo, directory listing, thiếu header; bỏ sót XSS DOM và listing `/external/`. Juice Shop là SPA nên crawler HTML chỉ thấy trang gốc;
+  lỗi API chỉ phát hiện được khi cung cấp thủ công `--seed-url`. Chưa so sánh với OWASP ZAP (tuần 9).
 - Web UI chưa có đăng nhập/phân quyền (chỉ nghe 127.0.0.1, một người dùng); trạng thái tiến trình nằm trong bộ nhớ nên mất khi tắt máy chủ (kết quả đã lưu vẫn còn). PDF dựng bằng xhtml2pdf nên bố cục đơn giản hơn bản HTML.
 - Crawler chưa đăng nhập tự động (dùng `--cookie`), chưa chạy JavaScript.
 

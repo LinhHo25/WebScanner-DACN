@@ -1,0 +1,21 @@
+Lần quét #4: http://127.0.0.1:3000/
+Bắt đầu: 2026-11-28T19:58:48  Kết thúc: 2026-11-28T19:58:49  Trạng thái: done
+Cấu hình: max_depth=3, max_pages=50
+
+== Trang (2) ==
+  [200] depth=0 http://127.0.0.1:3000/  (form: 0)
+  [200] depth=0 http://127.0.0.1:3000/rest/products/search?q=test  (form: 0)
+
+== Phát hiện (5) ==
+  [HIGH] sql-injection | q | http://127.0.0.1:3000/rest/products/search
+      Phát hiện SQL Injection dựa trên lỗi (SQLite): chèn ký tự "'" vào tham số làm CSDL trả về thông báo lỗi cú pháp.
+  [MEDIUM] directory-listing |  | http://127.0.0.1:3000/ftp/
+      Máy chủ liệt kê nội dung thư mục, kẻ tấn công thấy được file không được liên kết.
+  [MEDIUM] missing-security-header | Content-Security-Policy | http://127.0.0.1:3000/
+      Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.
+  [LOW] missing-security-header | Referrer-Policy | http://127.0.0.1:3000/
+      Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.
+  [INFO] robots-txt |  | http://127.0.0.1:3000/robots.txt
+      robots.txt công khai; các đường dẫn Disallow cho kẻ tấn công biết nơi cần dò.
+
+Tổng hợp theo mức độ: HIGH: 1, MEDIUM: 2, LOW: 1, INFO: 1

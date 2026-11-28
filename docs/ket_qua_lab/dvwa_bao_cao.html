@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Báo cáo dò quét lỗ hổng - http://127.0.0.1:8081/</title>
+<style>
+
+@page { size: A4; margin: 1.8cm 1.6cm; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; color: #1f2933; line-height: 1.4; margin: 0; }
+.page { max-width: 980px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 20pt; margin: 0 0 4px 0; color: #12355b; }
+h2 { font-size: 14pt; color: #12355b; border-bottom: 2px solid #12355b; padding-bottom: 3px; margin: 22px 0 8px 0; }
+h3 { font-size: 11.5pt; margin: 14px 0 6px 0; color: #1f2933; }
+.cover { border: 1px solid #b8c4d0; background-color: #eef3f8; padding: 14px 16px; }
+.sub { color: #52606d; font-size: 9.5pt; }
+table { border-collapse: collapse; width: 100%; }
+th { background-color: #12355b; color: #ffffff; text-align: left; padding: 4px 6px; font-size: 9.5pt; }
+td { border: 1px solid #cbd2d9; padding: 4px 6px; vertical-align: top; font-size: 9.5pt; }
+table.kv td.k { width: 22%; background-color: #f3f5f7; font-weight: bold; }
+.badge { color: #ffffff; padding: 1px 6px; font-weight: bold; font-size: 8.5pt; }
+.sev-CRITICAL { background-color: #7b1fa2; }
+.sev-HIGH { background-color: #c62828; }
+.sev-MEDIUM { background-color: #ef6c00; }
+.sev-LOW { background-color: #1565c0; }
+.sev-INFO { background-color: #607d8b; }
+.finding { border: 1px solid #cbd2d9; margin: 0 0 8px 0; padding: 6px 8px; }
+.finding .meta { font-size: 9pt; color: #52606d; }
+pre.evidence { background-color: #f3f5f7; border: 1px solid #d9e0e6; padding: 4px 6px; font-size: 8.5pt; font-family: Consolas, monospace; white-space: pre-wrap; word-wrap: break-word; margin: 4px 0; }
+.rec { color: #1b5e20; }
+.note { border: 1px solid #e0c36a; background-color: #fff8e1; padding: 6px 10px; font-size: 9pt; margin-top: 18px; }
+.num { text-align: right; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="cover">
+  <h1>Báo cáo dò quét lỗ hổng website</h1>
+  <div class="sub">WebScanner-DACN/0.1 (phiên bản 0.1.0) - đồ án chuyên ngành, HUTECH</div>
+  <table class="kv" style="margin-top:10px;">
+    <tr><td class="k">Mục tiêu</td><td>http://127.0.0.1:8081/</td></tr>
+    <tr><td class="k">Mã lần quét</td><td>#1</td></tr>
+    <tr><td class="k">Bắt đầu</td><td>2026-11-28 19:57:31</td></tr>
+    <tr><td class="k">Kết thúc</td><td>2026-11-28 19:58:43</td></tr>
+    <tr><td class="k">Trạng thái</td><td>done</td></tr>
+    <tr><td class="k">Cấu hình</td><td>độ sâu crawl tối đa 3; tối đa 80 trang; nghỉ 0.05 giây giữa hai request; tối đa 400 request cho mỗi plugin chủ động</td></tr>
+    <tr><td class="k">Plugin đã chạy</td><td>headers, sqli, xss, exposed_files</td></tr>
+    <tr><td class="k">Xuất báo cáo lúc</td><td>2026-11-28 19:58:44</td></tr>
+  </table>
+</div>
+
+<h2>1. Tổng quan kết quả</h2>
+<p>Đã crawl <b>26</b> trang, tìm thấy <b>13</b> form và ghi nhận
+<b>116</b> phát hiện.</p>
+
+<h3>Theo mức độ nghiêm trọng</h3>
+<table>
+  <tr><th>Mức độ</th><th class="num">Số phát hiện</th></tr>
+  
+  <tr><td><span class="badge sev-CRITICAL">CRITICAL</span></td><td class="num">0</td></tr>
+  
+  <tr><td><span class="badge sev-HIGH">HIGH</span></td><td class="num">4</td></tr>
+  
+  <tr><td><span class="badge sev-MEDIUM">MEDIUM</span></td><td class="num">59</td></tr>
+  
+  <tr><td><span class="badge sev-LOW">LOW</span></td><td class="num">52</td></tr>
+  
+  <tr><td><span class="badge sev-INFO">INFO</span></td><td class="num">1</td></tr>
+  
+</table>
+
+<h3>Theo loại lỗ hổng</h3>
+
+<table>
+  <tr><th>Loại</th><th>Mức cao nhất</th><th class="num">Số phát hiện</th></tr>
+  
+  <tr><td>SQL Injection <span class="sub">(sql-injection)</span></td>
+      <td><span class="badge sev-HIGH">HIGH</span></td>
+      <td class="num">3</td></tr>
+  
+  <tr><td>XSS lưu trữ (Stored XSS) <span class="sub">(xss-stored)</span></td>
+      <td><span class="badge sev-HIGH">HIGH</span></td>
+      <td class="num">1</td></tr>
+  
+  <tr><td>Bật liệt kê thư mục (Directory listing) <span class="sub">(directory-listing)</span></td>
+      <td><span class="badge sev-MEDIUM">MEDIUM</span></td>
+      <td class="num">3</td></tr>
+  
+  <tr><td>File/đường dẫn nhạy cảm bị lộ <span class="sub">(exposed-file)</span></td>
+      <td><span class="badge sev-MEDIUM">MEDIUM</span></td>
+      <td class="num">1</td></tr>
+  
+  <tr><td>Thiếu header bảo mật <span class="sub">(missing-security-header)</span></td>
+      <td><span class="badge sev-MEDIUM">MEDIUM</span></td>
+      <td class="num">103</td></tr>
+  
+  <tr><td>XSS phản chiếu (Reflected XSS) <span class="sub">(xss-reflected)</span></td>
+      <td><span class="badge sev-MEDIUM">MEDIUM</span></td>
+      <td class="num">4</td></tr>
+  
+  <tr><td>robots.txt tiết lộ đường dẫn <span class="sub">(robots-txt)</span></td>
+      <td><span class="badge sev-INFO">INFO</span></td>
+      <td class="num">1</td></tr>
+  
+</table>
+
+
+
+
+<h2>2. Chi tiết các phát hiện</h2>
+
+<h3>1. SQL Injection (3)</h3>
+  
+  <div class="finding">
+    <span class="badge sev-HIGH">HIGH</span>
+    <b>SQL Injection</b> - tham số/đối tượng: <b>username</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/brute/</div>
+    <div>Phát hiện SQL Injection dựa trên lỗi (MySQL/MariaDB): chèn ký tự &#34;&#39;&#34; vào tham số làm CSDL trả về thông báo lỗi cú pháp.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">GET | Payload: &#34;test&#39;&#34; | Lỗi MySQL/MariaDB: &lt;pre&gt;You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server v</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Dùng câu lệnh tham số hóa (prepared statement / parameterized query) hoặc ORM thay vì nối chuỗi vào câu SQL; kiểm tra kiểu và độ dài dữ liệu đầu vào; cấp cho tài khoản CSDL quyền tối thiểu; không hiển thị thông báo lỗi CSDL cho người dùng.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-HIGH">HIGH</span>
+    <b>SQL Injection</b> - tham số/đối tượng: <b>id</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/sqli/</div>
+    <div>Phát hiện SQL Injection dựa trên lỗi (MySQL/MariaDB): chèn ký tự &#34;&#39;&#34; vào tham số làm CSDL trả về thông báo lỗi cú pháp.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">GET | Payload: &#34;test&#39;&#34; | Lỗi MySQL/MariaDB: &lt;pre&gt;You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server v</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Dùng câu lệnh tham số hóa (prepared statement / parameterized query) hoặc ORM thay vì nối chuỗi vào câu SQL; kiểm tra kiểu và độ dài dữ liệu đầu vào; cấp cho tài khoản CSDL quyền tối thiểu; không hiển thị thông báo lỗi CSDL cho người dùng.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-HIGH">HIGH</span>
+    <b>SQL Injection</b> - tham số/đối tượng: <b>id</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/sqli_blind/</div>
+    <div>Phát hiện SQL Injection dựa trên so sánh đúng/sai (ngữ cảnh chuỗi nháy đơn): điều kiện đúng cho trang giống bình thường, điều kiện sai cho trang khác hẳn, lặp lại với hai cặp payload.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">GET | Cặp payload: &#34;1&#39; AND &#39;1&#39;=&#39;1&#34; (đúng) / &#34;1&#39; AND &#39;1&#39;=&#39;2&#34; (sai) | độ giống đúng-gốc = 1.00, đúng-sai = 1.00</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Dùng câu lệnh tham số hóa (prepared statement / parameterized query) hoặc ORM thay vì nối chuỗi vào câu SQL; kiểm tra kiểu và độ dài dữ liệu đầu vào; cấp cho tài khoản CSDL quyền tối thiểu; không hiển thị thông báo lỗi CSDL cho người dùng.</div>
+  </div>
+  
+
+<h3>2. XSS lưu trữ (Stored XSS) (1)</h3>
+  
+  <div class="finding">
+    <span class="badge sev-HIGH">HIGH</span>
+    <b>XSS lưu trữ (Stored XSS)</b> - tham số/đối tượng: <b>txtName, mtxMessage</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/xss_s/</div>
+    <div>Dữ liệu người dùng gửi qua form được lưu và xuất ra trang mà không mã hóa HTML, mọi người xem trang đều bị ảnh hưởng (XSS lưu trữ).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">POST | Payload: xs0984c3cf&#39;&#34;&lt;zzxs0984c3cf&gt; | Sau khi gửi form, tải lại http://127.0.0.1:8081/vulnerabilities/xss_s/ vẫn thấy marker không mã hóa (ngữ cảnh thẻ HTML): id=&#34;guestbook_comments&#34;&gt;Name: xs0984c3cf&#39;&#34;&lt;zzxs0984c3cf&gt;&lt;br /&gt;Message: xs0984c3cf&#39;&#34;&lt;zzxs0984c3cf&gt;&lt;br /&gt;&lt;/div&gt; &lt;br /&gt;</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Mã hóa dữ liệu khi xuất ra HTML theo ngữ cảnh (HTML body, thuộc tính, JavaScript, URL) bằng thư viện của framework; kiểm tra và lọc dữ liệu đầu vào; thêm header Content-Security-Policy để hạn chế script chạy trái phép; đặt cờ HttpOnly cho cookie phiên.</div>
+  </div>
+  
+
+<h3>3. Bật liệt kê thư mục (Directory listing) (3)</h3>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Bật liệt kê thư mục (Directory listing)</b>
+    <div class="meta">URL: http://127.0.0.1:8081/config/</div>
+    <div>Máy chủ liệt kê nội dung thư mục, kẻ tấn công thấy được file không được liên kết.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">HTTP 200, nội dung chứa: &#39;&lt;title&gt;Index of /&#39;</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Tắt directory listing (Apache: Options -Indexes; Nginx: autoindex off) và thêm file index.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Bật liệt kê thư mục (Directory listing)</b>
+    <div class="meta">URL: http://127.0.0.1:8081/docs/</div>
+    <div>Máy chủ liệt kê nội dung thư mục, kẻ tấn công thấy được file không được liên kết.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">HTTP 200, nội dung chứa: &#39;&lt;title&gt;Index of /&#39;</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Tắt directory listing (Apache: Options -Indexes; Nginx: autoindex off) và thêm file index.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Bật liệt kê thư mục (Directory listing)</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/</div>
+    <div>Máy chủ liệt kê nội dung thư mục, kẻ tấn công thấy được file không được liên kết.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">HTTP 200, nội dung chứa: &#39;&lt;title&gt;Index of /&#39;</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Tắt directory listing (Apache: Options -Indexes; Nginx: autoindex off) và thêm file index.</div>
+  </div>
+  
+
+<h3>4. File/đường dẫn nhạy cảm bị lộ (1)</h3>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>File/đường dẫn nhạy cảm bị lộ</b> - tham số/đối tượng: <b>phpinfo.php</b>
+    <div class="meta">URL: http://127.0.0.1:8081/phpinfo.php</div>
+    <div>Trang phpinfo() làm lộ phiên bản PHP, đường dẫn, module và biến môi trường.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">HTTP 200, nội dung khớp chữ ký của phpinfo.php: &#39;&lt;!DOCTYPE html PUBLIC &#34;-//W3C//DTD XHTML 1.0 Transitional//EN&#34; &#34;DTD/xhtml1-trans&#39;</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Xóa file khỏi thư mục web hoặc chặn truy cập ở cấp máy chủ (deny ... / location ~ /\.); không đặt bản sao lưu, file cấu hình và thư mục điều khiển phiên bản trong webroot.</div>
+  </div>
+  
+
+<h3>5. Thiếu header bảo mật (103)</h3>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/about.php</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/about.php</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=PDF</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=PDF</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=PHPIDS-license</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=PHPIDS-license</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=changelog</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=changelog</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=copying</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=copying</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=readme</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=readme</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/phpinfo.php</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/phpinfo.php</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/brute/</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/brute/</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/captcha/</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/captcha/</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/csp/</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/csrf/</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/csrf/</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/exec/</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/exec/</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=file1.php</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=file1.php</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=file2.php</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=file2.php</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=file3.php</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=file3.php</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=include.php</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=include.php</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/javascript/</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/javascript/</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/sqli/</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/sqli/</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/sqli_blind/</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/sqli_blind/</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/upload/</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/upload/</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/weak_id/</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/weak_id/</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/xss_d/</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/xss_d/</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/xss_r/</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/xss_r/</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Content-Security-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/xss_s/</div>
+    <div>Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Content-Security-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src &#39;self&#39;.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Frame-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/xss_s/</div>
+    <div>Trang có thể bị nhúng vào &lt;iframe&gt; của site khác, tạo điều kiện cho clickjacking.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Frame-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/about.php</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/about.php</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=PDF</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=PDF</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=PHPIDS-license</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=PHPIDS-license</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=changelog</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=changelog</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=copying</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=copying</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=readme</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/instructions.php?doc=readme</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/phpinfo.php</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/phpinfo.php</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/brute/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/brute/</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/captcha/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/captcha/</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/csp/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/csp/</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/csrf/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/csrf/</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/exec/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/exec/</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=file1.php</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=file1.php</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=file2.php</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=file2.php</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=file3.php</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=file3.php</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=include.php</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/fi/?page=include.php</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/javascript/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/javascript/</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/sqli/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/sqli/</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/sqli_blind/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/sqli_blind/</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/upload/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/upload/</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/weak_id/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/weak_id/</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/xss_d/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/xss_d/</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/xss_r/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/xss_r/</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>Referrer-Policy</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/xss_s/</div>
+    <div>Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header Referrer-Policy</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn).</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-LOW">LOW</span>
+    <b>Thiếu header bảo mật</b> - tham số/đối tượng: <b>X-Content-Type-Options</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/xss_s/</div>
+    <div>Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">Response không có header X-Content-Type-Options</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Thêm X-Content-Type-Options: nosniff.</div>
+  </div>
+  
+
+<h3>6. XSS phản chiếu (Reflected XSS) (4)</h3>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>XSS phản chiếu (Reflected XSS)</b> - tham số/đối tượng: <b>username</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/brute/</div>
+    <div>Giá trị của tham số được phản chiếu trong trang mà không mã hóa HTML, kẻ tấn công có thể chèn thẻ/script vào trang nạn nhân (XSS phản chiếu).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">GET | Payload: xs77990850&#39;&#34;&lt;zzxs77990850&gt; | Phản chiếu không mã hóa (ngữ cảnh thẻ HTML): version for the right syntax to use near &#39;&#34;&lt;zzxs77990850&gt;&#39; AND password = &#39;098f6bcd4621d373cade4e832627b4f6&#39;&#39; at line 1&lt;</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Mã hóa dữ liệu khi xuất ra HTML theo ngữ cảnh (HTML body, thuộc tính, JavaScript, URL) bằng thư viện của framework; kiểm tra và lọc dữ liệu đầu vào; thêm header Content-Security-Policy để hạn chế script chạy trái phép; đặt cờ HttpOnly cho cookie phiên.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>XSS phản chiếu (Reflected XSS)</b> - tham số/đối tượng: <b>include</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/csp/</div>
+    <div>Giá trị của tham số được phản chiếu trong trang mà không mã hóa HTML, kẻ tấn công có thể chèn thẻ/script vào trang nạn nhân (XSS phản chiếu).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">POST | Payload: xsc0a3bc1e&#39;&#34;&lt;zzxsc0a3bc1e&gt; | Phản chiếu không mã hóa (ngữ cảnh thẻ HTML): able_code_area&#34;&gt; &lt;script src=&#39;xsc0a3bc1e&#39;&#34;&lt;zzxsc0a3bc1e&gt;&#39;&gt;&lt;/script&gt; &lt;form name=&#34;csp&#34; method=&#34;POST&#34;&gt; &lt;p&gt;You can includ</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Mã hóa dữ liệu khi xuất ra HTML theo ngữ cảnh (HTML body, thuộc tính, JavaScript, URL) bằng thư viện của framework; kiểm tra và lọc dữ liệu đầu vào; thêm header Content-Security-Policy để hạn chế script chạy trái phép; đặt cờ HttpOnly cho cookie phiên.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>XSS phản chiếu (Reflected XSS)</b> - tham số/đối tượng: <b>id</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/sqli/</div>
+    <div>Giá trị của tham số được phản chiếu trong trang mà không mã hóa HTML, kẻ tấn công có thể chèn thẻ/script vào trang nạn nhân (XSS phản chiếu).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">GET | Payload: xs2f313b49&#39;&#34;&lt;zzxs2f313b49&gt; | Phản chiếu không mã hóa (ngữ cảnh thẻ HTML): version for the right syntax to use near &#39;&#34;&lt;zzxs2f313b49&gt;&#39;&#39; at line 1&lt;/pre&gt;</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Mã hóa dữ liệu khi xuất ra HTML theo ngữ cảnh (HTML body, thuộc tính, JavaScript, URL) bằng thư viện của framework; kiểm tra và lọc dữ liệu đầu vào; thêm header Content-Security-Policy để hạn chế script chạy trái phép; đặt cờ HttpOnly cho cookie phiên.</div>
+  </div>
+  
+  <div class="finding">
+    <span class="badge sev-MEDIUM">MEDIUM</span>
+    <b>XSS phản chiếu (Reflected XSS)</b> - tham số/đối tượng: <b>name</b>
+    <div class="meta">URL: http://127.0.0.1:8081/vulnerabilities/xss_r/</div>
+    <div>Giá trị của tham số được phản chiếu trong trang mà không mã hóa HTML, kẻ tấn công có thể chèn thẻ/script vào trang nạn nhân (XSS phản chiếu).</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">GET | Payload: xsab561ed8&#39;&#34;&lt;zzxsab561ed8&gt; | Phản chiếu không mã hóa (ngữ cảnh thẻ HTML): &lt;/p&gt; &lt;/form&gt; &lt;pre&gt;Hello xsab561ed8&#39;&#34;&lt;zzxsab561ed8&gt;&lt;/pre&gt; &lt;/div&gt; &lt;h2&gt;More Information&lt;/h2&gt; &lt;ul&gt; &lt;li&gt;&lt;a</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Mã hóa dữ liệu khi xuất ra HTML theo ngữ cảnh (HTML body, thuộc tính, JavaScript, URL) bằng thư viện của framework; kiểm tra và lọc dữ liệu đầu vào; thêm header Content-Security-Policy để hạn chế script chạy trái phép; đặt cờ HttpOnly cho cookie phiên.</div>
+  </div>
+  
+
+<h3>7. robots.txt tiết lộ đường dẫn (1)</h3>
+  
+  <div class="finding">
+    <span class="badge sev-INFO">INFO</span>
+    <b>robots.txt tiết lộ đường dẫn</b>
+    <div class="meta">URL: http://127.0.0.1:8081/robots.txt</div>
+    <div>robots.txt công khai; các đường dẫn Disallow cho kẻ tấn công biết nơi cần dò.</div>
+    <div><b>Bằng chứng:</b></div>
+    <pre class="evidence">1 dòng Disallow: /</pre>
+    <div class="rec"><b>Khuyến nghị:</b> Không dùng robots.txt để giấu tài nguyên nhạy cảm; bảo vệ chúng bằng xác thực.</div>
+  </div>
+  
+
+
+<h2>3. Các trang đã crawl (26)</h2>
+<table>
+  <tr><th>Mã</th><th>Độ sâu</th><th>URL</th><th class="num">Form</th></tr>
+  
+  <tr><td>200</td><td>0</td><td>http://127.0.0.1:8081/</td><td class="num">0</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/instructions.php</td><td class="num">0</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/vulnerabilities/brute/</td><td class="num">1</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/vulnerabilities/exec/</td><td class="num">1</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/vulnerabilities/csrf/</td><td class="num">1</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/vulnerabilities/fi/?page=include.php</td><td class="num">0</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/vulnerabilities/upload/</td><td class="num">1</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/vulnerabilities/captcha/</td><td class="num">1</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/vulnerabilities/sqli/</td><td class="num">1</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/vulnerabilities/sqli_blind/</td><td class="num">1</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/vulnerabilities/weak_id/</td><td class="num">1</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/vulnerabilities/xss_d/</td><td class="num">1</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/vulnerabilities/xss_r/</td><td class="num">1</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/vulnerabilities/xss_s/</td><td class="num">1</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/vulnerabilities/csp/</td><td class="num">1</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/vulnerabilities/javascript/</td><td class="num">1</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/phpinfo.php</td><td class="num">0</td></tr>
+  
+  <tr><td>200</td><td>1</td><td>http://127.0.0.1:8081/about.php</td><td class="num">0</td></tr>
+  
+  <tr><td>200</td><td>2</td><td>http://127.0.0.1:8081/instructions.php?doc=readme</td><td class="num">0</td></tr>
+  
+  <tr><td>200</td><td>2</td><td>http://127.0.0.1:8081/instructions.php?doc=PDF</td><td class="num">0</td></tr>
+  
+  <tr><td>200</td><td>2</td><td>http://127.0.0.1:8081/instructions.php?doc=changelog</td><td class="num">0</td></tr>
+  
+  <tr><td>200</td><td>2</td><td>http://127.0.0.1:8081/instructions.php?doc=copying</td><td class="num">0</td></tr>
+  
+  <tr><td>200</td><td>2</td><td>http://127.0.0.1:8081/instructions.php?doc=PHPIDS-license</td><td class="num">0</td></tr>
+  
+  <tr><td>200</td><td>2</td><td>http://127.0.0.1:8081/vulnerabilities/fi/?page=file1.php</td><td class="num">0</td></tr>
+  
+  <tr><td>200</td><td>2</td><td>http://127.0.0.1:8081/vulnerabilities/fi/?page=file2.php</td><td class="num">0</td></tr>
+  
+  <tr><td>200</td><td>2</td><td>http://127.0.0.1:8081/vulnerabilities/fi/?page=file3.php</td><td class="num">0</td></tr>
+  
+</table>
+
+<h2>4. Các form tìm thấy (13)</h2>
+
+<table>
+  <tr><th>Phương thức</th><th>Action</th><th>Ô nhập</th></tr>
+  
+  <tr><td>GET</td><td>http://127.0.0.1:8081/vulnerabilities/brute/</td>
+      <td>username:text, password:password, Login:submit</td></tr>
+  
+  <tr><td>POST</td><td>http://127.0.0.1:8081/vulnerabilities/exec/</td>
+      <td>ip:text, Submit:submit</td></tr>
+  
+  <tr><td>GET</td><td>http://127.0.0.1:8081/vulnerabilities/csrf/</td>
+      <td>password_new:password, password_conf:password, Change:submit</td></tr>
+  
+  <tr><td>POST</td><td>http://127.0.0.1:8081/vulnerabilities/upload/</td>
+      <td>MAX_FILE_SIZE:hidden, uploaded:file, Upload:submit</td></tr>
+  
+  <tr><td>POST</td><td>http://127.0.0.1:8081/vulnerabilities/captcha/</td>
+      <td>step:hidden, password_new:password, password_conf:password, Change:submit</td></tr>
+  
+  <tr><td>GET</td><td>http://127.0.0.1:8081/vulnerabilities/sqli/</td>
+      <td>id:text, Submit:submit</td></tr>
+  
+  <tr><td>GET</td><td>http://127.0.0.1:8081/vulnerabilities/sqli_blind/</td>
+      <td>id:text, Submit:submit</td></tr>
+  
+  <tr><td>POST</td><td>http://127.0.0.1:8081/vulnerabilities/weak_id/</td>
+      <td>(không có)</td></tr>
+  
+  <tr><td>GET</td><td>http://127.0.0.1:8081/vulnerabilities/xss_d/</td>
+      <td>default:select</td></tr>
+  
+  <tr><td>GET</td><td>http://127.0.0.1:8081/vulnerabilities/xss_r/</td>
+      <td>name:text</td></tr>
+  
+  <tr><td>POST</td><td>http://127.0.0.1:8081/vulnerabilities/xss_s/</td>
+      <td>txtName:text, mtxMessage:textarea, btnSign:submit, btnClear:submit</td></tr>
+  
+  <tr><td>POST</td><td>http://127.0.0.1:8081/vulnerabilities/csp/</td>
+      <td>include:text</td></tr>
+  
+  <tr><td>POST</td><td>http://127.0.0.1:8081/vulnerabilities/javascript/</td>
+      <td>token:hidden, phrase:text, send:submit</td></tr>
+  
+</table>
+
+
+<div class="note">
+  <b>Lưu ý:</b> WebScanner-DACN/0.1 là công cụ phục vụ học tập, <b>chỉ dùng để quét localhost hoặc lab tự dựng</b>
+  (DVWA, OWASP Juice Shop...). Kết quả tự động có thể có cảnh báo sai hoặc bỏ sót, cần được kiểm chứng thủ công.
+  Quét website của người khác khi chưa được phép là vi phạm pháp luật.
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1471 @@
+{
+  "target": "http://127.0.0.1:8081/",
+  "started_at": "2026-11-28T19:57:31",
+  "finished_at": "2026-11-28T19:58:43",
+  "pages": [
+    {
+      "url": "http://127.0.0.1:8081/",
+      "status_code": 200,
+      "depth": 0,
+      "content_type": "text/html;charset=utf-8",
+      "forms": []
+    },
+    {
+      "url": "http://127.0.0.1:8081/instructions.php",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": []
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/brute/",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8081/vulnerabilities/brute/",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "username",
+              "type": "text",
+              "value": ""
+            },
+            {
+              "name": "password",
+              "type": "password",
+              "value": ""
+            },
+            {
+              "name": "Login",
+              "type": "submit",
+              "value": "Login"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/exec/",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8081/vulnerabilities/exec/",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "ip",
+              "type": "text",
+              "value": ""
+            },
+            {
+              "name": "Submit",
+              "type": "submit",
+              "value": "Submit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/csrf/",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8081/vulnerabilities/csrf/",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "password_new",
+              "type": "password",
+              "value": ""
+            },
+            {
+              "name": "password_conf",
+              "type": "password",
+              "value": ""
+            },
+            {
+              "name": "Change",
+              "type": "submit",
+              "value": "Change"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=include.php",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": []
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/upload/",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8081/vulnerabilities/upload/",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "MAX_FILE_SIZE",
+              "type": "hidden",
+              "value": "100000"
+            },
+            {
+              "name": "uploaded",
+              "type": "file",
+              "value": ""
+            },
+            {
+              "name": "Upload",
+              "type": "submit",
+              "value": "Upload"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/captcha/",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8081/vulnerabilities/captcha/",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "step",
+              "type": "hidden",
+              "value": "1"
+            },
+            {
+              "name": "password_new",
+              "type": "password",
+              "value": ""
+            },
+            {
+              "name": "password_conf",
+              "type": "password",
+              "value": ""
+            },
+            {
+              "name": "Change",
+              "type": "submit",
+              "value": "Change"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/sqli/",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8081/vulnerabilities/sqli/",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "id",
+              "type": "text",
+              "value": ""
+            },
+            {
+              "name": "Submit",
+              "type": "submit",
+              "value": "Submit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/sqli_blind/",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8081/vulnerabilities/sqli_blind/",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "id",
+              "type": "text",
+              "value": ""
+            },
+            {
+              "name": "Submit",
+              "type": "submit",
+              "value": "Submit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/weak_id/",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8081/vulnerabilities/weak_id/",
+          "method": "POST",
+          "inputs": []
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_d/",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8081/vulnerabilities/xss_d/",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "default",
+              "type": "select",
+              "value": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_r/",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8081/vulnerabilities/xss_r/",
+          "method": "GET",
+          "inputs": [
+            {
+              "name": "name",
+              "type": "text",
+              "value": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_s/",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8081/vulnerabilities/xss_s/",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "txtName",
+              "type": "text",
+              "value": ""
+            },
+            {
+              "name": "mtxMessage",
+              "type": "textarea",
+              "value": ""
+            },
+            {
+              "name": "btnSign",
+              "type": "submit",
+              "value": "Sign Guestbook"
+            },
+            {
+              "name": "btnClear",
+              "type": "submit",
+              "value": "Clear Guestbook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/csp/",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8081/vulnerabilities/csp/",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "include",
+              "type": "text",
+              "value": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/javascript/",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": [
+        {
+          "action": "http://127.0.0.1:8081/vulnerabilities/javascript/",
+          "method": "POST",
+          "inputs": [
+            {
+              "name": "token",
+              "type": "hidden",
+              "value": ""
+            },
+            {
+              "name": "phrase",
+              "type": "text",
+              "value": "ChangeMe"
+            },
+            {
+              "name": "send",
+              "type": "submit",
+              "value": "Submit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8081/phpinfo.php",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html; charset=UTF-8",
+      "forms": []
+    },
+    {
+      "url": "http://127.0.0.1:8081/about.php",
+      "status_code": 200,
+      "depth": 1,
+      "content_type": "text/html;charset=utf-8",
+      "forms": []
+    },
+    {
+      "url": "http://127.0.0.1:8081/instructions.php?doc=readme",
+      "status_code": 200,
+      "depth": 2,
+      "content_type": "text/html;charset=utf-8",
+      "forms": []
+    },
+    {
+      "url": "http://127.0.0.1:8081/instructions.php?doc=PDF",
+      "status_code": 200,
+      "depth": 2,
+      "content_type": "text/html;charset=utf-8",
+      "forms": []
+    },
+    {
+      "url": "http://127.0.0.1:8081/instructions.php?doc=changelog",
+      "status_code": 200,
+      "depth": 2,
+      "content_type": "text/html;charset=utf-8",
+      "forms": []
+    },
+    {
+      "url": "http://127.0.0.1:8081/instructions.php?doc=copying",
+      "status_code": 200,
+      "depth": 2,
+      "content_type": "text/html;charset=utf-8",
+      "forms": []
+    },
+    {
+      "url": "http://127.0.0.1:8081/instructions.php?doc=PHPIDS-license",
+      "status_code": 200,
+      "depth": 2,
+      "content_type": "text/html;charset=utf-8",
+      "forms": []
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file1.php",
+      "status_code": 200,
+      "depth": 2,
+      "content_type": "text/html;charset=utf-8",
+      "forms": []
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file2.php",
+      "status_code": 200,
+      "depth": 2,
+      "content_type": "text/html;charset=utf-8",
+      "forms": []
+    },
+    {
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file3.php",
+      "status_code": 200,
+      "depth": 2,
+      "content_type": "text/html;charset=utf-8",
+      "forms": []
+    }
+  ],
+  "findings": [
+    {
+      "type": "sql-injection",
+      "url": "http://127.0.0.1:8081/vulnerabilities/brute/",
+      "param": "username",
+      "severity": "HIGH",
+      "evidence": "GET | Payload: \"test'\" | Lỗi MySQL/MariaDB: <pre>You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server v",
+      "description": "Phát hiện SQL Injection dựa trên lỗi (MySQL/MariaDB): chèn ký tự \"'\" vào tham số làm CSDL trả về thông báo lỗi cú pháp.",
+      "recommendation": "Dùng câu lệnh tham số hóa (prepared statement / parameterized query) hoặc ORM thay vì nối chuỗi vào câu SQL; kiểm tra kiểu và độ dài dữ liệu đầu vào; cấp cho tài khoản CSDL quyền tối thiểu; không hiển thị thông báo lỗi CSDL cho người dùng."
+    },
+    {
+      "type": "sql-injection",
+      "url": "http://127.0.0.1:8081/vulnerabilities/sqli/",
+      "param": "id",
+      "severity": "HIGH",
+      "evidence": "GET | Payload: \"test'\" | Lỗi MySQL/MariaDB: <pre>You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server v",
+      "description": "Phát hiện SQL Injection dựa trên lỗi (MySQL/MariaDB): chèn ký tự \"'\" vào tham số làm CSDL trả về thông báo lỗi cú pháp.",
+      "recommendation": "Dùng câu lệnh tham số hóa (prepared statement / parameterized query) hoặc ORM thay vì nối chuỗi vào câu SQL; kiểm tra kiểu và độ dài dữ liệu đầu vào; cấp cho tài khoản CSDL quyền tối thiểu; không hiển thị thông báo lỗi CSDL cho người dùng."
+    },
+    {
+      "type": "sql-injection",
+      "url": "http://127.0.0.1:8081/vulnerabilities/sqli_blind/",
+      "param": "id",
+      "severity": "HIGH",
+      "evidence": "GET | Cặp payload: \"1' AND '1'='1\" (đúng) / \"1' AND '1'='2\" (sai) | độ giống đúng-gốc = 1.00, đúng-sai = 1.00",
+      "description": "Phát hiện SQL Injection dựa trên so sánh đúng/sai (ngữ cảnh chuỗi nháy đơn): điều kiện đúng cho trang giống bình thường, điều kiện sai cho trang khác hẳn, lặp lại với hai cặp payload.",
+      "recommendation": "Dùng câu lệnh tham số hóa (prepared statement / parameterized query) hoặc ORM thay vì nối chuỗi vào câu SQL; kiểm tra kiểu và độ dài dữ liệu đầu vào; cấp cho tài khoản CSDL quyền tối thiểu; không hiển thị thông báo lỗi CSDL cho người dùng."
+    },
+    {
+      "type": "xss-stored",
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_s/",
+      "param": "txtName, mtxMessage",
+      "severity": "HIGH",
+      "evidence": "POST | Payload: xs0984c3cf'\"<zzxs0984c3cf> | Sau khi gửi form, tải lại http://127.0.0.1:8081/vulnerabilities/xss_s/ vẫn thấy marker không mã hóa (ngữ cảnh thẻ HTML): id=\"guestbook_comments\">Name: xs0984c3cf'\"<zzxs0984c3cf><br />Message: xs0984c3cf'\"<zzxs0984c3cf><br /></div> <br />",
+      "description": "Dữ liệu người dùng gửi qua form được lưu và xuất ra trang mà không mã hóa HTML, mọi người xem trang đều bị ảnh hưởng (XSS lưu trữ).",
+      "recommendation": "Mã hóa dữ liệu khi xuất ra HTML theo ngữ cảnh (HTML body, thuộc tính, JavaScript, URL) bằng thư viện của framework; kiểm tra và lọc dữ liệu đầu vào; thêm header Content-Security-Policy để hạn chế script chạy trái phép; đặt cờ HttpOnly cho cookie phiên."
+    },
+    {
+      "type": "directory-listing",
+      "url": "http://127.0.0.1:8081/config/",
+      "param": "",
+      "severity": "MEDIUM",
+      "evidence": "HTTP 200, nội dung chứa: '<title>Index of /'",
+      "description": "Máy chủ liệt kê nội dung thư mục, kẻ tấn công thấy được file không được liên kết.",
+      "recommendation": "Tắt directory listing (Apache: Options -Indexes; Nginx: autoindex off) và thêm file index."
+    },
+    {
+      "type": "directory-listing",
+      "url": "http://127.0.0.1:8081/docs/",
+      "param": "",
+      "severity": "MEDIUM",
+      "evidence": "HTTP 200, nội dung chứa: '<title>Index of /'",
+      "description": "Máy chủ liệt kê nội dung thư mục, kẻ tấn công thấy được file không được liên kết.",
+      "recommendation": "Tắt directory listing (Apache: Options -Indexes; Nginx: autoindex off) và thêm file index."
+    },
+    {
+      "type": "directory-listing",
+      "url": "http://127.0.0.1:8081/vulnerabilities/",
+      "param": "",
+      "severity": "MEDIUM",
+      "evidence": "HTTP 200, nội dung chứa: '<title>Index of /'",
+      "description": "Máy chủ liệt kê nội dung thư mục, kẻ tấn công thấy được file không được liên kết.",
+      "recommendation": "Tắt directory listing (Apache: Options -Indexes; Nginx: autoindex off) và thêm file index."
+    },
+    {
+      "type": "exposed-file",
+      "url": "http://127.0.0.1:8081/phpinfo.php",
+      "param": "phpinfo.php",
+      "severity": "MEDIUM",
+      "evidence": "HTTP 200, nội dung khớp chữ ký của phpinfo.php: '<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"DTD/xhtml1-trans'",
+      "description": "Trang phpinfo() làm lộ phiên bản PHP, đường dẫn, module và biến môi trường.",
+      "recommendation": "Xóa file khỏi thư mục web hoặc chặn truy cập ở cấp máy chủ (deny ... / location ~ /\\.); không đặt bản sao lưu, file cấu hình và thư mục điều khiển phiên bản trong webroot."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/about.php",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/about.php",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=PDF",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=PDF",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=PHPIDS-license",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=PHPIDS-license",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=changelog",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=changelog",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=copying",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=copying",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=readme",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=readme",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/phpinfo.php",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/phpinfo.php",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/brute/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/brute/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/captcha/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/captcha/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/csp/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/csrf/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/csrf/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/exec/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/exec/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file1.php",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file1.php",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file2.php",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file2.php",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file3.php",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file3.php",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=include.php",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=include.php",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/javascript/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/javascript/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/sqli/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/sqli/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/sqli_blind/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/sqli_blind/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/upload/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/upload/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/weak_id/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/weak_id/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_d/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_d/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_r/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_r/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_s/",
+      "param": "Content-Security-Policy",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header Content-Security-Policy",
+      "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+      "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_s/",
+      "param": "X-Frame-Options",
+      "severity": "MEDIUM",
+      "evidence": "Response không có header X-Frame-Options",
+      "description": "Trang có thể bị nhúng vào <iframe> của site khác, tạo điều kiện cho clickjacking.",
+      "recommendation": "Thêm X-Frame-Options: DENY (hoặc SAMEORIGIN), hoặc CSP frame-ancestors."
+    },
+    {
+      "type": "xss-reflected",
+      "url": "http://127.0.0.1:8081/vulnerabilities/brute/",
+      "param": "username",
+      "severity": "MEDIUM",
+      "evidence": "GET | Payload: xs77990850'\"<zzxs77990850> | Phản chiếu không mã hóa (ngữ cảnh thẻ HTML): version for the right syntax to use near '\"<zzxs77990850>' AND password = '098f6bcd4621d373cade4e832627b4f6'' at line 1<",
+      "description": "Giá trị của tham số được phản chiếu trong trang mà không mã hóa HTML, kẻ tấn công có thể chèn thẻ/script vào trang nạn nhân (XSS phản chiếu).",
+      "recommendation": "Mã hóa dữ liệu khi xuất ra HTML theo ngữ cảnh (HTML body, thuộc tính, JavaScript, URL) bằng thư viện của framework; kiểm tra và lọc dữ liệu đầu vào; thêm header Content-Security-Policy để hạn chế script chạy trái phép; đặt cờ HttpOnly cho cookie phiên."
+    },
+    {
+      "type": "xss-reflected",
+      "url": "http://127.0.0.1:8081/vulnerabilities/csp/",
+      "param": "include",
+      "severity": "MEDIUM",
+      "evidence": "POST | Payload: xsc0a3bc1e'\"<zzxsc0a3bc1e> | Phản chiếu không mã hóa (ngữ cảnh thẻ HTML): able_code_area\"> <script src='xsc0a3bc1e'\"<zzxsc0a3bc1e>'></script> <form name=\"csp\" method=\"POST\"> <p>You can includ",
+      "description": "Giá trị của tham số được phản chiếu trong trang mà không mã hóa HTML, kẻ tấn công có thể chèn thẻ/script vào trang nạn nhân (XSS phản chiếu).",
+      "recommendation": "Mã hóa dữ liệu khi xuất ra HTML theo ngữ cảnh (HTML body, thuộc tính, JavaScript, URL) bằng thư viện của framework; kiểm tra và lọc dữ liệu đầu vào; thêm header Content-Security-Policy để hạn chế script chạy trái phép; đặt cờ HttpOnly cho cookie phiên."
+    },
+    {
+      "type": "xss-reflected",
+      "url": "http://127.0.0.1:8081/vulnerabilities/sqli/",
+      "param": "id",
+      "severity": "MEDIUM",
+      "evidence": "GET | Payload: xs2f313b49'\"<zzxs2f313b49> | Phản chiếu không mã hóa (ngữ cảnh thẻ HTML): version for the right syntax to use near '\"<zzxs2f313b49>'' at line 1</pre>",
+      "description": "Giá trị của tham số được phản chiếu trong trang mà không mã hóa HTML, kẻ tấn công có thể chèn thẻ/script vào trang nạn nhân (XSS phản chiếu).",
+      "recommendation": "Mã hóa dữ liệu khi xuất ra HTML theo ngữ cảnh (HTML body, thuộc tính, JavaScript, URL) bằng thư viện của framework; kiểm tra và lọc dữ liệu đầu vào; thêm header Content-Security-Policy để hạn chế script chạy trái phép; đặt cờ HttpOnly cho cookie phiên."
+    },
+    {
+      "type": "xss-reflected",
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_r/",
+      "param": "name",
+      "severity": "MEDIUM",
+      "evidence": "GET | Payload: xsab561ed8'\"<zzxsab561ed8> | Phản chiếu không mã hóa (ngữ cảnh thẻ HTML): </p> </form> <pre>Hello xsab561ed8'\"<zzxsab561ed8></pre> </div> <h2>More Information</h2> <ul> <li><a",
+      "description": "Giá trị của tham số được phản chiếu trong trang mà không mã hóa HTML, kẻ tấn công có thể chèn thẻ/script vào trang nạn nhân (XSS phản chiếu).",
+      "recommendation": "Mã hóa dữ liệu khi xuất ra HTML theo ngữ cảnh (HTML body, thuộc tính, JavaScript, URL) bằng thư viện của framework; kiểm tra và lọc dữ liệu đầu vào; thêm header Content-Security-Policy để hạn chế script chạy trái phép; đặt cờ HttpOnly cho cookie phiên."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/about.php",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/about.php",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=PDF",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=PDF",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=PHPIDS-license",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=PHPIDS-license",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=changelog",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=changelog",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=copying",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=copying",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=readme",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/instructions.php?doc=readme",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/phpinfo.php",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/phpinfo.php",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/brute/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/brute/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/captcha/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/captcha/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/csp/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/csp/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/csrf/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/csrf/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/exec/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/exec/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file1.php",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file1.php",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file2.php",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file2.php",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file3.php",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=file3.php",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=include.php",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/fi/?page=include.php",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/javascript/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/javascript/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/sqli/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/sqli/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/sqli_blind/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/sqli_blind/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/upload/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/upload/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/weak_id/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/weak_id/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_d/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_d/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_r/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_r/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_s/",
+      "param": "Referrer-Policy",
+      "severity": "LOW",
+      "evidence": "Response không có header Referrer-Policy",
+      "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+      "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+    },
+    {
+      "type": "missing-security-header",
+      "url": "http://127.0.0.1:8081/vulnerabilities/xss_s/",
+      "param": "X-Content-Type-Options",
+      "severity": "LOW",
+      "evidence": "Response không có header X-Content-Type-Options",
+      "description": "Trình duyệt có thể tự đoán lại kiểu nội dung (MIME sniffing).",
+      "recommendation": "Thêm X-Content-Type-Options: nosniff."
+    },
+    {
+      "type": "robots-txt",
+      "url": "http://127.0.0.1:8081/robots.txt",
+      "param": "",
+      "severity": "INFO",
+      "evidence": "1 dòng Disallow: /",
+      "description": "robots.txt công khai; các đường dẫn Disallow cho kẻ tấn công biết nơi cần dò.",
+      "recommendation": "Không dùng robots.txt để giấu tài nguyên nhạy cảm; bảo vệ chúng bằng xác thực."
+    }
+  ],
+  "errors": []
+}
