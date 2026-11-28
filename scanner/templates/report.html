@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+{% if not pdf %}<title>Báo cáo dò quét lỗ hổng - {{ scan.target }}</title>{% endif %}
+<style>
+{{ font_css }}
+@page { size: A4; margin: 1.8cm 1.6cm; }
+body { font-family: {% if pdf %}{{ pdf_font }}{% else %}"Segoe UI", Arial, sans-serif{% endif %}; font-size: 10pt; color: #1f2933; line-height: 1.4; margin: 0; }
+{% if not pdf %}.page { max-width: 980px; margin: 0 auto; padding: 24px; }{% endif %}
+h1 { font-size: 20pt; margin: 0 0 4px 0; color: #12355b; }
+h2 { font-size: 14pt; color: #12355b; border-bottom: 2px solid #12355b; padding-bottom: 3px; margin: 22px 0 8px 0; }
+h3 { font-size: 11.5pt; margin: 14px 0 6px 0; color: #1f2933; }
+.cover { border: 1px solid #b8c4d0; background-color: #eef3f8; padding: 14px 16px; }
+.sub { color: #52606d; font-size: 9.5pt; }
+table { border-collapse: collapse; width: 100%; }
+th { background-color: #12355b; color: #ffffff; text-align: left; padding: 4px 6px; font-size: 9.5pt; }
+td { border: 1px solid #cbd2d9; padding: 4px 6px; vertical-align: top; font-size: 9.5pt; }
+table.kv td.k { width: 22%; background-color: #f3f5f7; font-weight: bold; }
+.badge { color: #ffffff; padding: 1px 6px; font-weight: bold; font-size: 8.5pt; }
+.sev-CRITICAL { background-color: #7b1fa2; }
+.sev-HIGH { background-color: #c62828; }
+.sev-MEDIUM { background-color: #ef6c00; }
+.sev-LOW { background-color: #1565c0; }
+.sev-INFO { background-color: #607d8b; }
+.finding { border: 1px solid #cbd2d9; margin: 0 0 8px 0; padding: 6px 8px; }
+.finding .meta { font-size: 9pt; color: #52606d; }
+pre.evidence { background-color: #f3f5f7; border: 1px solid #d9e0e6; padding: 4px 6px; font-size: 8.5pt; font-family: {% if pdf %}{{ pdf_font }}{% else %}Consolas, monospace{% endif %}; white-space: pre-wrap; word-wrap: break-word; margin: 4px 0; }
+.rec { color: #1b5e20; }
+.note { border: 1px solid #e0c36a; background-color: #fff8e1; padding: 6px 10px; font-size: 9pt; margin-top: 18px; }
+.num { text-align: right; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="cover">
+  <h1>Báo cáo dò quét lỗ hổng website</h1>
+  <div class="sub">{{ tool }} (phiên bản {{ version }}) - đồ án chuyên ngành, HUTECH</div>
+  <table class="kv" style="margin-top:10px;">
+    <tr><td class="k">Mục tiêu</td><td>{{ scan.target }}</td></tr>
+    {% if scan.id %}<tr><td class="k">Mã lần quét</td><td>#{{ scan.id }}</td></tr>{% endif %}
+    <tr><td class="k">Bắt đầu</td><td>{{ scan.started_at }}</td></tr>
+    <tr><td class="k">Kết thúc</td><td>{{ scan.finished_at }}</td></tr>
+    <tr><td class="k">Trạng thái</td><td>{{ scan.status }}</td></tr>
+    <tr><td class="k">Cấu hình</td><td>
+      {% if scan.max_depth is not none %}độ sâu crawl tối đa {{ scan.max_depth }}; {% endif %}
+      {% if scan.max_pages is not none %}tối đa {{ scan.max_pages }} trang{% endif %}
+      {% if config.delay is defined %}; nghỉ {{ config.delay }} s giữa hai request{% endif %}
+      {% if config.max_requests is defined %}; tối đa {{ config.max_requests }} request cho mỗi plugin chủ động{% endif %}
+      {% if scan.max_depth is none and scan.max_pages is none and not config %}(không ghi lại){% endif %}
+    </td></tr>
+    <tr><td class="k">Plugin đã chạy</td><td>{% if check_names %}{{ check_names | join(", ") }}{% else %}(không ghi lại){% endif %}</td></tr>
+    <tr><td class="k">Xuất báo cáo lúc</td><td>{{ generated_at }}</td></tr>
+  </table>
+</div>
+
+<h2>1. Tổng quan kết quả</h2>
+<p>Đã crawl <b>{{ pages | length }}</b> trang, tìm thấy <b>{{ forms | length }}</b> form và ghi nhận
+<b>{{ total_findings }}</b> phát hiện.</p>
+
+<h3>Theo mức độ nghiêm trọng</h3>
+<table>
+  <tr><th>Mức độ</th><th class="num">Số phát hiện</th></tr>
+  {% for sev, n in severity_counts %}
+  <tr><td><span class="badge sev-{{ sev }}">{{ sev }}</span></td><td class="num">{{ n }}</td></tr>
+  {% endfor %}
+</table>
+
+<h3>Theo loại lỗ hổng</h3>
+{% if groups %}
+<table>
+  <tr><th>Loại</th><th>Mức cao nhất</th><th class="num">Số phát hiện</th></tr>
+  {% for g in groups %}
+  <tr><td>{{ g.title }} <span class="sub">({{ g.type }})</span></td>
+      <td><span class="badge sev-{{ g.top_severity }}">{{ g.top_severity }}</span></td>
+      <td class="num">{{ g.findings | length }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Không có phát hiện nào.</p>
+{% endif %}
+
+{% if errors %}
+<h3>Lỗi trong quá trình quét</h3>
+<ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+
+<h2>2. Chi tiết các phát hiện</h2>
+{% for g in groups %}
+<h3>{{ loop.index }}. {{ g.title }} ({{ g.findings | length }})</h3>
+  {% for f in g.findings %}
+  <div class="finding">
+    <span class="badge sev-{{ f.severity }}">{{ f.severity }}</span>
+    <b>{{ g.title }}</b>{% if f.param %} - tham số/đối tượng: <b>{{ f.param }}</b>{% endif %}
+    <div class="meta">URL: {{ f.url | wrap_long if pdf else f.url }}</div>
+    <div>{{ f.description }}</div>
+    {% if f.evidence %}<div><b>Bằng chứng:</b></div>
+    <pre class="evidence">{{ f.evidence | wrap_long if pdf else f.evidence }}</pre>{% endif %}
+    <div class="rec"><b>Khuyến nghị:</b> {{ f.recommendation }}</div>
+  </div>
+  {% endfor %}
+{% else %}
+<p>Không có phát hiện nào.</p>
+{% endfor %}
+
+<h2>3. Các trang đã crawl ({{ pages | length }})</h2>
+<table>
+  <tr><th>Mã</th><th>Độ sâu</th><th>URL</th><th class="num">Form</th></tr>
+  {% for p in pages %}
+  <tr><td>{{ p.status_code }}</td><td>{{ p.depth }}</td><td>{{ p.url | wrap_long(60) if pdf else p.url }}</td><td class="num">{{ p.forms | length }}</td></tr>
+  {% endfor %}
+</table>
+
+<h2>4. Các form tìm thấy ({{ forms | length }})</h2>
+{% if forms %}
+<table>
+  <tr><th>Phương thức</th><th>Action</th><th>Ô nhập</th></tr>
+  {% for page_url, f in forms %}
+  <tr><td>{{ f.method }}</td><td>{{ f.action | wrap_long(50) if pdf else f.action }}</td>
+      <td>{% for i in f.inputs %}{{ i.name }}:{{ i.type }}{% if not loop.last %}, {% endif %}{% else %}(không có){% endfor %}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Không tìm thấy form nào.</p>
+{% endif %}
+
+<div class="note">
+  <b>Lưu ý:</b> {{ tool }} là công cụ phục vụ học tập, <b>chỉ dùng để quét localhost hoặc lab tự dựng</b>
+  (DVWA, OWASP Juice Shop...). Kết quả tự động có thể có cảnh báo sai hoặc bỏ sót, cần được kiểm chứng thủ công.
+  Quét website của người khác khi chưa được phép là vi phạm pháp luật.
+</div>
+
+</div>
+</body>
+</html>

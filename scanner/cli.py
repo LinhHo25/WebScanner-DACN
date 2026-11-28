@@ -3,6 +3,7 @@
     python -m scanner scan <url> [tùy chọn]   quét một mục tiêu trong lab
     python -m scanner history                 xem lịch sử các lần quét đã lưu
     python -m scanner show <id>               xem lại chi tiết một lần quét
+    python -m scanner report <id> -o <file>   xuất báo cáo HTML/PDF của một lần quét đã lưu
     python -m scanner checks                  liệt kê các plugin kiểm tra
 
 Viết tắt: `python -m scanner <url>` tương đương `python -m scanner scan <url>`.
@@ -21,11 +22,12 @@ from . import USER_AGENT, __version__
 from .checks import AVAILABLE_CHECKS, ActiveCheck, checks_by_name, default_checks
 from .engine import Engine, ScanResult
 from .http_client import HttpClient
+from .report import write_report
 from .scope import is_lab_target
 from .storage import ScanStore
 
 DEFAULT_DB = "scanner.db"
-COMMANDS = {"scan", "history", "show", "checks"}
+COMMANDS = {"scan", "history", "show", "checks", "report"}
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -50,6 +52,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("-o", "--output", help="ghi kết quả ra file thay vì màn hình")
     s.add_argument("--db", default=DEFAULT_DB, help=f"file CSDL SQLite lưu lịch sử (mặc định {DEFAULT_DB})")
     s.add_argument("--no-save", action="store_true", help="không lưu lần quét vào CSDL")
+    s.add_argument("--report", metavar="FILE",
+                   help="xuất thêm báo cáo ra FILE (.html hoặc .pdf) sau khi quét")
     s.add_argument("-v", "--verbose", action="store_true", help="in log từng request")
 
     h = sub.add_parser("history", help="liệt kê các lần quét đã lưu")
@@ -60,6 +64,13 @@ def build_parser() -> argparse.ArgumentParser:
     sh.add_argument("scan_id", type=int)
     sh.add_argument("--db", default=DEFAULT_DB)
     sh.add_argument("--format", choices=["text", "json"], default="text")
+
+    r = sub.add_parser("report", help="xuất báo cáo HTML/PDF của một lần quét đã lưu")
+    r.add_argument("scan_id", type=int)
+    r.add_argument("--format", choices=["html", "pdf"],
+                   help="định dạng báo cáo (mặc định theo đuôi file của -o)")
+    r.add_argument("-o", "--output", required=True, help="file báo cáo cần ghi")
+    r.add_argument("--db", default=DEFAULT_DB)
 
     sub.add_parser("checks", help="liệt kê các plugin kiểm tra")
     return p
@@ -155,6 +166,9 @@ def cmd_scan(args) -> int:
             file=sys.stderr,
         )
         return 2
+    if args.report and Path(args.report).suffix.lower() not in (".html", ".htm", ".pdf"):
+        print("Lỗi: file --report phải có đuôi .html hoặc .pdf", file=sys.stderr)
+        return 2
     try:
         checks = checks_by_name([c.strip() for c in args.checks.split(",") if c.strip()]) if args.checks else default_checks()
     except ValueError as exc:
@@ -177,11 +191,47 @@ def cmd_scan(args) -> int:
     else:
         _write_result(result, args.format, sys.stdout)
 
+    scan_id = None
+    check_names = [c.name for c in checks]
     if not args.no_save:
+        config = {"delay": args.delay, "timeout": args.timeout, "max_requests": args.max_requests}
         with ScanStore(args.db) as store:
-            scan_id = store.save(result, args.max_depth, args.max_pages)
+            scan_id = store.save(result, args.max_depth, args.max_pages, check_names, config)
         print(f"Đã lưu lần quét #{scan_id} vào {Path(args.db).resolve()}", file=sys.stderr)
+    if args.report:
+        source = result if scan_id is None else _load_saved(args.db, scan_id)
+        try:
+            path = write_report(source, args.report, check_names)
+        except (ValueError, RuntimeError) as exc:
+            print(f"Lỗi xuất báo cáo: {exc}", file=sys.stderr)
+            return 2
+        print(f"Đã xuất báo cáo {path.resolve()}", file=sys.stderr)
     return 1 if not result.pages else 0
+
+
+def _load_saved(db: str, scan_id: int) -> dict:
+    with ScanStore(db) as store:
+        return store.get_scan(scan_id)
+
+
+def cmd_report(args) -> int:
+    if not Path(args.db).exists():
+        print(f"Chưa có CSDL {args.db}.", file=sys.stderr)
+        return 1
+    scan = _load_saved(args.db, args.scan_id)
+    if scan is None:
+        print(f"Không có lần quét #{args.scan_id}.", file=sys.stderr)
+        return 1
+    out = Path(args.output)
+    if args.format and out.suffix.lower() != "." + args.format:
+        out = out.with_suffix("." + args.format)  # --format thắng đuôi file
+    try:
+        path = write_report(scan, out)
+    except (ValueError, RuntimeError) as exc:
+        print(f"Lỗi xuất báo cáo: {exc}", file=sys.stderr)
+        return 2
+    print(f"Đã xuất báo cáo {path.resolve()}")
+    return 0
 
 
 def _write_result(result: ScanResult, fmt: str, out) -> None:
@@ -240,4 +290,5 @@ def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")  # tránh lỗi mã hóa trên console Windows
     args = build_parser().parse_args(argv)
-    return {"scan": cmd_scan, "history": cmd_history, "show": cmd_show, "checks": cmd_checks}[args.command](args)
+    return {"scan": cmd_scan, "history": cmd_history, "show": cmd_show, "checks": cmd_checks,
+            "report": cmd_report}[args.command](args)
