@@ -8,6 +8,8 @@ hãy dùng địa chỉ IP của máy lab (ví dụ 192.168.x.x).
 from __future__ import annotations
 
 import ipaddress
+import re
+from collections.abc import Iterable
 from urllib.parse import urlsplit
 
 
@@ -23,3 +25,26 @@ def is_lab_target(url: str) -> bool:
     except ValueError:
         return False
     return ip.is_loopback or ip.is_private
+
+
+def compile_exclude(patterns: Iterable[str] | None) -> list[re.Pattern]:
+    """Biên dịch các regex của --exclude; ném ValueError (tiếng Việt) nếu regex sai."""
+    out: list[re.Pattern] = []
+    for pat in patterns or []:
+        pat = (pat or "").strip()
+        if not pat:
+            continue
+        try:
+            out.append(re.compile(pat, re.IGNORECASE))
+        except re.error as exc:
+            raise ValueError(f"Regex loại trừ không hợp lệ {pat!r}: {exc}") from exc
+    return out
+
+
+def is_excluded(url: str, exclude: Iterable[re.Pattern] | None) -> bool:
+    """True nếu URL (đường dẫn + query) khớp một regex loại trừ (tìm kiếm, không cần khớp toàn chuỗi)."""
+    if not exclude:
+        return False
+    parts = urlsplit(url)
+    text = parts.path + ("?" + parts.query if parts.query else "")
+    return any(p.search(text) for p in exclude)

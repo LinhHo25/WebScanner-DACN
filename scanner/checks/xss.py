@@ -86,7 +86,7 @@ class XssCheck(ActiveCheck):
         findings: list[Finding] = []
         stored_actions: set[tuple[str, str]] = set()
         findings += self._stored(target, pages, stored_actions)
-        for point in build_points(pages, target, self.max_points):
+        for point in build_points(pages, target, self.max_points, self.exclude):
             if self.exhausted:
                 break
             if (point.method, point.url) in stored_actions:

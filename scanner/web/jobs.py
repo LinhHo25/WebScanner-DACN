@@ -29,6 +29,7 @@ class ScanParams:
     timeout: float = 10.0
     max_requests: int = 400
     cookie: str = ""
+    exclude: list[str] = field(default_factory=list)
     checks: list[str] = field(default_factory=list)
 
 
@@ -117,20 +118,23 @@ class JobManager:
             client = HttpClient(timeout=p.timeout, delay=p.delay, headers=headers)
             engine = Engine(
                 client, checks=checks, max_depth=p.max_depth, max_pages=p.max_pages,
-                on_progress=lambda *a: self._on_progress(job, *a),
+                on_progress=lambda *a: self._on_progress(job, *a), exclude=p.exclude,
             )
             result = engine.scan(p.target)
-            config = {"delay": p.delay, "timeout": p.timeout, "max_requests": p.max_requests}
+            config = {"delay": p.delay, "timeout": p.timeout, "max_requests": p.max_requests,
+                      "exclude": p.exclude}
             with ScanStore(self.db_path) as store:  # kết nối riêng cho thread này
                 job.scan_id = store.save(result, p.max_depth, p.max_pages, p.checks, config)
             for err in result.errors:
                 self._log(job, f"! {err}")
-            job.status = "done" if result.pages else "failed"
+            # Gán mọi trường phụ TRƯỚC khi đổi status: Web UI thăm dò status từ thread khác, thấy
+            # status "done"/"failed" là đọc ngay error/percent/message nên chúng phải sẵn sàng rồi.
             if not result.pages:
                 job.error = result.errors[0] if result.errors else "Không tải được trang nào."
             job.percent = 100
             job.message = f"Hoàn tất: {len(result.pages)} trang, {len(result.findings)} phát hiện"
+            job.status = "done" if result.pages else "failed"
         except Exception as exc:  # không để thread chết im lặng
-            job.status = "failed"
             job.error = f"{type(exc).__name__}: {exc}"
             self._log(job, f"! Lỗi: {job.error}")
+            job.status = "failed"

@@ -16,7 +16,7 @@ from flask import (
 
 from ..checks import AVAILABLE_CHECKS
 from ..report import SEVERITY_ORDER, TYPE_TITLES, render_html, render_pdf
-from ..scope import is_lab_target
+from ..scope import compile_exclude, is_lab_target
 from ..storage import ScanStore
 from .jobs import JobManager, ScanParams
 
@@ -88,7 +88,7 @@ def create_app(db_path: str | None = None, secret_key: str | None = None) -> Fla
     def _form_defaults() -> dict:
         return {
             "target": "http://127.0.0.1:8000/", "max_depth": 2, "max_pages": 50, "delay": 0,
-            "max_requests": 400, "cookie": "", "checks": list(AVAILABLE_CHECKS),
+            "max_requests": 400, "cookie": "", "exclude": "", "checks": list(AVAILABLE_CHECKS),
         }
 
     def _render_index(values: dict, status: int = 200):
@@ -122,9 +122,18 @@ def create_app(db_path: str | None = None, secret_key: str | None = None) -> Fla
         values = {
             "target": target, "max_depth": f.get("max_depth", ""), "max_pages": f.get("max_pages", ""),
             "delay": f.get("delay", ""), "max_requests": f.get("max_requests", ""),
-            "cookie": f.get("cookie", ""), "checks": selected,
+            "cookie": f.get("cookie", ""), "exclude": f.get("exclude", ""), "checks": selected,
         }
-        errors: list[str] = []
+        exclude = [ln.strip() for ln in f.get("exclude", "").splitlines() if ln.strip()]
+        if len(exclude) > 20 or len(f.get("exclude", "")) > 2000:
+            errors_pre = ["Danh sách loại trừ quá dài (tối đa 20 dòng, 2000 ký tự)."]
+        else:
+            errors_pre = []
+        try:
+            compile_exclude(exclude)
+        except ValueError as exc:
+            errors_pre.append(str(exc))
+        errors: list[str] = list(errors_pre)
         if not target:
             errors.append("Hãy nhập URL mục tiêu.")
         elif not is_lab_target(target):
@@ -150,7 +159,7 @@ def create_app(db_path: str | None = None, secret_key: str | None = None) -> Fla
 
         job = jobs.start(ScanParams(
             target=target, max_depth=depth, max_pages=pages, delay=delay, max_requests=max_req,
-            cookie=f.get("cookie", "").strip(), checks=selected,
+            cookie=f.get("cookie", "").strip(), exclude=exclude, checks=selected,
         ))
         return redirect(url_for("job_page", job_id=job.id))
 

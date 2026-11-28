@@ -15,6 +15,7 @@ from bs4 import BeautifulSoup
 
 from .http_client import HttpClient
 from .models import Form, FormInput, Page
+from .scope import is_excluded
 
 log = logging.getLogger(__name__)
 
@@ -111,26 +112,37 @@ class Crawler:
         max_depth: int = 2,
         max_pages: int = 50,
         on_page: Callable[[Page], None] | None = None,
+        exclude: list[re.Pattern] | None = None,
+        seed_urls: list[str] | None = None,
     ) -> None:
         self.client = client
         self.max_depth = max_depth
         self.max_pages = max_pages
         self.on_page = on_page  # gọi sau mỗi trang tải xong (để báo tiến trình)
+        self.exclude = exclude or []  # regex đã biên dịch: URL khớp thì không tải, không gửi form
+        self.seed_urls = seed_urls or []  # URL xuất phát bổ sung do người dùng cung cấp (cùng origin)
 
     def crawl(self, start_url: str) -> list[Page]:
         start = normalize_url(start_url)
         queue: deque[tuple[str, int]] = deque([(start, 0)])
         queued = {start}
+        for seed in self.seed_urls:
+            seed = normalize_url(seed)
+            if seed not in queued and same_origin(seed, start) and not is_excluded(seed, self.exclude):
+                queued.add(seed)
+                queue.append((seed, 0))
         fetched: set[str] = set()
         pages: list[Page] = []
 
         while queue and len(pages) < self.max_pages:
             url, depth = queue.popleft()
+            if is_excluded(url, self.exclude):
+                continue
             resp = self.client.get(url)
             if resp is None:
                 continue
             final_url = normalize_url(resp.url)
-            if not same_origin(final_url, start) or final_url in fetched:
+            if not same_origin(final_url, start) or final_url in fetched or is_excluded(final_url, self.exclude):
                 continue  # bị redirect ra ngoài origin, hoặc trang đã có
             fetched.add(final_url)
 
@@ -144,8 +156,8 @@ class Crawler:
                 set_cookies=_set_cookie_lines(resp),
             )
             if page.is_html:
-                page.links = extract_links(resp.text, final_url)
-                page.forms = extract_forms(resp.text, final_url)
+                page.links = [u for u in extract_links(resp.text, final_url) if not is_excluded(u, self.exclude)]
+                page.forms = [f for f in extract_forms(resp.text, final_url) if not is_excluded(f.action, self.exclude)]
             pages.append(page)
             if self.on_page:
                 self.on_page(page)
@@ -162,7 +174,20 @@ class Crawler:
 
 
 def _set_cookie_lines(resp) -> list[str]:
-    """Lấy từng dòng Set-Cookie (requests gộp nhiều dòng vào một header nên phải đọc từ raw)."""
+    """Lấy từng dòng Set-Cookie của phản hồi và của các bước chuyển hướng trước nó.
+
+    Nhiều ứng dụng (DVWA) cấp cookie phiên ngay ở phản hồi 302 rồi mới chuyển tới trang đăng nhập,
+    nên chỉ đọc phản hồi cuối sẽ bỏ sót cookie."""
+    lines: list[str] = []
+    for hop in [*getattr(resp, "history", []), resp]:
+        for line in _single_set_cookie_lines(hop):
+            if line not in lines:
+                lines.append(line)
+    return lines
+
+
+def _single_set_cookie_lines(resp) -> list[str]:
+    """Lấy từng dòng Set-Cookie của một phản hồi (requests gộp nhiều dòng vào một header nên phải đọc từ raw)."""
     raw = getattr(resp.raw, "headers", None)
     if raw is not None and hasattr(raw, "getlist"):
         return list(raw.getlist("Set-Cookie"))

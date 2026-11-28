@@ -39,6 +39,10 @@ Mục tiêu công cộng sẽ bị từ chối.</p>
   <input type="text" id="cookie" name="cookie" value="{{ v.cookie }}" placeholder="PHPSESSID=abc123; security=low" autocomplete="off">
   <div class="hint">Cookie chỉ dùng cho lần quét này, không được lưu vào CSDL.</div>
 
+  <label for="exclude">Loại trừ URL (regex, mỗi dòng một biểu thức; không bắt buộc)</label>
+  <textarea id="exclude" name="exclude" rows="3" placeholder="setup\.php|security\.php|logout" autocomplete="off">{{ v.exclude }}</textarea>
+  <div class="hint">URL khớp sẽ không được crawl và không bị gửi payload (ví dụ trang đặt lại CSDL, đổi mức bảo mật, đăng xuất).</div>
+
   <label>Plugin kiểm tra</label>
   <div class="checks">
     {% for name in checks %}

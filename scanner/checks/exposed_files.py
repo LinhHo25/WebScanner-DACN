@@ -64,10 +64,11 @@ PROBES: list[Probe] = [
 COMMON_DIRS = [
     "uploads/", "upload/", "files/", "backup/", "backups/", "images/", "img/", "assets/", "static/",
     "logs/", "log/", "tmp/", "temp/", "admin/", "data/", "docs/", "css/", "js/",
+    "ftp/", "config/", "conf/", "includes/", "lib/", "vendor/", "private/", "old/", "test/", "tests/",
 ]  # fmt: skip
 
 LISTING_RE = re.compile(
-    r"(<title>\s*Index of\s*/|<h1>\s*Index of\s*/|\bIndex of /|Directory listing for\s*/|<title>\s*Directory listing)",
+    r"(<title>\s*Index of\s*/|<h1>\s*Index of\s*/|\bIndex of /|Directory listing for\s*/|<title>\s*Directory listing|<title>\s*listing directory\s*/)",
     re.IGNORECASE,
 )
 

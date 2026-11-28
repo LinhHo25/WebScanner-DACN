@@ -15,6 +15,7 @@ from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 from .crawler import same_origin
 from .models import Page
+from .scope import is_excluded
 
 # Hành động có thể gây tác dụng phụ: tuyệt đối không gửi payload vào đây.
 DANGEROUS_ACTION_RE = re.compile(
@@ -32,6 +33,7 @@ _DEFAULT_BY_TYPE = {
     "checkbox": "on",
     "radio": "on",
 }
+DEFAULT_TEXT = "test"  # giá trị điền sẵn cho ô văn bản trống (không chắc tồn tại trong CSDL)
 _SKIP_TYPES = {"password", "file", "button", "reset", "image"}
 
 
@@ -65,7 +67,9 @@ def _strip_query(url: str) -> str:
     return urlunsplit((p.scheme, p.netloc, p.path, "", ""))
 
 
-def build_points(pages: list[Page], target: str, max_points: int = 40) -> list[InjectionPoint]:
+def build_points(
+    pages: list[Page], target: str, max_points: int = 40, exclude: list[re.Pattern] | None = None
+) -> list[InjectionPoint]:
     """Trả về tối đa `max_points` điểm chèn duy nhất (method, đường dẫn, tên tham số)."""
     points: dict[tuple[str, str, str], InjectionPoint] = {}
 
@@ -77,7 +81,7 @@ def build_points(pages: list[Page], target: str, max_points: int = 40) -> list[I
         urls.append((page.url, page.url))
         urls += [(link, page.url) for link in page.links]
     for url, source in urls:
-        if "?" not in url or not same_origin(url, target) or is_dangerous(url):
+        if "?" not in url or not same_origin(url, target) or is_dangerous(url) or is_excluded(url, exclude):
             continue
         query = parse_qsl(urlsplit(url).query, keep_blank_values=True)
         base = dict(query)
@@ -86,14 +90,14 @@ def build_points(pages: list[Page], target: str, max_points: int = 40) -> list[I
 
     for page in pages:
         for form in page.forms:
-            if is_dangerous(form.action) or not same_origin(form.action, target):
+            if is_dangerous(form.action) or not same_origin(form.action, target) or is_excluded(form.action, exclude):
                 continue
             base: dict[str, str] = {}
             for inp in form.inputs:
                 if inp.type == "password":
                     base[inp.name] = "test"
                 elif inp.type not in ("file", "button", "reset", "image"):
-                    base.setdefault(inp.name, inp.value or _DEFAULT_BY_TYPE.get(inp.type, "test"))
+                    base.setdefault(inp.name, inp.value or _DEFAULT_BY_TYPE.get(inp.type, DEFAULT_TEXT))
             for inp in form.inputs:
                 if inp.type in _SKIP_TYPES or inp.type in ("submit", "checkbox", "radio"):
                     continue

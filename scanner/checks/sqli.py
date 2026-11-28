@@ -11,7 +11,7 @@ import html
 import re
 from urllib.parse import quote, quote_plus
 
-from ..injection import InjectionPoint, build_points
+from ..injection import DEFAULT_TEXT, InjectionPoint, build_points
 from ..models import Finding, Page, Severity
 from .base import ActiveCheck
 
@@ -100,6 +100,16 @@ def similarity(a: str, b: str) -> float:
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
 
+_HIDDEN_VALUE_RE = re.compile(
+    r"""(<input[^>]*type\s*=\s*['"]hidden['"][^>]*value\s*=\s*['"])[^'"]*(['"])""", re.IGNORECASE
+)
+
+
+def _normalize(body: str) -> str:
+    """Bỏ giá trị ô ẩn (token CSRF đổi mỗi lần tải) để so sánh chính xác hai phản hồi."""
+    return _HIDDEN_VALUE_RE.sub(r"\1\2", body)
+
+
 def _clean(body: str, payload: str) -> str:
     """Bỏ phần payload bị trang phản chiếu lại để không so sánh nhầm vào chính payload."""
     if not payload:
@@ -120,7 +130,7 @@ class SqlInjectionCheck(ActiveCheck):
 
     def run(self, target: str, pages: list[Page]) -> list[Finding]:
         findings: list[Finding] = []
-        for point in build_points(pages, target, self.max_points):
+        for point in build_points(pages, target, self.max_points, self.exclude):
             if self.exhausted:
                 break
             finding = self._test_point(point)
@@ -160,11 +170,22 @@ class SqlInjectionCheck(ActiveCheck):
                         f"{point.method} | Payload: {v + payload!r} | Lỗi {dbms}: {snippet}",
                     )
         # 2) dựa trên so sánh đúng/sai
-        return self._boolean(point, v, base1)
+        found = self._boolean(point, v, base1)
+        if found is None and v == DEFAULT_TEXT:
+            # Giá trị điền sẵn "test" thường không có trong CSDL nên điều kiện đúng/sai cùng cho trang
+            # "không tìm thấy" (không phân biệt được). Thử lại với giá trị gốc "1" (id hợp lệ thường gặp).
+            base_one = self._fetch(point, "1")
+            if base_one is not None:
+                found = self._boolean(point, "1", base_one)
+        return found
 
     def _boolean(self, point: InjectionPoint, v: str, base1: str) -> Finding | None:
         base2 = self._fetch(point, v)
-        if base2 is None or similarity(base1, base2) < 0.99:
+        if base2 is None:
+            return None
+        nb1 = _normalize(base1)
+        exact = nb1 == _normalize(base2)  # trang ổn định tuyệt đối (sau khi bỏ token ẩn)
+        if not exact and similarity(base1, base2) < 0.99:
             return None  # trang tự thay đổi giữa hai lần gọi: không so sánh được, tránh dương tính giả
 
         def judge(t_payload: str, f_payload: str) -> tuple[float, float] | None:
@@ -176,6 +197,11 @@ class SqlInjectionCheck(ActiveCheck):
             s_bt, s_tf = similarity(base1, t), similarity(t, f)
             if s_bt >= SIM_SAME and s_tf < SIM_DIFF:
                 return s_bt, s_tf
+            # Trang lớn mà chỉ vài chữ khác nhau (ví dụ "exists"/"MISSING") làm tỉ lệ giống nhau vẫn cao;
+            # khi trang ổn định tuyệt đối thì so sánh chính xác: đúng == gốc, sai khác đúng.
+            nt, nf = _normalize(t), _normalize(f)
+            if exact and nt == nb1 and nf != nt:
+                return similarity(nb1, nt), similarity(nt, nf)
             return None
 
         for label, t1, f1, t2, f2 in BOOLEAN_PAIRS:

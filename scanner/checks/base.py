@@ -23,6 +23,7 @@ DEFAULT_MAX_REQUESTS = 400
 class BaseCheck(ABC):
     name: str = "base"  # tên ngắn, dùng để log và chọn plugin từ CLI
     client: HttpClient | None = None
+    exclude: list = []  # regex đã biên dịch (--exclude); Engine gán vào trước khi chạy
 
     def bind(self, client: HttpClient) -> None:
         """Engine gọi trước `run` để đưa HttpClient dùng chung vào plugin."""

@@ -14,6 +14,7 @@ from .checks import BaseCheck, default_checks
 from .crawler import Crawler
 from .http_client import HttpClient
 from .models import Finding, Page
+from .scope import compile_exclude
 
 log = logging.getLogger(__name__)
 
@@ -47,13 +48,17 @@ class Engine:
         max_pages: int = 50,
         postprocessors: list[PostProcessor] | None = None,
         on_progress: ProgressCallback | None = None,
+        exclude: list[str] | None = None,
+        seed_urls: list[str] | None = None,
     ) -> None:
         self.client = client or HttpClient()
         self.checks = checks if checks is not None else default_checks()
         self.max_pages = max_pages
         self.on_progress = on_progress
+        self.exclude = compile_exclude(exclude)
         self.crawler = Crawler(
-            self.client, max_depth=max_depth, max_pages=max_pages, on_page=self._on_page
+            self.client, max_depth=max_depth, max_pages=max_pages, on_page=self._on_page,
+            exclude=self.exclude, seed_urls=seed_urls,
         )
         self.postprocessors = postprocessors or []
 
@@ -88,6 +93,7 @@ class Engine:
             self._emit("check", i, total, f"Bắt đầu plugin {check.name}")
             before = len(findings)
             try:
+                check.exclude = self.exclude
                 check.bind(self.client)  # plugin chủ động dùng chung HttpClient (throttle, đếm request)
                 findings += check.run(target, pages)
             except Exception as exc:  # một plugin lỗi không được làm hỏng cả lần quét

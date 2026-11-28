@@ -23,7 +23,7 @@ from .checks import AVAILABLE_CHECKS, ActiveCheck, checks_by_name, default_check
 from .engine import Engine, ScanResult
 from .http_client import HttpClient
 from .report import write_report
-from .scope import is_lab_target
+from .scope import compile_exclude, is_lab_target
 from .storage import ScanStore
 
 DEFAULT_DB = "scanner.db"
@@ -47,6 +47,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--max-requests", type=int, default=400,
                    help="số request tối đa cho MỖI plugin chủ động (sqli, xss, exposed_files; mặc định 400)")
     s.add_argument("--cookie", help='cookie phiên, ví dụ "PHPSESSID=abc; security=low"')
+    s.add_argument("--exclude", action="append", default=[], metavar="REGEX",
+                   help="bỏ qua URL khớp regex (crawler không tải, plugin không gửi payload); "
+                        'dùng nhiều lần được, ví dụ --exclude "setup\\.php|logout"')
+    s.add_argument("--seed-url", action="append", default=[], metavar="URL",
+                   help="URL xuất phát bổ sung cùng origin (do người dùng cung cấp, ví dụ endpoint API của SPA); "
+                        "dùng nhiều lần được")
     s.add_argument("--checks", help=f"plugin cần chạy, cách nhau bởi dấu phẩy (có: {', '.join(AVAILABLE_CHECKS)})")
     s.add_argument("--format", choices=["text", "json"], default="text", help="định dạng kết quả")
     s.add_argument("-o", "--output", help="ghi kết quả ra file thay vì màn hình")
@@ -179,9 +185,20 @@ def cmd_scan(args) -> int:
         if isinstance(check, ActiveCheck):
             check.max_requests = args.max_requests
 
+    try:
+        compile_exclude(args.exclude)
+    except ValueError as exc:
+        print(f"Lỗi: {exc}", file=sys.stderr)
+        return 2
+    bad_seed = [u for u in args.seed_url if not is_lab_target(u)]
+    if bad_seed:
+        print(f"Từ chối: --seed-url không thuộc lab: {', '.join(bad_seed)}", file=sys.stderr)
+        return 2
+
     headers = {"Cookie": args.cookie} if args.cookie else None
     client = HttpClient(timeout=args.timeout, delay=args.delay, headers=headers)
-    engine = Engine(client, checks=checks, max_depth=args.max_depth, max_pages=args.max_pages)
+    engine = Engine(client, checks=checks, max_depth=args.max_depth, max_pages=args.max_pages,
+                    exclude=args.exclude, seed_urls=args.seed_url)
     result = engine.scan(args.url)
 
     if args.output:
@@ -194,7 +211,8 @@ def cmd_scan(args) -> int:
     scan_id = None
     check_names = [c.name for c in checks]
     if not args.no_save:
-        config = {"delay": args.delay, "timeout": args.timeout, "max_requests": args.max_requests}
+        config = {"delay": args.delay, "timeout": args.timeout, "max_requests": args.max_requests,
+                  "exclude": args.exclude, "seed_urls": args.seed_url}
         with ScanStore(args.db) as store:
             scan_id = store.save(result, args.max_depth, args.max_pages, check_names, config)
         print(f"Đã lưu lần quét #{scan_id} vào {Path(args.db).resolve()}", file=sys.stderr)
