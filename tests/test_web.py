@@ -163,3 +163,26 @@ def test_unknown_ids_404(client):
     assert client.get("/scans/999").status_code == 404
     assert client.get("/jobs/nope").status_code == 404
     assert client.get("/jobs/nope/status").status_code == 404
+
+
+def test_job_final_fields_are_set_before_status_changes(tmp_path, monkeypatch):
+    """Nguyên nhân kiểm thử chập chờn: _run đổi status sang failed/done rồi mới gán error/percent,
+    nên request thăm dò chen vào giữa đọc được status cuối nhưng error rỗng. Kiểm tra thứ tự gán."""
+    from scanner.web import jobs as jobs_mod
+
+    order: list[str] = []
+
+    class RecordingJob(jobs_mod.Job):
+        def __setattr__(self, name, value):
+            if name in ("status", "error", "percent", "message") and "params" in self.__dict__:
+                order.append(f"{name}={value if name == 'status' else ''}")
+            super().__setattr__(name, value)
+
+    monkeypatch.setattr(jobs_mod, "Job", RecordingJob)
+    mgr = jobs_mod.JobManager(str(tmp_path / "t.db"))
+    job = mgr.start(jobs_mod.ScanParams(target="http://127.0.0.1:1/", max_depth=0, timeout=1,
+                                        checks=["headers"]), background=False)
+    assert job.status == "failed" and job.error
+    final = [i for i, o in enumerate(order) if o.startswith("status=failed")]
+    assert final and order.index("error=") < final[-1]
+    assert order.index("percent=") < final[-1] and order.index("message=") < final[-1]

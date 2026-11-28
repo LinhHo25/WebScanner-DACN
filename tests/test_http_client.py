@@ -1,5 +1,6 @@
-import time
+from types import SimpleNamespace
 
+import pytest
 from conftest import LabHandler
 
 from scanner import USER_AGENT
@@ -19,22 +20,41 @@ def test_extra_headers_are_sent(lab_server):
     assert resp.request.headers["X-Test"] == "1"
 
 
-def test_rate_limit_enforces_delay(lab_server):
+class FakeClock:
+    """Đồng hồ giả: sleep chỉ cộng thời gian ảo, nên kiểm thử không phụ thuộc tốc độ máy/timer Windows."""
+
+    def __init__(self):
+        self.now = 1000.0
+        self.sleeps: list[float] = []
+
+    def monotonic(self):
+        return self.now
+
+    def sleep(self, seconds):
+        self.sleeps.append(seconds)
+        self.now += seconds
+
+
+def test_rate_limit_enforces_delay(lab_server, monkeypatch):
+    clock = FakeClock()
+    # chỉ thay biến time TRONG scanner.http_client (không đụng module time toàn cục mà requests/urllib3 dùng)
+    monkeypatch.setattr("scanner.http_client.time", SimpleNamespace(monotonic=clock.monotonic, sleep=clock.sleep))
     client = HttpClient(delay=0.3)
-    start = time.monotonic()
     for _ in range(3):
         client.get(lab_server + "/about")
-    # 2 khoảng nghỉ 0.3s giữa 3 request; chừa 50ms vì độ phân giải timer của Windows
-    assert time.monotonic() - start >= 0.55
+    # request đầu không phải chờ; hai request sau mỗi lần phải nghỉ đủ 0.3s (đồng hồ ảo đứng yên)
+    assert clock.sleeps == pytest.approx([0.3, 0.3])
     assert client.request_count == 3
 
 
-def test_no_delay_by_default(lab_server):
+def test_no_delay_by_default(lab_server, monkeypatch):
+    clock = FakeClock()
+    # chỉ thay biến time TRONG scanner.http_client (không đụng module time toàn cục mà requests/urllib3 dùng)
+    monkeypatch.setattr("scanner.http_client.time", SimpleNamespace(monotonic=clock.monotonic, sleep=clock.sleep))
     client = HttpClient()
-    start = time.monotonic()
     for _ in range(3):
         client.get(lab_server + "/about")
-    assert time.monotonic() - start < 0.5
+    assert clock.sleeps == []  # không bao giờ ngủ khi delay = 0
 
 
 def test_timeout_returns_none_and_records_error(lab_server):
