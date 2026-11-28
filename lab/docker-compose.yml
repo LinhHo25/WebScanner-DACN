@@ -1,5 +1,6 @@
-# Lab thử nghiệm - CHƯA KIỂM CHỨNG trên máy nhóm (máy chưa cài Docker khi viết file này).
+# Lab thử nghiệm: đã chạy thật trên Docker Desktop 29.x (Windows 11) ngày 28/11/2026.
 # Chạy:  docker compose up -d      Dừng:  docker compose down
+# Sau khi lên, cài DVWA bằng:  python lab/setup_dvwa.py   (xem lab/HUONG_DAN_LAB.md)
 # Các cổng chỉ mở trên 127.0.0.1 để lab không bị truy cập từ mạng ngoài.
 # Hai ứng dụng này CỐ TÌNH có lỗ hổng - không được đưa lên Internet.
 
