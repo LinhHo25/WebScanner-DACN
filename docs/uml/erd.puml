@@ -13,6 +13,8 @@ entity "scans" as scans {
   *status : TEXT
   *max_depth : INTEGER
   *max_pages : INTEGER
+  *checks : TEXT
+  *config : TEXT
 }
 
 entity "pages" as pages {
