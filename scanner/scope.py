@@ -48,3 +48,12 @@ def is_excluded(url: str, exclude: Iterable[re.Pattern] | None) -> bool:
     parts = urlsplit(url)
     text = parts.path + ("?" + parts.query if parts.query else "")
     return any(p.search(text) for p in exclude)
+
+
+# Hành động có thể gây tác dụng phụ: tuyệt đối không gửi payload vào đây (cũng không đưa vào danh sách
+# endpoint tìm thấy trong JavaScript). Đặt ở đây để crawler và injection cùng dùng, tránh import vòng.
+DANGEROUS_ACTION_RE = re.compile(
+    r"log[-_ ]?out|sign[-_ ]?out|delete|remove|destroy|\bdrop\b|reset|passw|change[-_ ]?pass|"
+    r"unsubscribe|deactivate|\bdel\b",
+    re.IGNORECASE,
+)

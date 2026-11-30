@@ -53,6 +53,9 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--seed-url", action="append", default=[], metavar="URL",
                    help="URL xuất phát bổ sung cùng origin (do người dùng cung cấp, ví dụ endpoint API của SPA); "
                         "dùng nhiều lần được")
+    s.add_argument("--js-discovery", action="store_true",
+                   help="tìm thêm endpoint trong file JavaScript cùng origin (cho ứng dụng SPA như Juice Shop); "
+                        "bỏ qua đường dẫn nguy hiểm (reset, đổi mật khẩu, xóa...) và --exclude")
     s.add_argument("--checks", help=f"plugin cần chạy, cách nhau bởi dấu phẩy (có: {', '.join(AVAILABLE_CHECKS)})")
     s.add_argument("--format", choices=["text", "json"], default="text", help="định dạng kết quả")
     s.add_argument("-o", "--output", help="ghi kết quả ra file thay vì màn hình")
@@ -104,6 +107,8 @@ def result_to_dict(result: ScanResult) -> dict:
         ],
         "findings": [f.to_dict() for f in result.findings],
         "errors": result.errors,
+        "js_endpoints": result.js_endpoints,
+        "request_count": result.request_count,
     }
 
 
@@ -116,6 +121,11 @@ def print_result(result: ScanResult, out=None) -> None:
     w(f"== Trang đã crawl ({len(result.pages)}) ==")
     for p in result.pages:
         w(f"  [{p.status_code}] depth={p.depth} {p.url}  (link: {len(p.links)}, form: {len(p.forms)})")
+    if result.js_endpoints:
+        w()
+        w(f"== Endpoint tìm thấy trong JavaScript ({len(result.js_endpoints)}) ==")
+        for u in result.js_endpoints:
+            w(f"  {u}")
     forms = [(p.url, f) for p in result.pages for f in p.forms]
     w()
     w(f"== Form ({len(forms)}) ==")
@@ -198,7 +208,7 @@ def cmd_scan(args) -> int:
     headers = {"Cookie": args.cookie} if args.cookie else None
     client = HttpClient(timeout=args.timeout, delay=args.delay, headers=headers)
     engine = Engine(client, checks=checks, max_depth=args.max_depth, max_pages=args.max_pages,
-                    exclude=args.exclude, seed_urls=args.seed_url)
+                    exclude=args.exclude, seed_urls=args.seed_url, js_discovery=args.js_discovery)
     result = engine.scan(args.url)
 
     if args.output:
@@ -212,7 +222,7 @@ def cmd_scan(args) -> int:
     check_names = [c.name for c in checks]
     if not args.no_save:
         config = {"delay": args.delay, "timeout": args.timeout, "max_requests": args.max_requests,
-                  "exclude": args.exclude, "seed_urls": args.seed_url}
+                  "exclude": args.exclude, "seed_urls": args.seed_url, "js_discovery": args.js_discovery}
         with ScanStore(args.db) as store:
             scan_id = store.save(result, args.max_depth, args.max_pages, check_names, config)
         print(f"Đã lưu lần quét #{scan_id} vào {Path(args.db).resolve()}", file=sys.stderr)

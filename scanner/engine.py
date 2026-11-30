@@ -37,6 +37,8 @@ class ScanResult:
     pages: list[Page] = field(default_factory=list)
     findings: list[Finding] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
+    js_endpoints: list[str] = field(default_factory=list)  # endpoint tìm thấy trong JavaScript (--js-discovery)
+    request_count: int = 0  # tổng số request đã gửi (crawl + plugin)
 
 
 class Engine:
@@ -50,6 +52,7 @@ class Engine:
         on_progress: ProgressCallback | None = None,
         exclude: list[str] | None = None,
         seed_urls: list[str] | None = None,
+        js_discovery: bool = False,
     ) -> None:
         self.client = client or HttpClient()
         self.checks = checks if checks is not None else default_checks()
@@ -58,7 +61,7 @@ class Engine:
         self.exclude = compile_exclude(exclude)
         self.crawler = Crawler(
             self.client, max_depth=max_depth, max_pages=max_pages, on_page=self._on_page,
-            exclude=self.exclude, seed_urls=seed_urls,
+            exclude=self.exclude, seed_urls=seed_urls, js_discovery=js_discovery,
         )
         self.postprocessors = postprocessors or []
 
@@ -84,6 +87,9 @@ class Engine:
         pages = self.crawler.crawl(target)
         self._emit("crawl", len(pages), self.max_pages,
                    f"Crawl xong: {len(pages)} trang, {self.client.request_count} request")
+        if self.crawler.js_discovery:
+            self._emit("crawl", len(pages), self.max_pages,
+                       f"JS discovery: {len(self.crawler.js_endpoints)} endpoint tìm thấy trong JavaScript")
         if not pages:
             errors.append(f"Không tải được trang nào từ {target}: {self.client.last_error}")
 
@@ -115,4 +121,6 @@ class Engine:
             pages=pages,
             findings=findings,
             errors=errors,
+            js_endpoints=list(self.crawler.js_endpoints),
+            request_count=self.client.request_count,
         )

@@ -14,6 +14,7 @@ from urllib.parse import urldefrag, urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 from .http_client import HttpClient
+from .js_discovery import MAX_SCRIPT_BYTES, MAX_SCRIPTS, extract_endpoints, script_urls, select_endpoints
 from .models import Form, FormInput, Page
 from .scope import is_excluded
 
@@ -114,6 +115,7 @@ class Crawler:
         on_page: Callable[[Page], None] | None = None,
         exclude: list[re.Pattern] | None = None,
         seed_urls: list[str] | None = None,
+        js_discovery: bool = False,
     ) -> None:
         self.client = client
         self.max_depth = max_depth
@@ -121,6 +123,8 @@ class Crawler:
         self.on_page = on_page  # gọi sau mỗi trang tải xong (để báo tiến trình)
         self.exclude = exclude or []  # regex đã biên dịch: URL khớp thì không tải, không gửi form
         self.seed_urls = seed_urls or []  # URL xuất phát bổ sung do người dùng cung cấp (cùng origin)
+        self.js_discovery = js_discovery  # tìm endpoint trong JavaScript (SPA)
+        self.js_endpoints: list[str] = []  # URL các endpoint đã tìm thấy và tải được
 
     def crawl(self, start_url: str) -> list[Page]:
         start = normalize_url(start_url)
@@ -133,36 +137,15 @@ class Crawler:
                 queue.append((seed, 0))
         fetched: set[str] = set()
         pages: list[Page] = []
+        scripts: list[str] = []  # <script src> cùng origin, chỉ gom khi bật js_discovery
+        self.js_endpoints = []
 
         while queue and len(pages) < self.max_pages:
             url, depth = queue.popleft()
-            if is_excluded(url, self.exclude):
+            page = self._fetch_page(url, depth, start, fetched, scripts)
+            if page is None:
                 continue
-            resp = self.client.get(url)
-            if resp is None:
-                continue
-            final_url = normalize_url(resp.url)
-            if not same_origin(final_url, start) or final_url in fetched or is_excluded(final_url, self.exclude):
-                continue  # bị redirect ra ngoài origin, hoặc trang đã có
-            fetched.add(final_url)
-
-            content_type = resp.headers.get("Content-Type", "")
-            page = Page(
-                url=final_url,
-                status_code=resp.status_code,
-                depth=depth,
-                content_type=content_type,
-                headers={k.lower(): v for k, v in resp.headers.items()},
-                set_cookies=_set_cookie_lines(resp),
-            )
-            if page.is_html:
-                page.links = [u for u in extract_links(resp.text, final_url) if not is_excluded(u, self.exclude)]
-                page.forms = [f for f in extract_forms(resp.text, final_url) if not is_excluded(f.action, self.exclude)]
             pages.append(page)
-            if self.on_page:
-                self.on_page(page)
-            log.info("[%s] depth=%d %s", resp.status_code, depth, final_url)
-
             if depth >= self.max_depth:
                 continue
             for link in page.links:
@@ -170,7 +153,63 @@ class Crawler:
                     continue
                 queued.add(link)
                 queue.append((link, depth + 1))
+
+        if self.js_discovery and scripts:
+            self._crawl_js_endpoints(start, scripts, pages, fetched, queued)
         return pages
+
+    def _fetch_page(self, url: str, depth: int, start: str, fetched: set[str], scripts: list[str]) -> Page | None:
+        """Tải một URL và dựng Page; None nếu bị loại trừ, lỗi mạng, ra ngoài origin hoặc đã có."""
+        if is_excluded(url, self.exclude):
+            return None
+        resp = self.client.get(url)
+        if resp is None:
+            return None
+        final_url = normalize_url(resp.url)
+        if not same_origin(final_url, start) or final_url in fetched or is_excluded(final_url, self.exclude):
+            return None  # bị redirect ra ngoài origin, hoặc trang đã có
+        fetched.add(final_url)
+
+        content_type = resp.headers.get("Content-Type", "")
+        page = Page(
+            url=final_url,
+            status_code=resp.status_code,
+            depth=depth,
+            content_type=content_type,
+            headers={k.lower(): v for k, v in resp.headers.items()},
+            set_cookies=_set_cookie_lines(resp),
+        )
+        if page.is_html:
+            page.links = [u for u in extract_links(resp.text, final_url) if not is_excluded(u, self.exclude)]
+            page.forms = [f for f in extract_forms(resp.text, final_url) if not is_excluded(f.action, self.exclude)]
+            if self.js_discovery:
+                for src in script_urls(resp.text, final_url):
+                    if same_origin(src, start) and src not in scripts:
+                        scripts.append(src)
+        if self.on_page:
+            self.on_page(page)
+        log.info("[%s] depth=%d %s", resp.status_code, depth, final_url)
+        return page
+
+    def _crawl_js_endpoints(
+        self, start: str, scripts: list[str], pages: list[Page], fetched: set[str], queued: set[str]
+    ) -> None:
+        """Tải các file JS, tìm endpoint và GET chúng như các trang độ sâu 1 (ngân sách riêng, không tính vào max_pages)."""
+        found: list[str] = []
+        for src in scripts[:MAX_SCRIPTS]:
+            resp = self.client.get(src)
+            if resp is None or resp.status_code != 200 or len(resp.content) > MAX_SCRIPT_BYTES:
+                continue
+            found += extract_endpoints(resp.text)
+        for url in select_endpoints(start, found, self.exclude):
+            url = normalize_url(url)
+            if url in queued:
+                continue
+            queued.add(url)
+            page = self._fetch_page(url, 1, start, fetched, [])
+            if page is not None:
+                pages.append(page)
+                self.js_endpoints.append(page.url)
 
 
 def _set_cookie_lines(resp) -> list[str]:

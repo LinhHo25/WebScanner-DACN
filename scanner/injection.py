@@ -15,14 +15,7 @@ from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 from .crawler import same_origin
 from .models import Page
-from .scope import is_excluded
-
-# Hành động có thể gây tác dụng phụ: tuyệt đối không gửi payload vào đây.
-DANGEROUS_ACTION_RE = re.compile(
-    r"log[-_ ]?out|sign[-_ ]?out|delete|remove|destroy|\bdrop\b|reset|passw|change[-_ ]?pass|"
-    r"unsubscribe|deactivate|\bdel\b",
-    re.IGNORECASE,
-)
+from .scope import DANGEROUS_ACTION_RE, is_excluded
 
 _DEFAULT_BY_TYPE = {
     "email": "test@example.com",
