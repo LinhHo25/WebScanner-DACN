@@ -85,3 +85,9 @@ Sửa theo góp ý, hoàn thiện kết quả thực nghiệm (đã có bảng D
 - Cổng bận: `python -X utf8 -m scanner.web --port 5001`.
 - Quét báo "Không tải được trang nào": mini lab chưa chạy hoặc sai cổng.
 - PDF mất dấu: kiểm tra có `C:\Windows\Fonts\arial.ttf` hoặc đặt font TTF vào `scanner/fonts/`.
+
+## Cập nhật tuần 8 (30/11/2026)
+- Juice Shop nay có thể quét bằng `python -X utf8 -m scanner scan http://127.0.0.1:3000/ --js-discovery`: crawler tự tìm
+  `/rest/products/search?q=` trong JavaScript và phát hiện SQLi, không cần `--seed-url` (thay cho đoạn nói về `--seed-url` ở mục 2b).
+- Muốn thử DVWA mức Medium: `python -X utf8 lab/setup_dvwa.py --level medium --quiet`; xong nhớ đặt lại `--level low`.
+- Kiểm tra nhanh trước demo: Docker đang chạy, chạy `lab/setup_dvwa.py` để guestbook sạch.

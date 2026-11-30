@@ -90,3 +90,30 @@ Dương tính giả: 0. Các lỗi của Juice Shop nằm ở phía API/JavaScri
 - Crawler không tự đăng nhập: cần `--cookie` (dùng `lab/setup_dvwa.py`).
 - DVWA phải được `--exclude` các trang `setup.php`, `security.php`, `logout` để không phá phiên/CSDL.
 - So sánh với OWASP ZAP: để tuần 9.
+
+## Bổ sung tuần 8: Juice Shop với `--js-discovery` và DVWA mức Medium
+
+Ngày chạy: 30/11/2026. Chỉ gửi request tới `127.0.0.1`.
+
+### Juice Shop với `--js-discovery`
+```powershell
+python -X utf8 -m scanner scan http://127.0.0.1:3000/ --js-discovery --no-save
+```
+- Crawler tải các file `<script src>` cùng origin (có `main.js` khoảng 1,8 MB), tìm chuỗi đường dẫn (kể cả template literal), lọc đường dẫn nguy hiểm và `--exclude`, rồi GET tối đa 60 endpoint: 61 trang, 157 request, khoảng 3,5 giây.
+- `/rest/products/search?q=` **được tự tìm ra, không cần `--seed-url`**; SQLi (HIGH) ở tham số `q` được phát hiện.
+- Không phát hiện XSS (XSS của Juice Shop là DOM-based, giới hạn thiết kế). Số cảnh báo thiếu header tăng vì mỗi endpoint API là một "trang" (lặp lại theo từng URL).
+- Chưa kiểm tra thủ công toàn bộ danh sách endpoint; số endpoint bị giới hạn ở 60 nên một số endpoint có thể không được thử.
+
+### DVWA mức Medium (đăng nhập, `--max-depth 3 --max-pages 80`, 26 trang, 411 request, khoảng 115 giây)
+
+| Mong đợi | Kết quả |
+|---|---|
+| SQLi `sqli/?id=` (POST ở mức Medium) | Phát hiện (HIGH) |
+| SQLi mù `sqli_blind/?id=` | Phát hiện (HIGH) |
+| XSS phản chiếu `xss_r/?name=` | Phát hiện (MEDIUM) |
+| XSS lưu trữ `xss_s/` | Phát hiện (HIGH) |
+| XSS DOM `xss_d/` | Bỏ sót (giới hạn thiết kế) |
+| SQLi `brute/?username=` (có ở mức Low) | Không còn phát hiện; DVWA Medium đã escape ký tự đặc biệt tại điểm này (chưa xác minh thủ công thêm) |
+| Listing `config/`, `docs/`, `vulnerabilities/`; `phpinfo.php`; `robots.txt` | Phát hiện như mức Low |
+
+Không phát hiện lỗi công cụ cần sửa ở lượt chạy này. Sau lượt chạy, DVWA được đặt lại về mức Low. Kết quả `/external/` xem commit sửa tiếp theo (nếu có).
