@@ -136,7 +136,7 @@ và bị giới hạn số request (`--max-requests`).
 - Chưa có time-based SQLi (blind dựa trên thời gian), chưa có UNION/stacked.
 - Chưa phát hiện DOM-based XSS (cần trình duyệt thật); XSS chỉ xét ngữ cảnh thân trang và thuộc tính.
 - Đã thử trên DVWA (mức low) và Juice Shop (xem `docs/ket_qua_lab/README.md`): phát hiện đủ SQLi, SQLi mù, XSS phản chiếu/lưu trữ,
-  phpinfo, directory listing, thiếu header; bỏ sót XSS DOM và listing `/external/`. Juice Shop là SPA nên crawler HTML chỉ thấy trang gốc;
+  phpinfo, directory listing, thiếu header; bỏ sót XSS DOM (listing `/external/` đã được sửa ở tuần 8). Juice Shop là SPA nên crawler HTML chỉ thấy trang gốc;
   lỗi API chỉ phát hiện được khi cung cấp thủ công `--seed-url`. Chưa so sánh với OWASP ZAP (tuần 9).
 - Web UI chưa có đăng nhập/phân quyền (chỉ nghe 127.0.0.1, một người dùng); trạng thái tiến trình nằm trong bộ nhớ nên mất khi tắt máy chủ (kết quả đã lưu vẫn còn). PDF dựng bằng xhtml2pdf nên bố cục đơn giản hơn bản HTML.
 - Crawler chưa đăng nhập tự động (dùng `--cookie`), chưa chạy JavaScript.

@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from urllib.parse import urlsplit, urlunsplit
 
 from ..models import Finding, Page, Severity
+from ..scope import is_excluded
 from .base import ActiveCheck
 
 EXPOSED_FILE = "exposed-file"
@@ -60,12 +61,24 @@ PROBES: list[Probe] = [
     _p("server-info", M, r"Apache Server Information", "Trang thông tin Apache công khai, lộ cấu hình máy chủ."),
 ]
 
-# Thư mục thường gặp để thử directory listing, ngoài các thư mục suy ra từ trang đã crawl.
+# Thư mục thường gặp để thử directory listing. Chỉ là phần bổ sung: các thư mục suy ra từ trang đã
+# crawl (đường dẫn và link) luôn được thử TRƯỚC, nên danh sách này không làm mất thư mục thật của ứng dụng.
 COMMON_DIRS = [
-    "uploads/", "upload/", "files/", "backup/", "backups/", "images/", "img/", "assets/", "static/",
-    "logs/", "log/", "tmp/", "temp/", "admin/", "data/", "docs/", "css/", "js/",
-    "ftp/", "config/", "conf/", "includes/", "lib/", "vendor/", "private/", "old/", "test/", "tests/",
+    "uploads/", "upload/", "files/", "file/", "backup/", "backups/", "bak/", "images/", "img/", "assets/",
+    "static/", "public/", "media/", "logs/", "log/", "tmp/", "temp/", "cache/", "admin/", "administrator/",
+    "data/", "db/", "database/", "docs/", "doc/", "css/", "js/", "scripts/", "ftp/", "config/", "conf/",
+    "configs/", "includes/", "include/", "inc/", "lib/", "libs/", "library/", "vendor/", "external/",
+    "third-party/", "node_modules/", "src/", "app/", "private/", "old/", "dev/", "test/", "tests/",
+    "download/", "downloads/", "export/", "dump/", "sql/", "install/", "setup/", "phpmyadmin/",
 ]  # fmt: skip
+
+# Hậu tố bản sao lưu/đuôi file tạm do trình soạn thảo để lại cho file mã nguồn PHP đã biết.
+BACKUP_SUFFIXES = (".bak", "~", ".old", ".orig", ".save", ".swp")
+# File trong listing có đuôi này được tải thẳng để kiểm tra chữ ký (không cần đoán tên).
+BACKUP_NAME_RE = re.compile(r"(\.(bak|old|orig|save|swp|sql|inc)|~)$", re.IGNORECASE)
+CONFIG_WORDS = ("config", "settings", "conf", "database", "db", "connect", "secret", "credential", "password")
+_PHP_OPEN = re.compile(r"<\?(php|=)", re.IGNORECASE)
+_SCRIPT_EXT = (".php", ".inc", ".phtml")
 
 LISTING_RE = re.compile(
     r"(<title>\s*Index of\s*/|<h1>\s*Index of\s*/|\bIndex of /|Directory listing for\s*/|<title>\s*Directory listing|<title>\s*listing directory\s*/)",
@@ -73,7 +86,8 @@ LISTING_RE = re.compile(
 )
 
 SIM_SOFT404 = 0.9
-MAX_DIRS = 40
+MAX_DIRS = 100  # thư mục đã thấy khi crawl luôn đứng trước, nên giới hạn này chỉ cắt bớt phần đoán
+MAX_BACKUP_PROBES = 60
 SENSITIVE_WORDS = ("admin", "backup", "private", "secret", "config", "db", "sql", "internal", "login", "tmp")
 
 RECOMMENDATION_FILE = (
@@ -96,6 +110,7 @@ class ExposedFilesCheck(ActiveCheck):
         if not pages:
             return []  # crawler không tải được trang nào: mục tiêu không truy cập được, khỏi dò
         root = self._root(target)
+        self._listings = {}
         soft404 = self._soft404_baseline(root)
         findings: list[Finding] = []
         for probe in PROBES:
@@ -105,6 +120,7 @@ class ExposedFilesCheck(ActiveCheck):
             if f:
                 findings.append(f)
         findings += self._directories(root, pages, soft404)
+        findings += self._backups(root, pages, soft404)
         findings += self._robots(root)
         return findings
 
@@ -147,25 +163,39 @@ class ExposedFilesCheck(ActiveCheck):
         )
 
     # ---------- directory listing ----------
-    def _directories(self, root: str, pages: list[Page], soft404: list[str]) -> list[Finding]:
+    @staticmethod
+    def _seen_dirs(root: str, pages: list[Page]) -> list[str]:
+        """Thư mục suy ra từ URL các trang đã crawl và từ link trong trang (cùng origin), theo thứ tự gặp."""
+        urls = [p.url for p in pages] + [link for p in pages for link in p.links]
         dirs: list[str] = [root]
-        for page in pages:
-            path = urlsplit(page.url).path
+        for u in urls:
+            parts_url = urlsplit(u)
+            if (parts_url.scheme, parts_url.netloc) != urlsplit(root)[:2]:
+                continue
+            path = parts_url.path
             parts = [s for s in path.split("/") if s]
             if not path.endswith("/"):
                 parts = parts[:-1]
             for i in range(1, len(parts) + 1):
                 dirs.append(root + "/".join(parts[:i]) + "/")
-        dirs += [root + d for d in COMMON_DIRS]
+        return dirs
+
+    def _directories(self, root: str, pages: list[Page], soft404: list[str]) -> list[Finding]:
+        # thư mục thật của ứng dụng trước, danh sách đoán sau; nên MAX_DIRS chỉ cắt phần đoán
+        dirs = self._seen_dirs(root, pages) + [root + d for d in COMMON_DIRS]
         findings: list[Finding] = []
+        self._listings: dict[str, str] = {}
         for url in list(dict.fromkeys(dirs))[:MAX_DIRS]:
             if self.exhausted:
                 break
+            if is_excluded(url, self.exclude):
+                continue
             resp = self.send("GET", url)
             if resp is None or resp.status_code != 200 or not LISTING_RE.search(resp.text):
                 continue
             if self._is_soft404(resp.text, soft404):
                 continue
+            self._listings[url] = resp.text
             m = LISTING_RE.search(resp.text)
             findings.append(
                 Finding(
@@ -178,6 +208,57 @@ class ExposedFilesCheck(ActiveCheck):
                     recommendation=RECOMMENDATION_LISTING,
                 )
             )
+        return findings
+
+    # ---------- bản sao lưu của file mã nguồn đã biết ----------
+    def _backup_candidates(self, root: str, pages: list[Page]) -> list[str]:
+        """URL cần thử: (1) file trong directory listing có đuôi kiểu sao lưu; (2) file script PHP đã thấy
+        (khi crawl hoặc trong listing) cộng hậu tố .bak, ~, .old... File giống cấu hình được thử trước."""
+        direct: list[str] = []
+        scripts: list[str] = []
+        for dir_url, html in self._listings.items():
+            for href in re.findall(r'href="([^"?#]+)"', html):
+                if href.startswith(("/", "http")) or href.endswith("/"):
+                    continue  # bỏ "Parent Directory", thư mục con
+                full = dir_url + href
+                if BACKUP_NAME_RE.search(href):
+                    direct.append(full)
+                elif href.lower().endswith(_SCRIPT_EXT):
+                    scripts.append(full)
+        for page in pages:
+            path = urlsplit(page.url).path
+            if path.lower().endswith(_SCRIPT_EXT):
+                scripts.append(root + path.lstrip("/"))
+        scripts = list(dict.fromkeys(scripts))
+        scripts.sort(key=lambda u: not any(w in u.lower() for w in CONFIG_WORDS))  # sort ổn định
+        guessed = [u + suffix for u in scripts for suffix in BACKUP_SUFFIXES]
+        out = [u for u in dict.fromkeys(direct + guessed) if not is_excluded(u, self.exclude)]
+        return out[:MAX_BACKUP_PROBES]
+
+    def _backups(self, root: str, pages: list[Page], soft404: list[str]) -> list[Finding]:
+        findings: list[Finding] = []
+        for url in self._backup_candidates(root, pages):
+            if self.exhausted:
+                break
+            resp = self.send("GET", url)
+            if resp is None or resp.status_code != 200:
+                continue
+            raw = resp.content[:200_000].decode("latin-1")
+            # chữ ký chặt: mã PHP thô (máy chủ không thực thi file này) hoặc file tạm của vim
+            if not (_PHP_OPEN.search(raw) or raw.startswith("b0VIM")):
+                continue
+            if self._is_soft404(resp.text, soft404):
+                continue
+            name = url[len(root):]
+            findings.append(Finding(
+                type=EXPOSED_FILE,
+                url=url,
+                param=name,
+                severity=Severity.HIGH,
+                evidence=f"HTTP 200, nội dung là mã nguồn PHP chưa được thực thi: {' '.join(raw[:60].split())!r}",
+                description="Bản sao lưu/file tạm của mã nguồn bị lộ, có thể chứa mật khẩu CSDL và khóa bí mật.",
+                recommendation=RECOMMENDATION_FILE,
+            ))
         return findings
 
     # ---------- robots.txt ----------

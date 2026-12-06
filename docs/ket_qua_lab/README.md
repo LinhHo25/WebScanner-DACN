@@ -47,7 +47,7 @@ Phiên giữ nguyên suốt lần quét: không có trang `login.php` nào xuấ
 | Cờ cookie PHPSESSID | Phát hiện khi quét không cookie (HttpOnly, SameSite, Secure; trang `login.php`) | Chỉ thấy khi server gửi `Set-Cookie`; khi đã đưa sẵn cookie thì không có Set-Cookie nên không kiểm tra được |
 | `phpinfo.php` | Phát hiện (MEDIUM) | |
 | Directory listing `/config/`, `/docs/` | Phát hiện (MEDIUM) | Cộng thêm `/vulnerabilities/` |
-| Directory listing `/external/` | **Bỏ sót** | `external/` không nằm trong danh sách thư mục thường gặp (giới hạn của danh sách) |
+| Directory listing `/external/` | **Bỏ sót lần 28/11; đã phát hiện sau khi sửa ngày 06/12** | `external/` không nằm trong danh sách thư mục thường gặp (xem mục "Sửa `/external/`" cuối tài liệu) |
 | `robots.txt` | Phát hiện (INFO) | |
 | XSS DOM `/vulnerabilities/xss_d/` | **Bỏ sót (giới hạn thiết kế)** | Công cụ không chạy JavaScript |
 | SQLi time-based | Không kiểm tra (giới hạn thiết kế) | Không dùng payload gây trễ |
@@ -116,4 +116,25 @@ python -X utf8 -m scanner scan http://127.0.0.1:3000/ --js-discovery --no-save
 | SQLi `brute/?username=` (có ở mức Low) | Không còn phát hiện; DVWA Medium đã escape ký tự đặc biệt tại điểm này (chưa xác minh thủ công thêm) |
 | Listing `config/`, `docs/`, `vulnerabilities/`; `phpinfo.php`; `robots.txt` | Phát hiện như mức Low |
 
-Không phát hiện lỗi công cụ cần sửa ở lượt chạy này. Sau lượt chạy, DVWA được đặt lại về mức Low. Kết quả `/external/` xem commit sửa tiếp theo (nếu có).
+Không phát hiện lỗi công cụ cần sửa ở lượt chạy này. Sau lượt chạy, DVWA được đặt lại về mức Low. Kết quả `/external/` xem mục tiếp theo.
+
+## Sửa âm tính giả `/external/` (tuần 8, 06/12/2026)
+
+Nguyên nhân: danh sách `COMMON_DIRS` không có `external/`, còn thư mục suy ra từ trang crawl thì `external/` không có trang nào nằm trong,
+đồng thời `MAX_DIRS = 40` có thể cắt bớt. Regex nhận dạng listing vẫn khớp đúng (title `Index of /external`). Sửa theo hướng tổng quát, không đặc biệt hóa DVWA:
+
+1. Thư mục suy ra từ **URL trang đã crawl và các link trong trang** được thử trước, danh sách đoán (`COMMON_DIRS`) thử sau; vì vậy `MAX_DIRS` (nâng lên 100) chỉ cắt phần đoán.
+2. `COMMON_DIRS` mở rộng từ 28 lên 57 tên phổ biến (`external/`, `vendor/`, `includes/`, `lib/`, `assets/`, `uploads/`, `backup/`, `cache/`, `src/`, `downloads/`...).
+3. Mới: dò **bản sao lưu của file mã nguồn**: file trong listing có đuôi kiểu sao lưu (`.bak`, `.old`, `~`, `.inc`...) và file script PHP đã thấy cộng hậu tố (`.bak`, `~`, `.old`, `.orig`, `.save`, `.swp`), ưu tiên tên giống cấu hình, tối đa 60 request.
+   Chỉ báo khi nội dung là mã PHP thô (`<?php`) hoặc file tạm vim và không giống baseline soft 404, nên máy chủ soft 404 không gây dương tính giả (có test).
+
+Quét lại DVWA mức Low cùng tham số như bảng trên (26 trang, 478 request, khoảng 77 giây; `dvwa_ket_qua_sau_sua_external.json`):
+
+| Chỉ số | Trước (28/11) | Sau (06/12) |
+|---|---|---|
+| Tổng phát hiện | 116 (HIGH 4, MEDIUM 59, LOW 52, INFO 1) | 118 (HIGH 5, MEDIUM 60, LOW 52, INFO 1) |
+| Listing `/external/` | bỏ sót | **phát hiện** (MEDIUM) |
+| `config/config.inc.php.bak` (mã nguồn cấu hình có mật khẩu CSDL) | không dò | **phát hiện** (HIGH); đã xác nhận thủ công bằng `curl`, nội dung trả về là `<?php ... $DBMS ...` |
+| Phát hiện khác | giữ nguyên | giữ nguyên |
+
+Không thấy dương tính giả mới. Kiểm thử: `tests/test_exposed_files_dirs.py` (máy chủ giả có và không có soft 404: listing thư mục thường gặp và thư mục đã crawl, ưu tiên khi `MAX_DIRS` nhỏ, bản sao lưu, hạn mức request).
