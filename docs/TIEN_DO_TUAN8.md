@@ -50,3 +50,5 @@ Tuần 10:
 3. Dọn kho mã, cập nhật README và slide bảo vệ.
 
 Rủi ro: thời gian chạy Active Scan của ZAP lâu (mức chục phút mỗi mục tiêu); ground truth của Juice Shop chưa có; Chương 3 đã sát giới hạn số trang nên số liệu mới phải được viết gọn hoặc chuyển bảng chi tiết xuống phụ lục.
+
+Kết quả kiểm thử cuối tuần 8: 145 test tự động, tất cả đạt (`python -X utf8 -m pytest -q`).
