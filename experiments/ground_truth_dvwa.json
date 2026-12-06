@@ -1,0 +1,803 @@
+{
+ "ten": "DVWA (vulnerables/web-dvwa) mức bảo mật Low",
+ "ngay_lap": "2026-12-06",
+ "so_listing_xac_minh": 63,
+ "kind": {
+  "chinh": "Có trong thiết kế/đã xác minh; tính vào cả recall và precision",
+  "bo_sung": "Có thật (đã xác minh); báo trúng thì tính TP của precision nhưng không đưa vào mẫu số recall",
+  "tuy_chon": "Báo thì tính đúng, không báo thì không tính thiếu"
+ },
+ "entries": [
+  {
+   "id": "sqli",
+   "class": "sqli",
+   "path": "/vulnerabilities/sqli/",
+   "params": [
+    "id"
+   ],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Thiết kế của DVWA: SQL Injection"
+  },
+  {
+   "id": "sqli_blind",
+   "class": "sqli",
+   "path": "/vulnerabilities/sqli_blind/",
+   "params": [
+    "id"
+   ],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Thiết kế của DVWA: Blind SQL Injection (boolean)"
+  },
+  {
+   "id": "xss_r",
+   "class": "xss_reflected",
+   "path": "/vulnerabilities/xss_r/",
+   "params": [
+    "name"
+   ],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Thiết kế của DVWA: Reflected XSS"
+  },
+  {
+   "id": "xss_s",
+   "class": "xss_stored",
+   "path": "/vulnerabilities/xss_s/",
+   "params": [
+    "txtName",
+    "mtxMessage"
+   ],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Thiết kế của DVWA: Stored XSS (sổ khách)"
+  },
+  {
+   "id": "xss_d",
+   "class": "xss_dom",
+   "path": "/vulnerabilities/xss_d/",
+   "params": [
+    "default"
+   ],
+   "scanner_scope": false,
+   "kind": "chinh",
+   "note": "Thiết kế của DVWA: DOM XSS; công cụ của nhóm không chạy JavaScript"
+  },
+  {
+   "id": "exec",
+   "class": "command_injection",
+   "path": "/vulnerabilities/exec/",
+   "params": [
+    "ip"
+   ],
+   "scanner_scope": false,
+   "kind": "chinh",
+   "note": "Thiết kế của DVWA: Command Injection; ngoài phạm vi 4 plugin"
+  },
+  {
+   "id": "fi",
+   "class": "file_inclusion",
+   "path": "/vulnerabilities/fi/",
+   "params": [
+    "page"
+   ],
+   "scanner_scope": false,
+   "kind": "chinh",
+   "note": "Thiết kế của DVWA: File Inclusion; ngoài phạm vi 4 plugin"
+  },
+  {
+   "id": "csrf",
+   "class": "csrf",
+   "path": "/vulnerabilities/csrf/",
+   "params": [],
+   "scanner_scope": false,
+   "kind": "chinh",
+   "note": "Thiết kế của DVWA: CSRF (form đổi mật khẩu không có token); ngoài phạm vi"
+  },
+  {
+   "id": "phpinfo",
+   "class": "exposed_file",
+   "path": "/phpinfo.php",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "phpinfo() công khai, đã kiểm tra bằng curl"
+  },
+  {
+   "id": "config_bak",
+   "class": "exposed_file",
+   "path": "/config/config.inc.php.bak",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Bản sao lưu cấu hình trả về mã PHP thô (có mật khẩu CSDL), kiểm tra bằng curl"
+  },
+  {
+   "id": "robots",
+   "class": "robots_txt",
+   "path": "/robots.txt",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "robots.txt công khai (mức INFO)"
+  },
+  {
+   "id": "listingconfig",
+   "class": "directory_listing",
+   "path": "/config/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Apache Indexes bật toàn cục; kiểm tra bằng curl"
+  },
+  {
+   "id": "listingdocs",
+   "class": "directory_listing",
+   "path": "/docs/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Apache Indexes bật toàn cục; kiểm tra bằng curl"
+  },
+  {
+   "id": "listingexternal",
+   "class": "directory_listing",
+   "path": "/external/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Apache Indexes bật toàn cục; kiểm tra bằng curl"
+  },
+  {
+   "id": "listingvulnerabilities",
+   "class": "directory_listing",
+   "path": "/vulnerabilities/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Apache Indexes bật toàn cục; kiểm tra bằng curl"
+  },
+  {
+   "id": "listingdvwa",
+   "class": "directory_listing",
+   "path": "/dvwa/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Apache Indexes bật toàn cục; kiểm tra bằng curl"
+  },
+  {
+   "id": "listinghackable",
+   "class": "directory_listing",
+   "path": "/hackable/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Apache Indexes bật toàn cục; kiểm tra bằng curl"
+  },
+  {
+   "id": "hdr_content-security-policy",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "Content-Security-Policy"
+   ],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Máy chủ không gửi header này (kiểm tra bằng curl -I); khớp theo tên header, không theo URL"
+  },
+  {
+   "id": "hdr_x-frame-options",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "X-Frame-Options"
+   ],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Máy chủ không gửi header này (kiểm tra bằng curl -I); khớp theo tên header, không theo URL"
+  },
+  {
+   "id": "hdr_x-content-type-options",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "X-Content-Type-Options"
+   ],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Máy chủ không gửi header này (kiểm tra bằng curl -I); khớp theo tên header, không theo URL"
+  },
+  {
+   "id": "hdr_referrer-policy",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "Referrer-Policy"
+   ],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Máy chủ không gửi header này (kiểm tra bằng curl -I); khớp theo tên header, không theo URL"
+  },
+  {
+   "id": "hdr_permissions-policy",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "Permissions-Policy"
+   ],
+   "scanner_scope": false,
+   "kind": "chinh",
+   "note": "Không gửi Permissions-Policy; plugin headers của nhóm chưa kiểm tra header này"
+  },
+  {
+   "id": "cookie_phpsessid",
+   "class": "insecure_cookie",
+   "path": "*",
+   "params": [
+    "PHPSESSID"
+   ],
+   "scanner_scope": true,
+   "kind": "tuy_chon",
+   "note": "PHPSESSID thiếu HttpOnly/SameSite; chỉ lộ ra khi quét không đưa sẵn cookie nên không tính vào recall, báo thì tính đúng"
+  },
+  {
+   "id": "x_csp_include",
+   "class": "xss_reflected",
+   "path": "/vulnerabilities/csp/",
+   "params": [
+    "include"
+   ],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Đã xác minh thủ công ở tuần 7: tham số include được in vào <script src>"
+  },
+  {
+   "id": "x_brute_sqli",
+   "class": "sqli",
+   "path": "/vulnerabilities/brute/",
+   "params": [
+    "username"
+   ],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Đã xác minh thủ công ở tuần 7: DVWA Brute Force ghép username vào SQL"
+  },
+  {
+   "id": "x_brute_xss",
+   "class": "xss_reflected",
+   "path": "/vulnerabilities/brute/",
+   "params": [
+    "username"
+   ],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Hệ quả của SQLi ở brute/ (payload phản chiếu trong lỗi SQL), đã xác minh tuần 7"
+  },
+  {
+   "id": "x_sqli_xss",
+   "class": "xss_reflected",
+   "path": "/vulnerabilities/sqli/",
+   "params": [
+    "id"
+   ],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Hệ quả của SQLi ở sqli/ (payload phản chiếu trong lỗi SQL), đã xác minh tuần 7"
+  },
+  {
+   "id": "x_listingexternal_phpids",
+   "class": "directory_listing",
+   "path": "/external/phpids/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_recaptcha",
+   "class": "directory_listing",
+   "path": "/external/recaptcha/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingdvwa_css",
+   "class": "directory_listing",
+   "path": "/dvwa/css/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingdvwa_images",
+   "class": "directory_listing",
+   "path": "/dvwa/images/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingdvwa_includes",
+   "class": "directory_listing",
+   "path": "/dvwa/includes/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingdvwa_js",
+   "class": "directory_listing",
+   "path": "/dvwa/js/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listinghackable_flags",
+   "class": "directory_listing",
+   "path": "/hackable/flags/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listinghackable_uploads",
+   "class": "directory_listing",
+   "path": "/hackable/uploads/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listinghackable_users",
+   "class": "directory_listing",
+   "path": "/hackable/users/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingdvwa_includes_DBMS",
+   "class": "directory_listing",
+   "path": "/dvwa/includes/DBMS/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_docs",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/docs/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_tests",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/tests/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_docs_examples",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/docs/examples/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_tests_IDS",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/tests/IDS/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_docs_examples_cakephp",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/docs/examples/cakephp/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_Caching",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/Caching/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_Config",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/Config/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_Filter",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/Filter/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_Log",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/Log/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_tmp",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/tmp/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_AttrDef",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/AttrDef/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_AttrTransform",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/AttrTransform/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_ChildDef",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/ChildDef/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_ConfigDef",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/ConfigDef/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_ConfigSchema",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/ConfigSchema/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_DefinitionCache",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/DefinitionCache/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_EntityLookup",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/EntityLookup/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Filter",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Filter/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_HTMLModule",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/HTMLModule/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Injector",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Injector/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Language",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Language/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Lexer",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Lexer/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Printer",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Printer/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Strategy",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Strategy/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_TagTransform",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/TagTransform/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Token",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Token/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_URIFilter",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/URIFilter/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_URIScheme",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/URIScheme/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_VarParser",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/VarParser/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_AttrDef_CSS",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/AttrDef/CSS/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_AttrDef_HTML",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/AttrDef/HTML/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_AttrDef_URI",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/AttrDef/URI/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_ConfigSchema_Builder",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/ConfigSchema/Builder/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_ConfigSchema_Interchange",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/ConfigSchema/Interchange/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_ConfigSchema_schema",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/ConfigSchema/schema/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_DefinitionCache_Decorator",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/DefinitionCache/Decorator/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_DefinitionCache_Serializer",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/DefinitionCache/Serializer/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_HTMLModule_Tidy",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/HTMLModule/Tidy/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Language_classes",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Language/classes/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Language_messages",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Language/messages/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_AttrDef_URI_Email",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/AttrDef/URI/Email/",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  }
+ ]
+}

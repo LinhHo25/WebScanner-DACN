@@ -12,7 +12,7 @@ GVHD: ThS. Đặng Văn Thành Nhân.
 Quét website của người khác khi chưa được phép là vi phạm pháp luật. Chương trình từ chối
 mục tiêu có địa chỉ công cộng (xem `scanner/scope.py`), nhưng trách nhiệm vẫn thuộc người dùng.
 
-## Trạng thái (cuối tuần 7)
+## Trạng thái (cuối tuần 8)
 
 | Thành phần | Trạng thái |
 |---|---|
@@ -33,6 +33,11 @@ mục tiêu có địa chỉ công cộng (xem `scanner/scope.py`), nhưng trác
 | Web UI Flask (quét mới, tiến trình, kết quả, lịch sử, tải báo cáo) - Linh | xong |
 | Lab Docker (DVWA, Juice Shop) + `lab/setup_dvwa.py` | xong, đã chạy thật ngày 28/11/2026 |
 | Tùy chọn `--exclude`, `--seed-url`; thử nghiệm thật trên DVWA/Juice Shop | xong, kết quả ở `docs/ket_qua_lab/README.md` |
+| `--js-discovery` (tìm endpoint trong JavaScript của SPA) | xong, Juice Shop tự tìm ra SQLi ở `/rest/products/search?q=` |
+| `exposed_files`: ưu tiên thư mục đã crawl, dò bản sao lưu tệp PHP (`.bak`, `~`), sửa bỏ sót `/external/` - Linh | xong, có test |
+| Web UI: URL xuất phát, dò JS, nút "Áp dụng mẫu DVWA", tổng hợp theo loại - Linh | xong, có test |
+| Kịch bản demo (`docs/HUONG_DAN_DEMO.md`), `scripts/kiem_tra_truoc_demo.py`, `docs/TIEN_DO_TUAN8.md` | xong |
+| Khung thực nghiệm so sánh với OWASP ZAP (`experiments/`) | khung và quy trình xong; số liệu so sánh làm ở tuần 9 |
 
 ## Cài đặt và chạy
 
@@ -52,7 +57,7 @@ cd lab; docker compose up -d; cd ..
 $c = python -X utf8 lab/setup_dvwa.py --quiet
 python -X utf8 -m scanner scan http://127.0.0.1:8081/ --cookie $c --exclude "setup\.php|security\.php|logout"
 ```
-Tùy chọn mới: `--exclude <regex>` (lặp lại được; URL khớp không được crawl và không bị gửi payload, có cả ô trong Web UI) và
+Tùy chọn: `--exclude <regex>` (lặp lại được; URL khớp không được crawl và không bị gửi payload, có cả ô trong Web UI) và
 `--seed-url <url>` (URL xuất phát bổ sung do người dùng cung cấp, cùng origin, ví dụ endpoint API của SPA).
 
 ### Web UI
@@ -63,7 +68,9 @@ python -X utf8 -m scanner.web            # hoặc: python -X utf8 run_web.py
 ```
 Web UI chỉ lắng nghe `127.0.0.1`, dùng chung file SQLite với CLI (mặc định `scanner.db`).
 Các trang: quét mới (`/`), tiến trình (`/jobs/<id>`), kết quả (`/scans/<id>`), lịch sử (`/scans`).
-Trang kết quả có nút tải báo cáo HTML/PDF. Mục tiêu không phải localhost/IP nội bộ bị từ chối ngay ở form.
+Trang kết quả có nút tải báo cáo HTML/PDF, bảng tổng hợp theo loại và bộ lọc theo mức độ/loại/từ khóa (bấm thẻ mức độ hoặc dòng loại để lọc).
+Form quét có ô **URL xuất phát bổ sung** (mỗi dòng một URL, cũng phải là lab), ô chọn **Dò endpoint trong JavaScript (SPA)** (tương đương `--js-discovery`),
+ô **Loại trừ URL** và nút **Áp dụng mẫu DVWA** (điền URL, regex loại trừ, độ sâu và số trang; cookie vẫn dán tay). Mục tiêu không phải localhost/IP nội bộ bị từ chối ngay ở form.
 Mỗi lúc chỉ chạy một lần quét; cookie nhập ở form không được lưu vào CSDL.
 
 ### Xuất báo cáo
@@ -103,6 +110,9 @@ Tùy chọn của `scan`:
 | `--timeout <giây>` | timeout mỗi request |
 | `--max-requests N` | số request tối đa cho mỗi plugin chủ động (mặc định 400) |
 | `--cookie "PHPSESSID=...; security=low"` | cookie phiên (để quét sau khi đăng nhập lab) |
+| `--exclude REGEX` | bỏ qua URL khớp regex (lặp lại được), crawler không tải và plugin không gửi payload |
+| `--seed-url URL` | URL xuất phát bổ sung cùng origin (lặp lại được) |
+| `--js-discovery` | tìm endpoint trong file JavaScript cùng origin (ứng dụng SPA như Juice Shop), bỏ qua đường dẫn nguy hiểm |
 | `--checks a,b` | chỉ chạy các plugin được liệt kê (xem `checks`) |
 | `--format text\|json` | định dạng kết quả (mặc định `text`) |
 | `-o, --output <file>` | ghi kết quả ra file thay vì màn hình |
@@ -137,9 +147,20 @@ và bị giới hạn số request (`--max-requests`).
 - Chưa phát hiện DOM-based XSS (cần trình duyệt thật); XSS chỉ xét ngữ cảnh thân trang và thuộc tính.
 - Đã thử trên DVWA (mức low) và Juice Shop (xem `docs/ket_qua_lab/README.md`): phát hiện đủ SQLi, SQLi mù, XSS phản chiếu/lưu trữ,
   phpinfo, directory listing, thiếu header; bỏ sót XSS DOM (listing `/external/` đã được sửa ở tuần 8). Juice Shop là SPA nên crawler HTML chỉ thấy trang gốc;
-  lỗi API chỉ phát hiện được khi cung cấp thủ công `--seed-url`. Chưa so sánh với OWASP ZAP (tuần 9).
+  lỗi API chỉ phát hiện được khi cung cấp thủ công `--seed-url`. Chưa có số liệu so sánh với OWASP ZAP (khung thực nghiệm đã có, chạy ở tuần 9).
 - Web UI chưa có đăng nhập/phân quyền (chỉ nghe 127.0.0.1, một người dùng); trạng thái tiến trình nằm trong bộ nhớ nên mất khi tắt máy chủ (kết quả đã lưu vẫn còn). PDF dựng bằng xhtml2pdf nên bố cục đơn giản hơn bản HTML.
-- Crawler chưa đăng nhập tự động (dùng `--cookie`), chưa chạy JavaScript.
+- Crawler chưa đăng nhập tự động (dùng `--cookie`), chưa chạy JavaScript (`--js-discovery` chỉ tìm đường dẫn trong mã script). Với `--js-discovery`, mỗi endpoint API là một trang nên cảnh báo thiếu header lặp lại nhiều lần.
+
+## Chuẩn bị demo và thực nghiệm
+
+```powershell
+python -X utf8 scripts/kiem_tra_truoc_demo.py [--skip-tests]   # danh sách ✓/✗ trước buổi demo (xem docs/HUONG_DAN_DEMO.md)
+python -X utf8 experiments/chay_thuc_nghiem.py --muc-tieu dvwa  # chạy WebScanner với cấu hình cố định, lưu JSON
+python -X utf8 experiments/cham_diem.py --ket-qua experiments/ket_qua/scanner_dvwa.json   # TP/FP/FN, precision, recall
+python -X utf8 experiments/zap/chay_zap.py --muc-tieu dvwa      # OWASP ZAP trong Docker (cần pull ảnh ~3,5 GB)
+```
+Phương pháp, ground truth, quy tắc khớp và lưu ý công bằng: [`experiments/KE_HOACH_THUC_NGHIEM.md`](experiments/KE_HOACH_THUC_NGHIEM.md).
+Số liệu trong `experiments/ket_qua/` ở tuần 8 chỉ kiểm tra quy trình chạy được; so sánh chính thức làm ở tuần 9.
 
 ## Kiểm thử
 
@@ -174,7 +195,10 @@ lab/               docker-compose + hướng dẫn dựng lab; mini_lab.py (lab 
 docs/ket_qua_tuan6/  kết quả quét thử mini lab
 docs/ket_qua_tuan7/  báo cáo mẫu HTML/PDF
 docs/anh_giao_dien/  ảnh chụp Web UI và báo cáo
-docs/HUONG_DAN_DEMO.md  kịch bản demo tuần 8
+docs/HUONG_DAN_DEMO.md  kịch bản demo 10-15 phút cho GVHD
+docs/TIEN_DO_TUAN8.md   đánh giá tiến độ tuần 8, việc còn lại
+scripts/kiem_tra_truoc_demo.py  kiểm tra ✓/✗ trước demo
+experiments/       khung thực nghiệm: chạy, ground truth DVWA, chấm điểm, ZAP (Docker)
 docs/uml/          nguồn PlantUML và ảnh PNG
 tests/             pytest
 tools/             plantuml.jar (tải riêng, không đưa vào git)
