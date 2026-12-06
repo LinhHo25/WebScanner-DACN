@@ -14,7 +14,7 @@
     <tr><th>Mục tiêu</th><td class="url">{{ scan.target }}</td></tr>
     <tr><th>Thời gian</th><td>{{ scan.started_at.replace('T', ' ') }} &rarr; {{ (scan.finished_at or '').replace('T', ' ') }}</td></tr>
     <tr><th>Trạng thái</th><td><span class="badge st-{{ scan.status }}">{{ scan.status }}</span></td></tr>
-    <tr><th>Cấu hình</th><td>độ sâu {{ scan.max_depth }}, tối đa {{ scan.max_pages }} trang{% if scan.config.max_requests is defined %}, {{ scan.config.max_requests }} request/plugin{% endif %}{% if scan.config.delay %}, trễ {{ scan.config.delay }} s{% endif %}</td></tr>
+    <tr><th>Cấu hình</th><td>độ sâu {{ scan.max_depth }}, tối đa {{ scan.max_pages }} trang{% if scan.config.max_requests is defined %}, {{ scan.config.max_requests }} request/plugin{% endif %}{% if scan.config.delay %}, trễ {{ scan.config.delay }} s{% endif %}{% if scan.config.js_discovery %}, dò endpoint JavaScript{% endif %}{% if scan.config.seed_urls %}, {{ scan.config.seed_urls | length }} URL xuất phát bổ sung{% endif %}</td></tr>
     <tr><th>Plugin</th><td>{{ check_names | join(', ') if check_names else '(không ghi lại)' }}</td></tr>
   </table>
 </div>
@@ -22,9 +22,23 @@
 <h2>Tổng hợp theo mức độ</h2>
 <div class="cards">
   {% for sev in severities %}
-  <div class="sevcard {{ sev | sev_class }}"><div class="n">{{ counts[sev] }}</div><div>{{ sev }}</div></div>
+  <div class="sevcard {{ sev | sev_class }}" data-sev="{{ sev }}"><div class="n">{{ counts[sev] }}</div><div>{{ sev }}</div></div>
   {% endfor %}
 </div>
+
+{% if type_summary %}
+<h2>Tổng hợp theo loại</h2>
+<table class="tbl" id="type-summary">
+  <thead><tr><th>Loại</th><th>Mức cao nhất</th><th class="num">Số phát hiện</th></tr></thead>
+  <tbody>
+  {% for t in type_summary %}
+  <tr class="type-row" data-type="{{ t.type }}"><td>{{ t.type | type_title }}</td>
+      <td><span class="badge {{ t.top | sev_class }}">{{ t.top }}</span></td><td class="num">{{ t.count }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="hint">Bấm vào một dòng (hoặc một thẻ mức độ ở trên) để lọc bảng phát hiện bên dưới; bấm lần nữa để bỏ lọc.</p>
+{% endif %}
 
 <h2>Phát hiện ({{ findings | length }})</h2>
 {% if findings %}

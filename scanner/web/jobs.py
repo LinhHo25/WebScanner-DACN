@@ -31,6 +31,8 @@ class ScanParams:
     cookie: str = ""
     exclude: list[str] = field(default_factory=list)
     checks: list[str] = field(default_factory=list)
+    seed_urls: list[str] = field(default_factory=list)
+    js_discovery: bool = False
 
 
 @dataclass
@@ -119,10 +121,11 @@ class JobManager:
             engine = Engine(
                 client, checks=checks, max_depth=p.max_depth, max_pages=p.max_pages,
                 on_progress=lambda *a: self._on_progress(job, *a), exclude=p.exclude,
+                seed_urls=p.seed_urls, js_discovery=p.js_discovery,
             )
             result = engine.scan(p.target)
             config = {"delay": p.delay, "timeout": p.timeout, "max_requests": p.max_requests,
-                      "exclude": p.exclude}
+                      "exclude": p.exclude, "seed_urls": p.seed_urls, "js_discovery": p.js_discovery}
             with ScanStore(self.db_path) as store:  # kết nối riêng cho thread này
                 job.scan_id = store.save(result, p.max_depth, p.max_pages, p.checks, config)
             for err in result.errors:

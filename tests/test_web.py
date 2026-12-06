@@ -186,3 +186,68 @@ def test_job_final_fields_are_set_before_status_changes(tmp_path, monkeypatch):
     final = [i for i, o in enumerate(order) if o.startswith("status=failed")]
     assert final and order.index("error=") < final[-1]
     assert order.index("percent=") < final[-1] and order.index("message=") < final[-1]
+
+
+# ---------- ô mới của form (tuần 8): URL xuất phát, js_discovery, mẫu DVWA ----------
+def test_form_has_seed_js_discovery_and_dvwa_preset(client):
+    html = client.get("/").get_data(as_text=True)
+    assert 'name="seed_urls"' in html and 'name="js_discovery"' in html
+    assert 'id="preset-dvwa"' in html and "scan_form.js" in html
+    assert "<script>" not in html  # CSP: không có script nội tuyến
+
+
+def test_seed_url_must_be_lab_target(client, mini_lab_url):
+    resp = scan_form(client, mini_lab_url + "/", seed_urls=mini_lab_url + "/search?q=a\nhttp://example.com/api?x=1")
+    assert resp.status_code == 400
+    assert "URL xuất phát không thuộc lab" in resp.get_data(as_text=True)
+    assert client.application.extensions["jobs"].running() is None
+    too_many = "\n".join(f"{mini_lab_url}/item?id={i}" for i in range(25))
+    assert scan_form(client, mini_lab_url + "/", seed_urls=too_many).status_code == 400
+
+
+def test_seed_urls_and_js_discovery_reach_the_job(client, app, monkeypatch, mini_lab_url):
+    seen = {}
+    jobs = app.extensions["jobs"]
+    real_start = jobs.start
+
+    def spy(params, background=True):
+        seen["p"] = params
+        return real_start(params, background)
+
+    monkeypatch.setattr(jobs, "start", spy)
+    resp = scan_form(client, mini_lab_url + "/", seed_urls=f"{mini_lab_url}/search?q=a\n\n  {mini_lab_url}/item?id=1  ",
+                     js_discovery="1", max_depth="0", check_sqli=None, check_xss=None, check_exposed_files=None)
+    assert resp.status_code == 302
+    p = seen["p"]
+    assert p.seed_urls == [f"{mini_lab_url}/search?q=a", f"{mini_lab_url}/item?id=1"] and p.js_discovery is True
+    sid = wait_done(client, resp.headers["Location"].rsplit("/", 1)[1])["scan_id"]
+    with ScanStore(app.config["DB_PATH"]) as s:
+        scan = s.get_scan(sid)
+    assert scan["config"]["js_discovery"] is True and len(scan["config"]["seed_urls"]) == 2
+    urls = [pg["url"] for pg in scan["pages"]]
+    assert f"{mini_lab_url}/search?q=a" in urls  # seed thật sự được crawl
+
+
+def test_js_discovery_defaults_off(client, app, monkeypatch, mini_lab_url):
+    seen = {}
+    jobs = app.extensions["jobs"]
+    real_start = jobs.start
+    monkeypatch.setattr(jobs, "start", lambda params, background=True: (seen.setdefault("p", params), real_start(params, background))[1])
+    scan_form(client, mini_lab_url + "/", max_depth="0", check_sqli=None, check_xss=None, check_exposed_files=None)
+    assert seen["p"].js_discovery is False and seen["p"].seed_urls == []
+
+
+def test_results_page_groups_findings_by_type(client, app):
+    with ScanStore(app.config["DB_PATH"]) as s:
+        from scanner.engine import ScanResult
+        from datetime import datetime
+        fs = [Finding("xss-reflected", "http://127.0.0.1/a", "q", Severity.MEDIUM, "e", "d", "r"),
+              Finding("xss-reflected", "http://127.0.0.1/b", "q", Severity.MEDIUM, "e", "d", "r"),
+              Finding("sql-injection", "http://127.0.0.1/c", "id", Severity.HIGH, "e", "d", "r")]
+        now = datetime.now()
+        sid = s.save(ScanResult("http://127.0.0.1/", now, now, [], fs), 1, 1, ["xss"], {})
+    html = client.get(f"/scans/{sid}").get_data(as_text=True)
+    assert 'id="type-summary"' in html and html.count('class="type-row"') == 2
+    assert 'data-sev="HIGH"' in html
+    # loại nghiêm trọng nhất đứng trước trong bảng tổng hợp
+    assert html.index('data-type="sql-injection"') < html.index('data-type="xss-reflected"')

@@ -20,6 +20,20 @@
     });
     count.textContent = "Hiển thị " + shown + "/" + rows.length;
   }
+  // bấm dòng của bảng "Tổng hợp theo loại" hoặc thẻ mức độ để đặt bộ lọc tương ứng (bấm lại để bỏ)
+  function toggle(select, value) {
+    select.value = select.value === value ? "" : value;
+    apply();
+    table.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("tr.type-row"), function (tr) {
+    tr.addEventListener("click", function () { toggle(type, tr.getAttribute("data-type")); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".sevcard[data-sev]"), function (c) {
+    c.addEventListener("click", function () {
+      if (c.querySelector(".n").textContent !== "0") toggle(sev, c.getAttribute("data-sev"));
+    });
+  });
   [sev, type].forEach(function (e) { e.addEventListener("change", apply); });
   text.addEventListener("input", apply);
   apply();

@@ -13,6 +13,12 @@ Mục tiêu công cộng sẽ bị từ chối.</p>
 <form method="post" action="{{ url_for('start_scan') }}" class="card form">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
+  <div class="row">
+    <button type="button" class="btn btn-small" id="preset-dvwa" data-target="http://127.0.0.1:8081/"
+            data-exclude="setup\.php|security\.php|logout" data-depth="3" data-pages="80" data-delay="0.05">Áp dụng mẫu DVWA</button>
+    <span class="hint" id="preset-note">Điền sẵn URL, loại trừ <code>setup.php|security.php|logout</code>, độ sâu 3, 80 trang. Cookie vẫn phải dán tay (lấy bằng <code>lab/setup_dvwa.py</code>).</span>
+  </div>
+
   <label for="target">URL mục tiêu</label>
   <input type="text" id="target" name="target" value="{{ v.target }}" placeholder="http://127.0.0.1:8000/" required>
 
@@ -43,6 +49,16 @@ Mục tiêu công cộng sẽ bị từ chối.</p>
   <textarea id="exclude" name="exclude" rows="3" placeholder="setup\.php|security\.php|logout" autocomplete="off">{{ v.exclude }}</textarea>
   <div class="hint">URL khớp sẽ không được crawl và không bị gửi payload (ví dụ trang đặt lại CSDL, đổi mức bảo mật, đăng xuất).</div>
 
+  <label for="seed_urls">URL xuất phát bổ sung (mỗi dòng một URL; không bắt buộc)</label>
+  <textarea id="seed_urls" name="seed_urls" rows="2" placeholder="http://127.0.0.1:3000/rest/products/search?q=test" autocomplete="off">{{ v.seed_urls }}</textarea>
+  <div class="hint">Endpoint do bạn chỉ định (ví dụ API của ứng dụng SPA). Cũng chỉ chấp nhận localhost/IP nội bộ.</div>
+
+  <label class="check js-check">
+    <input type="checkbox" name="js_discovery" value="1" {% if v.js_discovery %}checked{% endif %}>
+    <b>Dò endpoint trong JavaScript (SPA)</b>
+    <span class="muted">tải các file script cùng origin, tìm đường dẫn API (tương đương <code>--js-discovery</code>; bỏ qua đường dẫn nguy hiểm và mục loại trừ)</span>
+  </label>
+
   <label>Plugin kiểm tra</label>
   <div class="checks">
     {% for name in checks %}
@@ -56,3 +72,4 @@ Mục tiêu công cộng sẽ bị từ chối.</p>
   <button type="submit" class="btn btn-primary">Bắt đầu quét</button>
 </form>
 {% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='scan_form.js') }}"></script>{% endblock %}

@@ -21,6 +21,7 @@ from ..storage import ScanStore
 from .jobs import JobManager, ScanParams
 
 DEFAULT_DB = "scanner.db"
+MAX_SEED_URLS = 20
 LIMITS = {  # (nhỏ nhất, lớn nhất) cho các tham số nhập từ form
     "max_depth": (0, 5),
     "max_pages": (1, 500),
@@ -88,7 +89,8 @@ def create_app(db_path: str | None = None, secret_key: str | None = None) -> Fla
     def _form_defaults() -> dict:
         return {
             "target": "http://127.0.0.1:8000/", "max_depth": 2, "max_pages": 50, "delay": 0,
-            "max_requests": 400, "cookie": "", "exclude": "", "checks": list(AVAILABLE_CHECKS),
+            "max_requests": 400, "cookie": "", "exclude": "", "seed_urls": "", "js_discovery": False,
+            "checks": list(AVAILABLE_CHECKS),
         }
 
     def _render_index(values: dict, status: int = 200):
@@ -123,6 +125,7 @@ def create_app(db_path: str | None = None, secret_key: str | None = None) -> Fla
             "target": target, "max_depth": f.get("max_depth", ""), "max_pages": f.get("max_pages", ""),
             "delay": f.get("delay", ""), "max_requests": f.get("max_requests", ""),
             "cookie": f.get("cookie", ""), "exclude": f.get("exclude", ""), "checks": selected,
+            "seed_urls": f.get("seed_urls", ""), "js_discovery": bool(f.get("js_discovery")),
         }
         exclude = [ln.strip() for ln in f.get("exclude", "").splitlines() if ln.strip()]
         if len(exclude) > 20 or len(f.get("exclude", "")) > 2000:
@@ -134,6 +137,14 @@ def create_app(db_path: str | None = None, secret_key: str | None = None) -> Fla
         except ValueError as exc:
             errors_pre.append(str(exc))
         errors: list[str] = list(errors_pre)
+        seed_urls = [ln.strip() for ln in f.get("seed_urls", "").splitlines() if ln.strip()]
+        if len(seed_urls) > MAX_SEED_URLS or len(f.get("seed_urls", "")) > 4000:
+            errors.append(f"Danh sách URL xuất phát quá dài (tối đa {MAX_SEED_URLS} dòng, 4000 ký tự).")
+        else:
+            bad = [u for u in seed_urls if not is_lab_target(u)]
+            if bad:
+                errors.append("Từ chối: URL xuất phát không thuộc lab (chỉ localhost/IP nội bộ): "
+                              + ", ".join(bad[:3]) + (" ..." if len(bad) > 3 else ""))
         if not target:
             errors.append("Hãy nhập URL mục tiêu.")
         elif not is_lab_target(target):
@@ -160,6 +171,7 @@ def create_app(db_path: str | None = None, secret_key: str | None = None) -> Fla
         job = jobs.start(ScanParams(
             target=target, max_depth=depth, max_pages=pages, delay=delay, max_requests=max_req,
             cookie=f.get("cookie", "").strip(), exclude=exclude, checks=selected,
+            seed_urls=seed_urls, js_discovery=bool(f.get("js_discovery")),
         ))
         return redirect(url_for("job_page", job_id=job.id))
 
@@ -212,10 +224,21 @@ def create_app(db_path: str | None = None, secret_key: str | None = None) -> Fla
             counts[f["severity"]] = counts.get(f["severity"], 0) + 1
         findings = sorted(scan["findings"], key=lambda f: (
             SEVERITY_ORDER.index(f["severity"]) if f["severity"] in SEVERITY_ORDER else 99, f["type"], f["url"]))
-        types = sorted({f["type"] for f in findings})
+        type_counts: dict[str, int] = {}
+        for f in findings:
+            type_counts[f["type"]] = type_counts.get(f["type"], 0) + 1
+        types = sorted(type_counts)
+        # nhóm theo loại: số lượng và mức cao nhất của từng loại, loại nghiêm trọng nhất đứng trước
+        type_summary = sorted(
+            ({"type": t, "count": n,
+              "top": min((f["severity"] for f in findings if f["type"] == t),
+                         key=lambda sv: SEVERITY_ORDER.index(sv) if sv in SEVERITY_ORDER else 99)}
+             for t, n in type_counts.items()),
+            key=lambda d: (SEVERITY_ORDER.index(d["top"]) if d["top"] in SEVERITY_ORDER else 99, -d["count"], d["type"]),
+        )
         forms = [(p["url"], fm) for p in scan["pages"] for fm in p["forms"]]
         return render_template(
-            "scan.html", scan=scan, counts=counts, findings=findings, types=types,
+            "scan.html", scan=scan, counts=counts, findings=findings, types=types, type_summary=type_summary,
             severities=SEVERITY_ORDER, forms=forms,
             check_names=[c for c in scan.get("checks", "").split(",") if c],
         )
