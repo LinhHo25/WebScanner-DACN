@@ -101,6 +101,7 @@ python -X utf8 -m pytest -q
 ## 8. Xử lý sự cố nhanh
 - Cổng bận: `python -X utf8 -m scanner.web --port 5001`.
 - `docker ps` báo lỗi: Docker Desktop chưa khởi động xong, chờ biểu tượng xanh rồi chạy lại mục A.1.
+- `docker ps` thấy `lab-dvwa` đang chạy nhưng `http://127.0.0.1:8081` không mở được (log có "apache2 ... already running"): Apache bị kẹt file pid sau khi khởi động lại Docker. `lab/docker-compose.yml` đã tự xóa file này; nếu container tạo từ bản cũ, chạy `docker compose -f lab/docker-compose.yml up -d --force-recreate dvwa` rồi chạy lại `setup_dvwa.py`.
 - Quét DVWA ra trang `login.php` giữa chừng: cookie hết hạn hoặc quên `--exclude`; chạy lại `setup_dvwa.py`.
 - `setup_dvwa.py` báo không thấy `user_token`: DVWA còn đang khởi động, chờ vài giây.
 - Quét báo "Không tải được trang nào": mục tiêu chưa chạy hoặc sai cổng.

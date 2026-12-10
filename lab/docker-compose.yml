@@ -8,6 +8,9 @@ services:
   dvwa:
     image: vulnerables/web-dvwa
     container_name: lab-dvwa
+    # Khi Docker Desktop khởi động lại, image này để sót file apache2.pid nên Apache
+    # báo "already running" và không lên (cổng 8081 không phản hồi). Xóa file đó trước khi chạy.
+    entrypoint: ["/bin/bash", "-c", "rm -f /var/run/apache2/apache2.pid && exec /main.sh"]
     ports:
       - "127.0.0.1:8081:80"
     restart: unless-stopped
