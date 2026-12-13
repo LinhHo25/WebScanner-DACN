@@ -1,7 +1,6 @@
 # Kế hoạch thực nghiệm: WebScanner-DACN so với OWASP ZAP
 
-Trạng thái: **khung và quy trình đã sẵn sàng (tuần 8); số liệu so sánh chính thức sẽ chạy và ghi ở tuần 9.**
-Mọi con số trong thư mục `ket_qua/` hiện chỉ để kiểm tra quy trình chạy được, không phải kết quả báo cáo.
+Trạng thái (13/12/2026): **đã chạy chính thức ở tuần 9; kết quả ở `KET_QUA_THUC_NGHIEM.md`.** WebScanner chạy trọn vẹn 3 lần trên mỗi mục tiêu; **ZAP chỉ chạy được một phần** (Active Scan dừng ở 60% trên DVWA sau khoảng 89 phút, bị cắt ở 35% trên Juice Shop). Mục 8 bên dưới là lần chạy thử của tuần 8, giữ lại để tham khảo; các tệp thử đó đã được thay bằng kết quả tuần 9.
 
 ## 1. Mục tiêu
 Trả lời hai câu hỏi trên cùng mục tiêu và cùng quy tắc chấm:
@@ -14,7 +13,7 @@ Không đặt mục tiêu "thắng ZAP". ZAP là công cụ trưởng thành v�
 | Mục tiêu | Phiên bản | Đăng nhập | Ground truth |
 |---|---|---|---|
 | DVWA, mức Low | `vulnerables/web-dvwa:latest` (digest ở `docs/ket_qua_lab/README.md`) | admin/password qua `lab/setup_dvwa.py`, cookie `security=low` | `ground_truth_dvwa.json` (84 mục, 22 mục chính) |
-| OWASP Juice Shop | `bkimminich/juice-shop:latest` | không | **chưa có**: lập ở tuần 9 từ danh sách thử thách chính thức của Juice Shop, chỉ chọn lỗi thuộc SQLi/XSS/lộ file/header |
+| OWASP Juice Shop | `bkimminich/juice-shop:latest` | không `ground_truth_juiceshop.json` (8 mục chính + 4 bổ sung, lập 13/12 từ danh sách thử thách của image và kiểm bằng curl; không có XSS) |
 | (tùy chọn) DVWA Medium | như trên | `--level medium` | dùng lại GT, ghi chú mục nào đổi |
 
 Chỉ quét hai lab này (localhost). Cả hai công cụ đều bị giới hạn ở địa chỉ lab.
@@ -44,8 +43,8 @@ Chỉ quét hai lab này (localhost). Cả hai công cụ đều bị giới h�
 - ZAP chạy trong Docker, thấy mục tiêu qua tên dịch vụ (`http://dvwa/`); so khớp chỉ dùng đường dẫn nên khác host không ảnh hưởng.
 - Chính sách mặc định của ZAP, không tinh chỉnh; ZAP có thể bị cắt do giới hạn thời gian (ghi trong `meta.bi_cat_do_het_gio`), khi đó kết quả là "một phần".
 - ZAP không báo `robots.txt` (không phải lỗ hổng theo định nghĩa của ZAP) nên sẽ là FN ở mục này; ghi chú khi phân tích.
-- Một lần chạy mỗi công cụ cho mỗi mục tiêu; kết quả chủ động có thể dao động nhẹ (mạng/thời gian). Nếu còn thời gian, chạy 3 lần và báo trung bình.
-- Chưa có ground truth cho Juice Shop; phần so sánh Juice Shop (tuần 9) sẽ định tính nếu không lập kịp.
+- Thực tế tuần 9: WebScanner chạy 3 lần (kết quả giống hệt), ZAP chỉ 1 lần và chưa xong.
+- Ground truth Juice Shop nhỏ (8 mục chính, không có XSS) nên so sánh ở Juice Shop chỉ mang tính mô tả.
 
 ## 6. Cách lặp lại
 Yêu cầu: Docker Desktop, `docker compose -f lab/docker-compose.yml up -d`, `pip install -r requirements.txt`, image ZAP (`docker pull ghcr.io/zaproxy/zaproxy:stable`, khoảng 3,5 GB).
@@ -71,11 +70,19 @@ Sau khi xong, dọn `docker rm -f zap-thuc-nghiem` (script tự làm) và đặt
 | `cham_diem.py` | khớp phát hiện với ground truth, tính TP/FP/FN, precision, recall (quy tắc khớp ghi ở đầu tệp) |
 | `zap/chay_zap.py` | chạy ZAP bằng Docker và API, lưu cảnh báo thô |
 | `zap/chuyen_doi_zap.py` | chuyển cảnh báo ZAP sang định dạng chung |
-| `ket_qua/` | kết quả thô và điểm (chỉ kiểm tra quy trình ở tuần 8) |
+| `ground_truth_juiceshop.json` | ground truth nhỏ của Juice Shop |
+| `tong_hop.py`, `ve_bieu_do.py` | bảng tổng hợp và biểu đồ theo lớp |
+| `KET_QUA_THUC_NGHIEM.md` | kết quả, phân tích, hạn chế |
+| `ket_qua/` | kết quả thô và điểm của tuần 9 (kèm `xem_tay_fp_dvwa.md`) |
 
 ## 8. Lần chạy thử quy trình (tuần 8, 06/12/2026) - KHÔNG phải kết quả so sánh
 Mục đích: kiểm tra từng bước chạy được từ đầu đến cuối. Tệp trong `ket_qua/`: `scanner_dvwa*.{json,md}`, `zap_dvwa_raw.json`, `zap_dvwa*.{json,md}`.
 - WebScanner trên DVWA Low: chạy trọn vẹn (26 trang, 478 yêu cầu, khoảng 76 giây); chấm điểm chạy được.
 - ZAP 2.17.1 (image `stable` kéo về ngày 06/12/2026): spider xong (57 URL), nhưng **Active Scan bị cắt ở 26% sau 8 phút** do giới hạn thời gian của lần thử (`meta.bi_cat_do_het_gio.active = true`). Vì vậy số liệu của ZAP trong tệp này là kết quả một phần, **không được dùng để so sánh hay đưa vào báo cáo**. Lần chạy chính thức dùng `--phut-active 15` trở lên (hoặc không giới hạn) và phải để Active Scan chạy xong.
 - Vấn đề phương pháp phát hiện khi chạy thử, cần quyết ở tuần 9: ZAP sinh nhiều cảnh báo mức Informational/Low không thuộc lớp nào trong ground truth (lộ phiên bản máy chủ, dấu thời gian, bình luận đáng ngờ...); các cảnh báo này rơi vào "lớp other" và bị tính là FP ứng viên làm precision của ZAP thấp giả tạo. Đề xuất: báo thêm precision "chỉ tính các lớp có trong ground truth" cho cả hai công cụ, và nêu rõ cả hai con số.
-- ZAP không thấy `/vulnerabilities/csrf/` trong lần chạy thử (spider chỉ 57 URL); cần kiểm tra lại cấu hình spider/cookie trước lần chạy chính thức.
+- ZAP không thấy `/vulnerabilities/csrf/` trong lần chạy thử: **đã kiểm tra ngày 13/12**: ZAP có thấy trang này (có cảnh báo khác ở đúng URL) và phiên đã đăng nhập; chỉ là không báo "thiếu mã chống CSRF" ở trang này (trang dùng form GET, ZAP báo ở bảy trang khác). Không cần sửa cấu hình.
+
+## 9. Thay đổi phương pháp ở tuần 9
+- Đã chốt: báo hai precision (mọi phát hiện; chỉ lớp có trong ground truth) cho cả hai công cụ, cài trong `cham_diem.py` (có kiểm thử), thêm bảng theo lớp.
+- Ground truth DVWA thêm 8 mục `bo_sung` sau khi xem tay FP của ZAP (7 trang thiếu mã CSRF, cookie `dvwaSession`), ghi trong `nhat_ky_thay_doi`; chấm lại cả hai công cụ.
+- Giới hạn ZAP thực tế: DVWA đặt 240 phút nhưng dừng tay ở 60% (khoảng 89 phút) vì hết thời gian; Juice Shop giới hạn 10 phút (35%). Kết quả ZAP là một phần.

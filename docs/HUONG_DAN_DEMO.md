@@ -96,7 +96,7 @@ python -X utf8 -m pytest -q
 - DVWA mức Medium: SQLi `brute/` không còn phát hiện (DVWA đã escape); chưa xác minh thêm.
 - Không phát hiện command injection, CSRF, upload, file inclusion (ngoài phạm vi 4 plugin).
 - Crawler không tự đăng nhập (dùng `--cookie`); Web UI chưa có đăng nhập/phân quyền (chỉ nghe 127.0.0.1).
-- Chưa có số liệu so sánh với OWASP ZAP: sẽ làm ở tuần 9 (xem `experiments/KE_HOACH_THUC_NGHIEM.md`).
+- So sánh với OWASP ZAP đã chạy ở tuần 9 nhưng ZAP chỉ chạy được một phần (60% Active Scan trên DVWA); xem `experiments/KET_QUA_THUC_NGHIEM.md` trước khi nói số liệu khi demo.
 
 ## 8. Xử lý sự cố nhanh
 - Cổng bận: `python -X utf8 -m scanner.web --port 5001`.

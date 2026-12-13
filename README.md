@@ -37,7 +37,7 @@ mục tiêu có địa chỉ công cộng (xem `scanner/scope.py`), nhưng trác
 | `exposed_files`: ưu tiên thư mục đã crawl, dò bản sao lưu tệp PHP (`.bak`, `~`), sửa bỏ sót `/external/` - Linh | xong, có test |
 | Web UI: URL xuất phát, dò JS, nút "Áp dụng mẫu DVWA", tổng hợp theo loại - Linh | xong, có test |
 | Kịch bản demo (`docs/HUONG_DAN_DEMO.md`), `scripts/kiem_tra_truoc_demo.py`, `docs/TIEN_DO_TUAN8.md` | xong |
-| Khung thực nghiệm so sánh với OWASP ZAP (`experiments/`) | khung và quy trình xong; số liệu so sánh làm ở tuần 9 |
+| Khung thực nghiệm so sánh với OWASP ZAP (`experiments/`) | xong; có số liệu so sánh trên DVWA và Juice Shop (ZAP chỉ chạy được một phần), xem `experiments/KET_QUA_THUC_NGHIEM.md` |
 
 ## Cài đặt và chạy
 
@@ -147,7 +147,7 @@ và bị giới hạn số request (`--max-requests`).
 - Chưa phát hiện DOM-based XSS (cần trình duyệt thật); XSS chỉ xét ngữ cảnh thân trang và thuộc tính.
 - Đã thử trên DVWA (mức low) và Juice Shop (xem `docs/ket_qua_lab/README.md`): phát hiện đủ SQLi, SQLi mù, XSS phản chiếu/lưu trữ,
   phpinfo, directory listing, thiếu header; bỏ sót XSS DOM (listing `/external/` đã được sửa ở tuần 8). Juice Shop là SPA nên crawler HTML chỉ thấy trang gốc;
-  lỗi API chỉ phát hiện được khi cung cấp thủ công `--seed-url`. Chưa có số liệu so sánh với OWASP ZAP (khung thực nghiệm đã có, chạy ở tuần 9).
+  lỗi API chỉ phát hiện được khi cung cấp thủ công `--seed-url`. So sánh với OWASP ZAP (13/12/2026): trên DVWA Low WebScanner đạt recall 68,2% và precision 100% (ground truth nhóm lập); ZAP chỉ chạy được 60% Active Scan nên số của ZAP là một phần (recall 36,4%), xem `experiments/KET_QUA_THUC_NGHIEM.md`.
 - Web UI chưa có đăng nhập/phân quyền (chỉ nghe 127.0.0.1, một người dùng); trạng thái tiến trình nằm trong bộ nhớ nên mất khi tắt máy chủ (kết quả đã lưu vẫn còn). PDF dựng bằng xhtml2pdf nên bố cục đơn giản hơn bản HTML.
 - Crawler chưa đăng nhập tự động (dùng `--cookie`), chưa chạy JavaScript (`--js-discovery` chỉ tìm đường dẫn trong mã script). Với `--js-discovery`, mỗi endpoint API là một trang nên cảnh báo thiếu header lặp lại nhiều lần.
 
@@ -160,7 +160,7 @@ python -X utf8 experiments/cham_diem.py --ket-qua experiments/ket_qua/scanner_dv
 python -X utf8 experiments/zap/chay_zap.py --muc-tieu dvwa      # OWASP ZAP trong Docker (cần pull ảnh ~3,5 GB)
 ```
 Phương pháp, ground truth, quy tắc khớp và lưu ý công bằng: [`experiments/KE_HOACH_THUC_NGHIEM.md`](experiments/KE_HOACH_THUC_NGHIEM.md).
-Số liệu trong `experiments/ket_qua/` ở tuần 8 chỉ kiểm tra quy trình chạy được; so sánh chính thức làm ở tuần 9.
+Kết quả chính thức (tuần 9, 13/12/2026): [`experiments/KET_QUA_THUC_NGHIEM.md`](experiments/KET_QUA_THUC_NGHIEM.md); lưu ý ZAP chỉ chạy được một phần (60% trên DVWA, 35% trên Juice Shop). Số liệu thô trong `experiments/ket_qua/`.
 
 ## Kiểm thử
 

@@ -89,7 +89,7 @@ Dương tính giả: 0. Các lỗi của Juice Shop nằm ở phía API/JavaScri
 - Không có SQLi time-based/UNION, không có command injection.
 - Crawler không tự đăng nhập: cần `--cookie` (dùng `lab/setup_dvwa.py`).
 - DVWA phải được `--exclude` các trang `setup.php`, `security.php`, `logout` để không phá phiên/CSDL.
-- So sánh với OWASP ZAP: để tuần 9.
+- So sánh với OWASP ZAP: xem `experiments/KET_QUA_THUC_NGHIEM.md` (tuần 9).
 
 ## Bổ sung tuần 8: Juice Shop với `--js-discovery` và DVWA mức Medium
 

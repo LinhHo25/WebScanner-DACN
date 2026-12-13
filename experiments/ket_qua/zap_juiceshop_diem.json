@@ -1,0 +1,747 @@
+{
+ "so_phat_hien_sau_gop": 72,
+ "dung": 1,
+ "fp_ung_vien": 71,
+ "TP": 0,
+ "FN": 8,
+ "TP_bo_sung": 1,
+ "TP_tuy_chon": 0,
+ "precision": 0.013888888888888888,
+ "so_phat_hien_trong_lop_gt": 1,
+ "dung_trong_lop_gt": 1,
+ "precision_trong_lop_gt": 1.0,
+ "recall": 0.0,
+ "recall_trong_pham_vi_cong_cu": 0.0,
+ "recall_theo_lop": {
+  "directory_listing": 0.0,
+  "exposed_file": 0.0,
+  "sqli": 0.0
+ },
+ "theo_lop": {
+  "directory_listing": {
+   "TP": 0,
+   "FN": 3,
+   "phat_hien": 0,
+   "dung": 0,
+   "fp": 0
+  },
+  "exposed_file": {
+   "TP": 0,
+   "FN": 3,
+   "phat_hien": 0,
+   "dung": 0,
+   "fp": 0
+  },
+  "missing_security_header": {
+   "TP": 0,
+   "FN": 0,
+   "phat_hien": 1,
+   "dung": 1,
+   "fp": 0
+  },
+  "other": {
+   "TP": 0,
+   "FN": 0,
+   "phat_hien": 71,
+   "dung": 0,
+   "fp": 71
+  },
+  "sqli": {
+   "TP": 0,
+   "FN": 2,
+   "phat_hien": 0,
+   "dung": 0,
+   "fp": 0
+  }
+ },
+ "chi_tiet": [
+  {
+   "id": "sqli_search",
+   "class": "sqli",
+   "path": "/rest/products/search",
+   "params": [
+    "q"
+   ],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "sqli_login",
+   "class": "sqli",
+   "path": "/rest/user/login",
+   "params": [
+    "email"
+   ],
+   "kind": "chinh",
+   "scanner_scope": false,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "listing_ftp",
+   "class": "directory_listing",
+   "path": "/ftp",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "listing_support_logs",
+   "class": "directory_listing",
+   "path": "/support/logs",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "listing_encryptionkeys",
+   "class": "directory_listing",
+   "path": "/encryptionkeys",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "metrics",
+   "class": "exposed_file",
+   "path": "/metrics",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "ftp_acquisitions",
+   "class": "exposed_file",
+   "path": "/ftp/acquisitions.md",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "premium_key",
+   "class": "exposed_file",
+   "path": "/encryptionkeys/premium.key",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "robots",
+   "class": "robots_txt",
+   "path": "/robots.txt",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "hdr_content-security-policy",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "Content-Security-Policy"
+   ],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "TP_bo_sung"
+  },
+  {
+   "id": "hdr_referrer-policy",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "Referrer-Policy"
+   ],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "hdr_permissions-policy",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "Permissions-Policy"
+   ],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  }
+ ],
+ "danh_sach_fp_ung_vien": [
+  {
+   "class": "other",
+   "path": "/robots.txt",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/robots.txt"
+  },
+  {
+   "class": "other",
+   "path": "/assets/public/favicon_js.ico",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/assets/public/favicon_js.ico"
+  },
+  {
+   "class": "other",
+   "path": "/rolldown-runtime-kqx1xuj_.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/rolldown-runtime-kqx1xuJ_.js"
+  },
+  {
+   "class": "other",
+   "path": "/scripts.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/scripts.js"
+  },
+  {
+   "class": "other",
+   "path": "/polyfills.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/polyfills.js"
+  },
+  {
+   "class": "other",
+   "path": "/styles.css",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/styles.css"
+  },
+  {
+   "class": "other",
+   "path": "/",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/"
+  },
+  {
+   "class": "other",
+   "path": "/sitemap.xml",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/sitemap.xml"
+  },
+  {
+   "class": "other",
+   "path": "/main.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/main.js"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/coupons_2013.md.bak",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/coupons_2013.md.bak"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/eastere.gg",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/eastere.gg"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/package-lock.json.bak",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/package-lock.json.bak"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/suspicious_errors.yml",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/suspicious_errors.yml"
+  },
+  {
+   "class": "other",
+   "path": "/ftp",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/encrypt.pyc",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/encrypt.pyc"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/acquisitions.md",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/acquisitions.md"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/package.json.bak",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/package.json.bak"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/legal.md",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/legal.md"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/incident-support.kdbx",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/incident-support.kdbx"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/build/routes/fileserver.js:68:18",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/build/routes/fileServer.js:68:18"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/index.js:421:3",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/index.js:421:3"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/layer.js:95:5",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/layer.js:95:5"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/build/routes/fileserver.js:52:13",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/build/routes/fileServer.js:52:13"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/index.js:376:14",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/index.js:376:14"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/index.js:280:10",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/index.js:280:10"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/build/routes/assets/public/favicon_js.ico",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/build/routes/assets/public/favicon_js.ico"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/index.js:328:13",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/index.js:328:13"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/index.js:365:14",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/index.js:365:14"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/scripts.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/scripts.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/build/routes/styles.css",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/build/routes/styles.css"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/index.js:286:9",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/index.js:286:9"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/build/routes/polyfills.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/build/routes/polyfills.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/build/routes/scripts.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/build/routes/scripts.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/build/routes/rolldown-runtime-kqx1xuj_.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/build/routes/rolldown-runtime-kqx1xuJ_.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/build/routes/assets/public/polyfills.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/build/routes/assets/public/polyfills.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/build/routes/main.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/build/routes/main.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/main.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/main.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/build/routes/assets/public/scripts.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/build/routes/assets/public/scripts.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/serve-index/styles.css",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/serve-index/styles.css"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/serve-index/index.js:149:39",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/serve-index/index.js:149:39"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/build/routes/assets/public/styles.css",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/build/routes/assets/public/styles.css"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/build/routes/assets/public/assets/public/favicon_js.ico",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/build/routes/assets/public/assets/public/favicon_js.ico"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/build/routes/assets/public/main.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/build/routes/assets/public/main.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/assets/public/favicon_js.ico",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/assets/public/favicon_js.ico"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/serve-index/scripts.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/serve-index/scripts.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/build/routes/assets/public/rolldown-runtime-kqx1xuj_.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/build/routes/assets/public/rolldown-runtime-kqx1xuJ_.js"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/announcement_encrypted.md",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/announcement_encrypted.md"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/serve-index/assets/public/favicon_js.ico",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/serve-index/assets/public/favicon_js.ico"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/rolldown-runtime-kqx1xuj_.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/rolldown-runtime-kqx1xuJ_.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/serve-index/polyfills.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/serve-index/polyfills.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/serve-index/rolldown-runtime-kqx1xuj_.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/serve-index/rolldown-runtime-kqx1xuJ_.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/styles.css",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/styles.css"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/serve-index/main.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/serve-index/main.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/polyfills.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/polyfills.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/serve-index/assets/public/main.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/serve-index/assets/public/main.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/assets/public/assets/public/favicon_js.ico",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/assets/public/assets/public/favicon_js.ico"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/serve-index/assets/public/assets/public/favicon_js.ico",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/serve-index/assets/public/assets/public/favicon_js.ico"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/assets/public/rolldown-runtime-kqx1xuj_.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/assets/public/rolldown-runtime-kqx1xuJ_.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/serve-index/assets/public/polyfills.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/serve-index/assets/public/polyfills.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/serve-index/assets/public/rolldown-runtime-kqx1xuj_.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/serve-index/assets/public/rolldown-runtime-kqx1xuJ_.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/assets/public/styles.css",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/assets/public/styles.css"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/serve-index/assets/public/styles.css",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/serve-index/assets/public/styles.css"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/assets/public/main.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/assets/public/main.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/serve-index/assets/public/scripts.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/serve-index/assets/public/scripts.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/assets/public/scripts.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/assets/public/scripts.js"
+  },
+  {
+   "class": "other",
+   "path": "/juice-shop/node_modules/express/lib/router/assets/public/polyfills.js",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/juice-shop/node_modules/express/lib/router/assets/public/polyfills.js"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/quarantine/juicy_malware_windows_64.exe.url",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/quarantine/juicy_malware_windows_64.exe.url"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/quarantine/juicy_malware_linux_amd_64.url",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/quarantine/juicy_malware_linux_amd_64.url"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/quarantine/juicy_malware_linux_arm_64.url",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/quarantine/juicy_malware_linux_arm_64.url"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/quarantine/juicy_malware_macos_64.url",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/quarantine/juicy_malware_macos_64.url"
+  },
+  {
+   "class": "other",
+   "path": "/ftp/quarantine",
+   "param": "",
+   "severity": "MEDIUM",
+   "name": "Cross-Domain Misconfiguration",
+   "url": "http://juiceshop:3000/ftp/quarantine"
+  }
+ ]
+}

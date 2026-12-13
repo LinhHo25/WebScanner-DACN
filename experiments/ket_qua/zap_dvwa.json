@@ -1,0 +1,2172 @@
+{
+ "chung": {
+  "tool": "OWASP ZAP",
+  "meta": {
+   "cong_cu": "OWASP ZAP 2.17.1",
+   "image": "ghcr.io/zaproxy/zaproxy:stable",
+   "muc_tieu": "dvwa",
+   "target_trong_docker": "http://dvwa/",
+   "ngay_chay": "2026-12-13T22:20:16",
+   "thoi_gian_giay": 5377.4,
+   "gioi_han_phut": {
+    "spider": 3.0,
+    "active": 240.0
+   },
+   "bi_cat_do_het_gio": {
+    "spider": false,
+    "active": true
+   },
+   "so_url_zap_thay": 57,
+   "dang_nhap_bang_cookie": true,
+   "loai_tru": [
+    ".*logout.*",
+    ".*setup\\.php.*",
+    ".*security\\.php.*"
+   ],
+   "ajax_spider": false,
+   "chinh_sach_quet": "mặc định",
+   "dung_thu_cong": true,
+   "active_tien_do_phan_tram": 60,
+   "thoi_gian_giay_ghi_chu": "Tổng thời gian từ lúc khởi động ZAP đến lúc dừng, gồm cả spider (khoảng 1-2 phút).",
+   "ghi_chu": "Active Scan được dừng thủ công ở 60% (bằng ascan/action/stop qua API) lúc 22:20 ngày 13/12/2026 sau khoảng 89 phút vì hết thời gian dành cho thực nghiệm; giới hạn đặt trong script là 240 phút nên script tự ghi nhầm bi_cat_do_het_gio.active=false, đã sửa tay thành true. Đây là kết quả MỘT PHẦN. Số request của ZAP không được ghi lại cho lần chạy này (container đã bị xóa khi script kết thúc)."
+  },
+  "findings": [
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/csrf",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/csrf/"
+   },
+   {
+    "class": "other",
+    "path": "/favicon.ico",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/favicon.ico"
+   },
+   {
+    "class": "other",
+    "path": "/dvwa/css/main.css",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/dvwa/css/main.css"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/sitemap.xml",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/sitemap.xml"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/csrf",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/csrf/"
+   },
+   {
+    "class": "other",
+    "path": "/sitemap.xml",
+    "param": "",
+    "severity": "LOW",
+    "name": "In Page Banner Information Leak",
+    "url": "http://dvwa/sitemap.xml"
+   },
+   {
+    "class": "other",
+    "path": "/sitemap.xml",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/sitemap.xml"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csrf",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/csrf/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/favicon.ico",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/favicon.ico"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/dvwa/css/main.css",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/dvwa/css/main.css"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/csrf",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/csrf/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_s",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "other",
+    "path": "/sitemap.xml",
+    "param": "",
+    "severity": "HIGH",
+    "name": "Apache HTTP Server Version with Known Vulnerabilities",
+    "url": "http://dvwa/sitemap.xml"
+   },
+   {
+    "class": "other",
+    "path": "/dvwa/images/logo.png",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/dvwa/images/logo.png"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_s",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/dvwa/images/logo.png",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/dvwa/images/logo.png"
+   },
+   {
+    "class": "other",
+    "path": "/dvwa/js/dvwapage.js",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/dvwa/js/dvwaPage.js"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/xss_s",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/dvwa/js/dvwapage.js",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/dvwa/js/dvwaPage.js"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/upload",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/upload/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/xss_s",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_s",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/exec",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/exec/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/sqli_blind",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/sqli_blind/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/upload",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/upload/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/sqli",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/sqli/"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/upload",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/upload/"
+   },
+   {
+    "class": "other",
+    "path": "/robots.txt",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/robots.txt"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/sqli",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/sqli/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/upload",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/upload/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/sqli_blind",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/sqli_blind/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/exec",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/exec/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/robots.txt",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/robots.txt"
+   },
+   {
+    "class": "other",
+    "path": "/dvwa/js/add_event_listeners.js",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/dvwa/js/add_event_listeners.js"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/sqli",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/sqli/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/upload",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/upload/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/sqli",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/sqli/"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/exec",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/exec/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/dvwa/js/add_event_listeners.js",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/dvwa/js/add_event_listeners.js"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/sqli_blind",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/sqli_blind/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/brute",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/brute/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/weak_id",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/weak_id/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/exec",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/exec/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/sqli_blind",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/sqli_blind/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/exec",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/exec/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/weak_id",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/weak_id/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/brute",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/brute/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/instructions.php",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/instructions.php"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/about.php",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/about.php"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/instructions.php",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/instructions.php?doc=readme"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/weak_id",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/weak_id/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/brute",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/brute/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/brute",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/brute/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_d",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/xss_d/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/about.php",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/about.php"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/javascript",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/instructions.php",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/instructions.php"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/instructions.php",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/instructions.php?doc=readme"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_d",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/xss_d/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/weak_id",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/weak_id/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/fi",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/fi/?page=include.php"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/javascript",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_r",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/xss_r/"
+   },
+   {
+    "class": "other",
+    "path": "/instructions.php",
+    "param": "",
+    "severity": "LOW",
+    "name": "Information Disclosure - Debug Error Messages",
+    "url": "http://dvwa/instructions.php?doc=readme"
+   },
+   {
+    "class": "other",
+    "path": "/about.php",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/about.php"
+   },
+   {
+    "class": "other",
+    "path": "/",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/weak_id",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/weak_id/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/xss_d",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/xss_d/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/csp",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/fi",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/fi/?page=include.php"
+   },
+   {
+    "class": "other",
+    "path": "/instructions.php",
+    "param": "",
+    "severity": "LOW",
+    "name": "Information Disclosure - Debug Error Messages",
+    "url": "http://dvwa/instructions.php"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_d",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/xss_d/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_r",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/xss_r/"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/fi",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/fi/?page=include.php"
+   },
+   {
+    "class": "other",
+    "path": "/instructions.php",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/instructions.php?doc=readme"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/about.php",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/about.php"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/fi",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/fi/?page=include.php"
+   },
+   {
+    "class": "other",
+    "path": "/instructions.php",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/instructions.php"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/xss_r",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/xss_r/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/instructions.php",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/instructions.php?doc=readme"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_r",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/xss_r/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/instructions.php",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/instructions.php"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/phpinfo.php",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/phpinfo.php"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/captcha",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/fi",
+    "param": "",
+    "severity": "LOW",
+    "name": "Private IP Disclosure",
+    "url": "http://dvwa/vulnerabilities/fi/?page=file1.php"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/captcha",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/captcha",
+    "param": "https://www.google.com/recaptcha/api.js",
+    "severity": "LOW",
+    "name": "Cross-Domain JavaScript Source File Inclusion",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csp",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "CSP: Failure to Define Directive with No Fallback",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/captcha",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csp",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "CSP: Wildcard Directive",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csp",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "CSP: style-src unsafe-inline",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/captcha",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/csp",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/captcha",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Sub Resource Integrity Attribute Missing",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_s",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csp",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/captcha",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/csp",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "other",
+    "path": "/docs/dvwa_v1.3.pdf",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/docs/DVWA_v1.3.pdf"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_s",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/xss_s",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/xss_s",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/xss_s",
+    "param": "btnSign",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_s",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/docs/dvwa_v1.3.pdf",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/docs/DVWA_v1.3.pdf"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/phpinfo.php",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/phpinfo.php"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "INFO",
+    "name": "Information Disclosure - Suspicious Comments",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/phpinfo.php",
+    "param": "",
+    "severity": "LOW",
+    "name": "Private IP Disclosure",
+    "url": "http://dvwa/phpinfo.php"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/phpinfo.php",
+    "param": "",
+    "severity": "INFO",
+    "name": "Modern Web Application",
+    "url": "http://dvwa/phpinfo.php"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/phpinfo.php",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/phpinfo.php"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/javascript",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/phpinfo.php",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/phpinfo.php"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/phpinfo.php",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/phpinfo.php"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/dtd/xhtml1-transitional.dtd",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/DTD/xhtml1-transitional.dtd"
+   },
+   {
+    "class": "other",
+    "path": "/dtd/xhtml1-transitional.dtd",
+    "param": "",
+    "severity": "LOW",
+    "name": "In Page Banner Information Leak",
+    "url": "http://dvwa/DTD/xhtml1-transitional.dtd"
+   },
+   {
+    "class": "other",
+    "path": "/dtd/xhtml1-transitional.dtd",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/DTD/xhtml1-transitional.dtd"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/brute",
+    "param": "Login",
+    "severity": "INFO",
+    "name": "Authentication Request Identified",
+    "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/brute",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/csp/zap",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/csp/ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csp/zap",
+    "param": "",
+    "severity": "LOW",
+    "name": "In Page Banner Information Leak",
+    "url": "http://dvwa/vulnerabilities/csp/ZAP"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/brute",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csp/zap",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/csp/ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/brute",
+    "param": "password",
+    "severity": "INFO",
+    "name": "Information Disclosure - Sensitive Information in URL",
+    "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/brute",
+    "param": "username",
+    "severity": "INFO",
+    "name": "Information Disclosure - Sensitive Information in URL",
+    "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/brute",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/brute",
+    "param": "Login",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/brute",
+    "param": "Login",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/exec",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/exec/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/brute",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/javascript",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/exec",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/exec/"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/exec",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/exec/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/javascript",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_s",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/exec",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/exec/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_s",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/exec",
+    "param": "Submit",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/exec/"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/xss_s",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/exec",
+    "param": "Submit",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/exec/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/exec",
+    "param": "Submit",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/exec/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_d",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/xss_d/?default"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/exec",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/exec/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/xss_s",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/upload",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/upload/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/xss_s",
+    "param": "btnClear",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_d",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/xss_d/?default"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/weak_id",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/weak_id/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/upload",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/upload/"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/upload",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/upload/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/csrf",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/csrf/?Change=Change&password_conf=ZAP&password_new=ZAP"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/weak_id",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/weak_id/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/xss_d",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/xss_d/?default"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_s",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/upload",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/upload/"
+   },
+   {
+    "class": "insecure_cookie",
+    "path": "/vulnerabilities/weak_id",
+    "param": "dvwaSession",
+    "severity": "LOW",
+    "name": "Cookie No HttpOnly Flag",
+    "url": "http://dvwa/vulnerabilities/weak_id/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/csrf",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/csrf/?Change=Change&password_conf=ZAP&password_new=ZAP"
+   },
+   {
+    "class": "insecure_cookie",
+    "path": "/vulnerabilities/weak_id",
+    "param": "dvwaSession",
+    "severity": "LOW",
+    "name": "Cookie without SameSite Attribute",
+    "url": "http://dvwa/vulnerabilities/weak_id/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_r",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/xss_r/?name=ZAP"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/csp",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/upload",
+    "param": "MAX_FILE_SIZE",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/upload/"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/weak_id",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/weak_id/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_d",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/xss_d/?default"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/sqli",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/sqli/?Submit=Submit&id=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csrf",
+    "param": "password_conf",
+    "severity": "INFO",
+    "name": "Information Disclosure - Sensitive Information in URL",
+    "url": "http://dvwa/vulnerabilities/csrf/?Change=Change&password_conf=ZAP&password_new=ZAP"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/sqli_blind",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/sqli_blind/?Submit=Submit&id=ZAP"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/captcha",
+    "param": "X-Frame-Options",
+    "severity": "MEDIUM",
+    "name": "Missing Anti-clickjacking Header",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/upload",
+    "param": "Upload",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/upload/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/upload",
+    "param": "Upload",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/upload/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/upload",
+    "param": "Upload",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/upload/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csp",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "CSP: Failure to Define Directive with No Fallback",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_r",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/xss_r/?name=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csrf",
+    "param": "password_new",
+    "severity": "INFO",
+    "name": "Information Disclosure - Sensitive Information in URL",
+    "url": "http://dvwa/vulnerabilities/csrf/?Change=Change&password_conf=ZAP&password_new=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/sqli_blind",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/sqli_blind/?Submit=Submit&id=ZAP"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/upload",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/upload/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csp",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "CSP: Wildcard Directive",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/weak_id",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/weak_id/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/captcha",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/weak_id",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/weak_id/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/captcha",
+    "param": "https://www.google.com/recaptcha/api.js",
+    "severity": "LOW",
+    "name": "Cross-Domain JavaScript Source File Inclusion",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csp",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "CSP: style-src unsafe-inline",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csrf",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/csrf/?Change=Change&password_conf=ZAP&password_new=ZAP"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/csp",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "csrf",
+    "path": "/vulnerabilities/captcha",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Absence of Anti-CSRF Tokens",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/sqli",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "Content Security Policy (CSP) Header Not Set",
+    "url": "http://dvwa/vulnerabilities/sqli/?Submit=Submit&id=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/xss_r",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/xss_r/?name=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csrf",
+    "param": "Change",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/csrf/?Change=Change&password_conf=ZAP&password_new=ZAP"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/xss_r",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/xss_r/?name=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/captcha",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/sqli",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/sqli/?Submit=Submit&id=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csrf",
+    "param": "Change",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/csrf/?Change=Change&password_conf=ZAP&password_new=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csp",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/csrf",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/csrf/?Change=Change&password_conf=ZAP&password_new=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/sqli",
+    "param": "Submit",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/sqli/?Submit=Submit&id=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/csp",
+    "param": "include",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/captcha",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "Sub Resource Integrity Attribute Missing",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/sqli",
+    "param": "Submit",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/sqli/?Submit=Submit&id=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/sqli",
+    "param": "Submit",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/sqli/?Submit=Submit&id=ZAP"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/captcha",
+    "param": "Change",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/csp",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/captcha",
+    "param": "Change",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/sqli",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/sqli/?Submit=Submit&id=ZAP"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/captcha",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/captcha/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "INFO",
+    "name": "Information Disclosure - Suspicious Comments",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "",
+    "severity": "LOW",
+    "name": "Timestamp Disclosure - Unix",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "phrase",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "send",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "other",
+    "path": "/vulnerabilities/javascript",
+    "param": "send",
+    "severity": "INFO",
+    "name": "User Controllable HTML Element Attribute (Potential XSS)",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/vulnerabilities/javascript",
+    "param": "X-Content-Type-Options",
+    "severity": "LOW",
+    "name": "X-Content-Type-Options Header Missing",
+    "url": "http://dvwa/vulnerabilities/javascript/"
+   },
+   {
+    "class": "file_inclusion",
+    "path": "/vulnerabilities/fi",
+    "param": "page",
+    "severity": "HIGH",
+    "name": "Path Traversal",
+    "url": "http://dvwa/vulnerabilities/fi/?page=%2Fetc%2Fpasswd"
+   },
+   {
+    "class": "xss_reflected",
+    "path": "/vulnerabilities/xss_r",
+    "param": "name",
+    "severity": "HIGH",
+    "name": "Cross Site Scripting (Reflected)",
+    "url": "http://dvwa/vulnerabilities/xss_r/?name=%3C%2Fpre%3E%3CscrIpt%3Ealert%281%29%3B%3C%2FscRipt%3E%3Cpre%3E"
+   },
+   {
+    "class": "xss_reflected",
+    "path": "/vulnerabilities/csp",
+    "param": "include",
+    "severity": "HIGH",
+    "name": "Cross Site Scripting (Reflected)",
+    "url": "http://dvwa/vulnerabilities/csp/"
+   },
+   {
+    "class": "xss_reflected",
+    "path": "/vulnerabilities/xss_s",
+    "param": "txtName",
+    "severity": "HIGH",
+    "name": "Cross Site Scripting (Reflected)",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "xss_reflected",
+    "path": "/vulnerabilities/xss_s",
+    "param": "mtxMessage",
+    "severity": "HIGH",
+    "name": "Cross Site Scripting (Reflected)",
+    "url": "http://dvwa/vulnerabilities/xss_s/"
+   },
+   {
+    "class": "xss_reflected",
+    "path": "/vulnerabilities/sqli",
+    "param": "id",
+    "severity": "HIGH",
+    "name": "Cross Site Scripting (Reflected)",
+    "url": "http://dvwa/vulnerabilities/sqli/?Submit=Submit&id=%27%22%3CscrIpt%3Ealert%281%29%3B%3C%2FscRipt%3E"
+   },
+   {
+    "class": "xss_reflected",
+    "path": "/vulnerabilities/brute",
+    "param": "username",
+    "severity": "HIGH",
+    "name": "Cross Site Scripting (Reflected)",
+    "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=%27%22%3CscrIpt%3Ealert%281%29%3B%3C%2FscRipt%3E"
+   },
+   {
+    "class": "sqli",
+    "path": "/vulnerabilities/sqli",
+    "param": "id",
+    "severity": "HIGH",
+    "name": "SQL Injection - MySQL",
+    "url": "http://dvwa/vulnerabilities/sqli/?Submit=Submit&id=%27"
+   },
+   {
+    "class": "sqli",
+    "path": "/vulnerabilities/sqli_blind",
+    "param": "id",
+    "severity": "HIGH",
+    "name": "SQL Injection",
+    "url": "http://dvwa/vulnerabilities/sqli_blind/?Submit=Submit&id=ZAP%27+AND+%271%27%3D%271%27+--+"
+   },
+   {
+    "class": "sqli",
+    "path": "/vulnerabilities/brute",
+    "param": "username",
+    "severity": "HIGH",
+    "name": "SQL Injection - MySQL",
+    "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=%27"
+   },
+   {
+    "class": "xss_dom",
+    "path": "/vulnerabilities/xss_d",
+    "param": "",
+    "severity": "HIGH",
+    "name": "Cross Site Scripting (DOM Based)",
+    "url": "http://dvwa/vulnerabilities/xss_d#jaVasCript:/*-/*`/*\\`/*'/*\"/**/(/* */oNcliCk=alert(5397) )//%0D%0A%0d%0a//</stYle/</titLe/</teXtarEa/</scRipt/--!>\\x3csVg/<sVg/oNloAd=alert(5397)//>\\x3e"
+   },
+   {
+    "class": "xss_dom",
+    "path": "/vulnerabilities/xss_r",
+    "param": "",
+    "severity": "HIGH",
+    "name": "Cross Site Scripting (DOM Based)",
+    "url": "http://dvwa/vulnerabilities/xss_r#jaVasCript:/*-/*`/*\\`/*'/*\"/**/(/* */oNcliCk=alert(5397) )//%0D%0A%0d%0a//</stYle/</titLe/</teXtarEa/</scRipt/--!>\\x3csVg/<sVg/oNloAd=alert(5397)//>\\x3e"
+   },
+   {
+    "class": "xss_dom",
+    "path": "/vulnerabilities/xss_r",
+    "param": "",
+    "severity": "HIGH",
+    "name": "Cross Site Scripting (DOM Based)",
+    "url": "http://dvwa/vulnerabilities/xss_r/#jaVasCript:/*-/*`/*\\`/*'/*\"/**/(/* */oNcliCk=alert(5397) )//%0D%0A%0d%0a//</stYle/</titLe/</teXtarEa/</scRipt/--!>\\x3csVg/<sVg/oNloAd=alert(5397)//>\\x3e"
+   },
+   {
+    "class": "xss_dom",
+    "path": "/vulnerabilities/xss_d",
+    "param": "",
+    "severity": "HIGH",
+    "name": "Cross Site Scripting (DOM Based)",
+    "url": "http://dvwa/vulnerabilities/xss_d/#jaVasCript:/*-/*`/*\\`/*'/*\"/**/(/* */oNcliCk=alert(5397) )//%0D%0A%0d%0a//</stYle/</titLe/</teXtarEa/</scRipt/--!>\\x3csVg/<sVg/oNloAd=alert(5397)//>\\x3e"
+   },
+   {
+    "class": "xss_dom",
+    "path": "/vulnerabilities/xss_r",
+    "param": "",
+    "severity": "HIGH",
+    "name": "Cross Site Scripting (DOM Based)",
+    "url": "http://dvwa/vulnerabilities/xss_r/?name=ZAP?name=abc#<img src=\"random.gif\" onerror=alert(5397)>"
+   },
+   {
+    "class": "xss_dom",
+    "path": "/vulnerabilities/xss_d",
+    "param": "",
+    "severity": "HIGH",
+    "name": "Cross Site Scripting (DOM Based)",
+    "url": "http://dvwa/vulnerabilities/xss_d/?default?name=abc#<img src=\"random.gif\" onerror=alert(5397)>"
+   },
+   {
+    "class": "command_injection",
+    "path": "/vulnerabilities/exec",
+    "param": "ip",
+    "severity": "HIGH",
+    "name": "Remote OS Command Injection",
+    "url": "http://dvwa/vulnerabilities/exec/"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1788 @@
+{
+ "meta": {
+  "cong_cu": "WebScanner-DACN 0.1.0",
+  "muc_tieu": "juiceshop",
+  "url": "http://127.0.0.1:3000/",
+  "cau_hinh": {
+   "login": false,
+   "max_depth": 3,
+   "max_pages": 80,
+   "delay": 0.0,
+   "timeout": 10.0,
+   "max_requests": 400,
+   "exclude": [],
+   "seed_urls": [],
+   "js_discovery": true
+  },
+  "ngay_chay": "2026-12-13T21:26:12",
+  "thoi_gian_giay": 2.8,
+  "so_request": 198,
+  "so_trang": 61
+ },
+ "ket_qua_goc": {
+  "target": "http://127.0.0.1:3000/",
+  "started_at": "2026-12-13T21:26:09",
+  "finished_at": "2026-12-13T21:26:12",
+  "pages": [
+   {
+    "url": "http://127.0.0.1:3000/",
+    "status_code": 200,
+    "depth": 0,
+    "content_type": "text/html; charset=UTF-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/Challenges/?key=nftMintChallenge",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/products/search?q=",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/user/security-question?email=",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/Feedbacks",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/web3",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/Challenges",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/repeat-notification",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "text/plain; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/continue-code",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/continue-code-findIt",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/continue-code-fixIt",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/continue-code/apply/",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/continue-code-findIt/apply/",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/continue-code-fixIt/apply/",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/Users",
+    "status_code": 401,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/user/authentication-details/",
+    "status_code": 401,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/user/login",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/user/whoami",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/saveLoginIp",
+    "status_code": 401,
+    "depth": 1,
+    "content_type": "text/plain; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/deluxe-membership",
+    "status_code": 400,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/Addresss",
+    "status_code": 401,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/Recycles",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/admin",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/country-mapping",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/languages",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/BasketItems",
+    "status_code": 401,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/basket/1",
+    "status_code": 401,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/basket/1/checkout",
+    "status_code": 401,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/basket/1/coupon/1",
+    "status_code": 401,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/Products",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/Quantitys",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/track-order",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/captcha",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/SecurityAnswers",
+    "status_code": 401,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/SecurityQuestions",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/products",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/passkey",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/Complaints",
+    "status_code": 401,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/2fa/verify",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/2fa/status",
+    "status_code": 401,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/2fa/setup",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/2fa/disable",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/image-captcha/",
+    "status_code": 401,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/user",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/wallet/balance",
+    "status_code": 401,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/Deliverys",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/Cards",
+    "status_code": 401,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/order-history",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/memories",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/api/Hints",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/tags",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "application/json; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/rest/chat",
+    "status_code": 500,
+    "depth": 1,
+    "content_type": "text/html; charset=utf-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/nftUnlocked",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "text/html; charset=UTF-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/nftMintListen",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "text/html; charset=UTF-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/submitKey",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "text/html; charset=UTF-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/walletNFTVerify",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "text/html; charset=UTF-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/walletExploitAddress",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "text/html; charset=UTF-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/address/edit/",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "text/html; charset=UTF-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/delivery-method",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "text/html; charset=UTF-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/address/create",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "text/html; charset=UTF-8",
+    "forms": []
+   },
+   {
+    "url": "http://127.0.0.1:3000/application-configuration",
+    "status_code": 200,
+    "depth": 1,
+    "content_type": "text/html; charset=UTF-8",
+    "forms": []
+   }
+  ],
+  "findings": [
+   {
+    "type": "sql-injection",
+    "url": "http://127.0.0.1:3000/rest/products/search",
+    "param": "q",
+    "severity": "HIGH",
+    "evidence": "GET | Payload: \"1'\" | Lỗi SQLite: <title>Error: SQLITE_ERROR: near &quot;&#39;%&#39;&quot;: syntax error</title> <st",
+    "description": "Phát hiện SQL Injection dựa trên lỗi (SQLite): chèn ký tự \"'\" vào tham số làm CSDL trả về thông báo lỗi cú pháp.",
+    "recommendation": "Dùng câu lệnh tham số hóa (prepared statement / parameterized query) hoặc ORM thay vì nối chuỗi vào câu SQL; kiểm tra kiểu và độ dài dữ liệu đầu vào; cấp cho tài khoản CSDL quyền tối thiểu; không hiển thị thông báo lỗi CSDL cho người dùng."
+   },
+   {
+    "type": "directory-listing",
+    "url": "http://127.0.0.1:3000/ftp/",
+    "param": "",
+    "severity": "MEDIUM",
+    "evidence": "HTTP 200, nội dung chứa: '<title>listing directory /'",
+    "description": "Máy chủ liệt kê nội dung thư mục, kẻ tấn công thấy được file không được liên kết.",
+    "recommendation": "Tắt directory listing (Apache: Options -Indexes; Nginx: autoindex off) và thêm file index."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/address/create",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/address/edit/",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/BasketItems",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/Complaints",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/SecurityAnswers",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/Users",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/application-configuration",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/delivery-method",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/nftMintListen",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/nftUnlocked",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/disable",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/setup",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/status",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/verify",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/admin",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/basket/1",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/basket/1/checkout",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/basket/1/coupon/1",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/chat",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/continue-code-findIt/apply/",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/continue-code-fixIt/apply/",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/continue-code/apply/",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/image-captcha/",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/order-history",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/passkey",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/products",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/track-order",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/user",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/user/authentication-details/",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/user/login",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/web3",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/submitKey",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/walletExploitAddress",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/walletNFTVerify",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "evidence": "Response không có header Content-Security-Policy",
+    "description": "Thiếu CSP nên trình duyệt không có chính sách hạn chế nguồn script, làm tăng tác hại nếu có lỗ hổng XSS.",
+    "recommendation": "Khai báo Content-Security-Policy chặt chẽ, ví dụ default-src 'self'."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/address/create",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/address/edit/",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/BasketItems",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/Complaints",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/SecurityAnswers",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/Users",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/application-configuration",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/delivery-method",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/nftMintListen",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/nftUnlocked",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/disable",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/setup",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/status",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/verify",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/admin",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/basket/1",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/basket/1/checkout",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/basket/1/coupon/1",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/chat",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/continue-code-findIt/apply/",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/continue-code-fixIt/apply/",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/continue-code/apply/",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/image-captcha/",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/order-history",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/passkey",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/products",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/track-order",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/user",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/user/authentication-details/",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/user/login",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/web3",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/submitKey",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/walletExploitAddress",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "missing-security-header",
+    "url": "http://127.0.0.1:3000/walletNFTVerify",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "evidence": "Response không có header Referrer-Policy",
+    "description": "Không có chính sách Referer nên URL đầy đủ có thể bị gửi sang site khác.",
+    "recommendation": "Thêm Referrer-Policy: strict-origin-when-cross-origin (hoặc chặt hơn)."
+   },
+   {
+    "type": "robots-txt",
+    "url": "http://127.0.0.1:3000/robots.txt",
+    "param": "",
+    "severity": "INFO",
+    "evidence": "1 dòng Disallow: /ftp",
+    "description": "robots.txt công khai; các đường dẫn Disallow cho kẻ tấn công biết nơi cần dò.",
+    "recommendation": "Không dùng robots.txt để giấu tài nguyên nhạy cảm; bảo vệ chúng bằng xác thực."
+   }
+  ],
+  "errors": [],
+  "js_endpoints": [
+   "http://127.0.0.1:3000/api/Challenges/?key=nftMintChallenge",
+   "http://127.0.0.1:3000/rest/products/search?q=",
+   "http://127.0.0.1:3000/rest/user/security-question?email=",
+   "http://127.0.0.1:3000/api/Feedbacks",
+   "http://127.0.0.1:3000/rest/web3",
+   "http://127.0.0.1:3000/api/Challenges",
+   "http://127.0.0.1:3000/rest/repeat-notification",
+   "http://127.0.0.1:3000/rest/continue-code",
+   "http://127.0.0.1:3000/rest/continue-code-findIt",
+   "http://127.0.0.1:3000/rest/continue-code-fixIt",
+   "http://127.0.0.1:3000/rest/continue-code/apply/",
+   "http://127.0.0.1:3000/rest/continue-code-findIt/apply/",
+   "http://127.0.0.1:3000/rest/continue-code-fixIt/apply/",
+   "http://127.0.0.1:3000/api/Users",
+   "http://127.0.0.1:3000/rest/user/authentication-details/",
+   "http://127.0.0.1:3000/rest/user/login",
+   "http://127.0.0.1:3000/rest/user/whoami",
+   "http://127.0.0.1:3000/rest/saveLoginIp",
+   "http://127.0.0.1:3000/rest/deluxe-membership",
+   "http://127.0.0.1:3000/api/Addresss",
+   "http://127.0.0.1:3000/api/Recycles",
+   "http://127.0.0.1:3000/rest/admin",
+   "http://127.0.0.1:3000/rest/country-mapping",
+   "http://127.0.0.1:3000/rest/languages",
+   "http://127.0.0.1:3000/api/BasketItems",
+   "http://127.0.0.1:3000/rest/basket/1",
+   "http://127.0.0.1:3000/rest/basket/1/checkout",
+   "http://127.0.0.1:3000/rest/basket/1/coupon/1",
+   "http://127.0.0.1:3000/api/Products",
+   "http://127.0.0.1:3000/api/Quantitys",
+   "http://127.0.0.1:3000/rest/track-order",
+   "http://127.0.0.1:3000/rest/captcha",
+   "http://127.0.0.1:3000/api/SecurityAnswers",
+   "http://127.0.0.1:3000/api/SecurityQuestions",
+   "http://127.0.0.1:3000/rest/products",
+   "http://127.0.0.1:3000/rest/passkey",
+   "http://127.0.0.1:3000/api/Complaints",
+   "http://127.0.0.1:3000/rest/2fa/verify",
+   "http://127.0.0.1:3000/rest/2fa/status",
+   "http://127.0.0.1:3000/rest/2fa/setup",
+   "http://127.0.0.1:3000/rest/2fa/disable",
+   "http://127.0.0.1:3000/rest/image-captcha/",
+   "http://127.0.0.1:3000/rest/user",
+   "http://127.0.0.1:3000/rest/wallet/balance",
+   "http://127.0.0.1:3000/api/Deliverys",
+   "http://127.0.0.1:3000/api/Cards",
+   "http://127.0.0.1:3000/rest/order-history",
+   "http://127.0.0.1:3000/rest/memories",
+   "http://127.0.0.1:3000/api/Hints",
+   "http://127.0.0.1:3000/rest/tags",
+   "http://127.0.0.1:3000/rest/chat",
+   "http://127.0.0.1:3000/nftUnlocked",
+   "http://127.0.0.1:3000/nftMintListen",
+   "http://127.0.0.1:3000/submitKey",
+   "http://127.0.0.1:3000/walletNFTVerify",
+   "http://127.0.0.1:3000/walletExploitAddress",
+   "http://127.0.0.1:3000/address/edit/",
+   "http://127.0.0.1:3000/delivery-method",
+   "http://127.0.0.1:3000/address/create",
+   "http://127.0.0.1:3000/application-configuration"
+  ],
+  "request_count": 198
+ },
+ "chung": {
+  "tool": "WebScanner-DACN",
+  "meta": {
+   "cong_cu": "WebScanner-DACN 0.1.0",
+   "muc_tieu": "juiceshop",
+   "url": "http://127.0.0.1:3000/",
+   "cau_hinh": {
+    "login": false,
+    "max_depth": 3,
+    "max_pages": 80,
+    "delay": 0.0,
+    "timeout": 10.0,
+    "max_requests": 400,
+    "exclude": [],
+    "seed_urls": [],
+    "js_discovery": true
+   },
+   "ngay_chay": "2026-12-13T21:26:12",
+   "thoi_gian_giay": 2.8,
+   "so_request": 198,
+   "so_trang": 61
+  },
+  "findings": [
+   {
+    "class": "sqli",
+    "path": "/rest/products/search",
+    "param": "q",
+    "severity": "HIGH",
+    "name": "sql-injection",
+    "url": "http://127.0.0.1:3000/rest/products/search"
+   },
+   {
+    "class": "directory_listing",
+    "path": "/ftp",
+    "param": "",
+    "severity": "MEDIUM",
+    "name": "directory-listing",
+    "url": "http://127.0.0.1:3000/ftp/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/address/create",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/address/create"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/address/edit",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/address/edit/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/api/basketitems",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/BasketItems"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/api/complaints",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/Complaints"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/api/securityanswers",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/SecurityAnswers"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/api/users",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/Users"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/application-configuration",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/application-configuration"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/delivery-method",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/delivery-method"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/nftmintlisten",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/nftMintListen"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/nftunlocked",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/nftUnlocked"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/2fa/disable",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/disable"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/2fa/setup",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/setup"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/2fa/status",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/status"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/2fa/verify",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/verify"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/admin",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/admin"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/basket/1",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/basket/1"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/basket/1/checkout",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/basket/1/checkout"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/basket/1/coupon/1",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/basket/1/coupon/1"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/chat",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/chat"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/continue-code-findit/apply",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/continue-code-findIt/apply/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/continue-code-fixit/apply",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/continue-code-fixIt/apply/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/continue-code/apply",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/continue-code/apply/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/image-captcha",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/image-captcha/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/order-history",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/order-history"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/passkey",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/passkey"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/products",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/products"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/track-order",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/track-order"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/user",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/user"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/user/authentication-details",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/user/authentication-details/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/user/login",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/user/login"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/web3",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/web3"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/submitkey",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/submitKey"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/walletexploitaddress",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/walletExploitAddress"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/walletnftverify",
+    "param": "Content-Security-Policy",
+    "severity": "MEDIUM",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/walletNFTVerify"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/address/create",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/address/create"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/address/edit",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/address/edit/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/api/basketitems",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/BasketItems"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/api/complaints",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/Complaints"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/api/securityanswers",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/SecurityAnswers"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/api/users",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/api/Users"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/application-configuration",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/application-configuration"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/delivery-method",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/delivery-method"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/nftmintlisten",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/nftMintListen"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/nftunlocked",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/nftUnlocked"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/2fa/disable",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/disable"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/2fa/setup",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/setup"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/2fa/status",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/status"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/2fa/verify",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/2fa/verify"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/admin",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/admin"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/basket/1",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/basket/1"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/basket/1/checkout",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/basket/1/checkout"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/basket/1/coupon/1",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/basket/1/coupon/1"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/chat",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/chat"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/continue-code-findit/apply",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/continue-code-findIt/apply/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/continue-code-fixit/apply",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/continue-code-fixIt/apply/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/continue-code/apply",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/continue-code/apply/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/image-captcha",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/image-captcha/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/order-history",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/order-history"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/passkey",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/passkey"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/products",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/products"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/track-order",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/track-order"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/user",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/user"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/user/authentication-details",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/user/authentication-details/"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/user/login",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/user/login"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/rest/web3",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/rest/web3"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/submitkey",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/submitKey"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/walletexploitaddress",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/walletExploitAddress"
+   },
+   {
+    "class": "missing_security_header",
+    "path": "/walletnftverify",
+    "param": "Referrer-Policy",
+    "severity": "LOW",
+    "name": "missing-security-header",
+    "url": "http://127.0.0.1:3000/walletNFTVerify"
+   },
+   {
+    "class": "robots_txt",
+    "path": "/robots.txt",
+    "param": "",
+    "severity": "INFO",
+    "name": "robots-txt",
+    "url": "http://127.0.0.1:3000/robots.txt"
+   }
+  ]
+ }
+}
