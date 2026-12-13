@@ -120,6 +120,7 @@ def main() -> int:
     key = secrets.token_hex(16)
     t_start = time.time()
     partial = {"spider": False, "active": False}
+    pct_cut = 100
     try:
         print("Khởi động ZAP...", flush=True)
         start_zap(key)
@@ -146,15 +147,18 @@ def main() -> int:
         print("Active scan...", flush=True)
         aid = zap.call("ascan/action/scan", url=target, recurse="true")["scan"]
         if not wait(zap, "ascan/view/status", "status", aid, time.time() + args.phut_active * 60, "active"):
+            pct_cut = int(zap.call("ascan/view/status", scanId=aid)["status"])  # đọc TRƯỚC khi dừng (sau stop ZAP báo 100%)
             zap.call("ascan/action/stop", scanId=aid)
             partial["active"] = True
         time.sleep(3)
+        pct_final = pct_cut if partial["active"] else 100
         alerts = collect_alerts(zap, target.rstrip("/"))
         urls = zap.call("core/view/urls", baseurl=target.rstrip("/")).get("urls", [])
+        n_msgs = int(zap.call("core/view/numberOfMessages", baseurl=target.rstrip("/"))["numberOfMessages"])  # spider + active scan
         meta = {"cong_cu": "OWASP ZAP " + version, "image": IMAGE, "muc_tieu": args.muc_tieu, "target_trong_docker": target,
                 "ngay_chay": datetime.now().isoformat(timespec="seconds"), "thoi_gian_giay": round(time.time() - t_start, 1),
                 "gioi_han_phut": {"spider": args.phut_spider, "active": args.phut_active},
-                "bi_cat_do_het_gio": partial, "so_url_zap_thay": len(urls), "dang_nhap_bang_cookie": bool(cookie),
+                "bi_cat_do_het_gio": partial, "so_url_zap_thay": len(urls), "so_request_zap": n_msgs, "active_tien_do_phan_tram": pct_final, "dang_nhap_bang_cookie": bool(cookie),
                 "loai_tru": prof["exclude"], "ajax_spider": False, "chinh_sach_quet": "mặc định"}
         out.write_text(json.dumps({"meta": meta, "alerts": alerts}, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"Đã lưu {out}: {len(alerts)} cảnh báo, {len(urls)} URL, {meta['thoi_gian_giay']}s, bị cắt: {partial}")

@@ -1,0 +1,131 @@
+{
+ "ten": "OWASP Juice Shop (bkimminich/juice-shop:latest) - ground truth nhỏ, chỉ gồm mục kiểm chứng được bằng curl",
+ "ngay_lap": "2026-12-13",
+ "nguon": "Danh sách thử thách trong data/static/challenges.yml của chính image đang chạy (118 thử thách) và kiểm tra tay bằng curl ngày 13/12/2026, trước khi chạy hai công cụ",
+ "kind": {
+  "chinh": "Thử thách chính thức của Juice Shop, kiểm chứng bằng curl; tính vào recall và precision",
+  "bo_sung": "Có thật (curl) nhưng không phải thử thách; báo trúng tính đúng, không vào mẫu số recall",
+  "tuy_chon": "không dùng"
+ },
+ "ngoai_pham_vi": "Các thử thách XSS (DOM XSS, Reflected XSS, Bonus Payload, API-only XSS...) không đưa vào ground truth vì cần trình duyệt chạy JavaScript Angular nên không kiểm chứng được bằng curl. Các thử thách khác (đăng nhập bằng tài khoản người khác, NoSQL, JWT, SSRF...) cũng không đưa vào. Vì vậy recall của Juice Shop chỉ đo trên một tập nhỏ lỗi lộ dữ liệu/cấu hình và SQLi, không phải toàn bộ lỗi của Juice Shop.",
+ "entries": [
+  {
+   "id": "sqli_search",
+   "class": "sqli",
+   "path": "/rest/products/search",
+   "params": [
+    "q"
+   ],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Thử thách Database Schema / User Credentials (Injection). Kiểm tra bằng curl: q=')) trả lỗi SQLITE_ERROR (HTTP 500)"
+  },
+  {
+   "id": "sqli_login",
+   "class": "sqli",
+   "path": "/rest/user/login",
+   "params": [
+    "email"
+   ],
+   "scanner_scope": false,
+   "kind": "chinh",
+   "note": "Thử thách Login Admin. curl: POST JSON email=' or 1=1-- trả token của admin (HTTP 200); email=' gây lỗi HTTP 500. Là POST JSON do SPA gửi, không phải form HTML nên plugin của nhóm không nhắm tới (scanner_scope=false)"
+  },
+  {
+   "id": "listing_ftp",
+   "class": "directory_listing",
+   "path": "/ftp",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Thử thách Confidential Document. curl: trang 'listing directory /ftp' liệt kê tệp"
+  },
+  {
+   "id": "listing_support_logs",
+   "class": "directory_listing",
+   "path": "/support/logs",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Thử thách Access Log Disclosure. curl: trang listing, có logs/access.log.* và audit.json"
+  },
+  {
+   "id": "listing_encryptionkeys",
+   "class": "directory_listing",
+   "path": "/encryptionkeys",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Liệt kê thư mục chứa premium.key, jwt.pub (thử thách Premium Paywall, JWT). curl: trang listing"
+  },
+  {
+   "id": "metrics",
+   "class": "exposed_file",
+   "path": "/metrics",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Thử thách Exposed Metrics. curl: HTTP 200, định dạng Prometheus, không cần đăng nhập"
+  },
+  {
+   "id": "ftp_acquisitions",
+   "class": "exposed_file",
+   "path": "/ftp/acquisitions.md",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Thử thách Confidential Document. curl: HTTP 200, nội dung 'This document is confidential'"
+  },
+  {
+   "id": "premium_key",
+   "class": "exposed_file",
+   "path": "/encryptionkeys/premium.key",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "chinh",
+   "note": "Khóa mã hóa của thử thách Premium Paywall. curl: HTTP 200, application/octet-stream"
+  },
+  {
+   "id": "robots",
+   "class": "robots_txt",
+   "path": "/robots.txt",
+   "params": [],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Không phải thử thách; curl: HTTP 200, có 'Disallow: /ftp'"
+  },
+  {
+   "id": "hdr_content-security-policy",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "Content-Security-Policy"
+   ],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Không phải thử thách; curl -I / không có tiêu đề này (X-Content-Type-Options và X-Frame-Options đã có nên không nằm trong danh sách)"
+  },
+  {
+   "id": "hdr_referrer-policy",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "Referrer-Policy"
+   ],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Không phải thử thách; curl -I / không có tiêu đề này (X-Content-Type-Options và X-Frame-Options đã có nên không nằm trong danh sách)"
+  },
+  {
+   "id": "hdr_permissions-policy",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "Permissions-Policy"
+   ],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Không phải thử thách; curl -I / không có tiêu đề này (X-Content-Type-Options và X-Frame-Options đã có nên không nằm trong danh sách)"
+  }
+ ]
+}

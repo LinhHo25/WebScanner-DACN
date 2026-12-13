@@ -17,6 +17,9 @@ QUY TẮC KHỚP (cố định, áp dụng như nhau cho mọi công cụ):
  4. Phát hiện không khớp mục nào -> FP ứng viên. Phải xem tay danh sách này trước khi kết luận (có thể là lỗ hổng thật
     chưa có trong ground truth); báo cáo luôn in danh sách.
  5. precision = (TP + TP_bo_sung + TP_tuy_chon) / (số phát hiện sau gộp trùng); recall = TP / (TP + FN).
+    Báo thêm precision "chỉ lớp có trong ground truth": loại các phát hiện thuộc lớp không có mục nào trong ground truth
+    (lớp "other" của ZAP: lộ phiên bản máy chủ, bình luận đáng ngờ...) khỏi cả tử số lẫn mẫu số; áp dụng như nhau cho mọi công cụ
+    (quy tắc này được chốt trước khi chạy thực nghiệm chính thức). Thêm bảng theo lớp: TP, FN, số phát hiện, đúng, FP.
     In thêm bản "trong phạm vi công cụ" (chỉ tính mục scanner_scope=true): recall giới hạn ở các lớp mà 4 plugin có thể phát hiện.
 """
 
@@ -82,12 +85,28 @@ def score(findings: list[dict], gt: dict) -> dict:
     correct = len(flist) - len(fp)
     recall = counts["TP"] / (counts["TP"] + counts["FN"]) if counts["TP"] + counts["FN"] else None
     rs = scope_counts["TP"] / (scope_counts["TP"] + scope_counts["FN"]) if scope_counts["TP"] + scope_counts["FN"] else None
+    # precision "trong các lớp có ground truth": bỏ các phát hiện thuộc lớp không có mục nào trong ground truth
+    # (lớp "other": lộ phiên bản máy chủ, bình luận đáng ngờ...), vì ground truth không nói gì về chúng.
+    gt_classes = {e["class"] for e in gt["entries"]}
+    in_gt = [(i, f) for i, f in enumerate(flist) if f["class"] in gt_classes]
+    in_gt_correct = sum(1 for i, _ in in_gt if i in used)
+    # thống kê theo lớp: TP/FN trên mục chính, số phát hiện, số đúng, số FP ứng viên
+    by_class: dict[str, dict] = {}
+    for c, v in per_class.items():
+        by_class.setdefault(c, {"TP": 0, "FN": 0, "phat_hien": 0, "dung": 0, "fp": 0}).update(TP=v["TP"], FN=v["FN"])
+    for i, f in enumerate(flist):
+        b = by_class.setdefault(f["class"], {"TP": 0, "FN": 0, "phat_hien": 0, "dung": 0, "fp": 0})
+        b["phat_hien"] += 1
+        b["dung" if i in used else "fp"] += 1
     return {
         "so_phat_hien_sau_gop": len(flist), "dung": correct, "fp_ung_vien": len(fp),
         **counts,
         "precision": correct / len(flist) if flist else None,
+        "so_phat_hien_trong_lop_gt": len(in_gt), "dung_trong_lop_gt": in_gt_correct,
+        "precision_trong_lop_gt": in_gt_correct / len(in_gt) if in_gt else None,
         "recall": recall, "recall_trong_pham_vi_cong_cu": rs,
         "recall_theo_lop": {c: v["TP"] / (v["TP"] + v["FN"]) for c, v in sorted(per_class.items())},
+        "theo_lop": dict(sorted(by_class.items())),
         "chi_tiet": rows, "danh_sach_fp_ung_vien": fp,
     }
 
@@ -97,10 +116,13 @@ def to_markdown(res: dict, tool: str) -> str:
     L = [f"# Điểm của {tool}", "",
          f"- Phát hiện sau gộp trùng: {res['so_phat_hien_sau_gop']}; đúng: {res['dung']}; FP ứng viên: {res['fp_ung_vien']}",
          f"- TP: {res['TP']}, FN: {res['FN']}, TP bổ sung: {res['TP_bo_sung']}, TP tùy chọn: {res['TP_tuy_chon']}",
-         f"- Precision: {pct(res['precision'])}; Recall: {pct(res['recall'])}; "
-         f"Recall trong phạm vi công cụ: {pct(res['recall_trong_pham_vi_cong_cu'])}", "",
-         "| Lớp | Recall (mục chính) |", "|---|---|"]
-    L += [f"| {c} | {pct(v)} |" for c, v in res["recall_theo_lop"].items()]
+         f"- Precision (mọi phát hiện): {pct(res['precision'])}; "
+         f"Precision (chỉ lớp có trong ground truth): {pct(res['precision_trong_lop_gt'])} "
+         f"({res['dung_trong_lop_gt']}/{res['so_phat_hien_trong_lop_gt']})",
+         f"- Recall: {pct(res['recall'])}; Recall trong phạm vi công cụ: {pct(res['recall_trong_pham_vi_cong_cu'])}", "",
+         "| Lớp | TP | FN | Recall (mục chính) | Phát hiện | Đúng | FP ứng viên |", "|---|---|---|---|---|---|---|"]
+    L += [f"| {c} | {v['TP']} | {v['FN']} | {pct(res['recall_theo_lop'].get(c))} | {v['phat_hien']} | {v['dung']} | {v['fp']} |"
+          for c, v in res["theo_lop"].items()]
     L += ["", "| Mục ground truth | Lớp | Đường dẫn | Tham số | Loại | Kết quả |", "|---|---|---|---|---|---|"]
     L += [f"| {r['id']} | {r['class']} | {r['path']} | {', '.join(r['params'])} | {r['kind']} | {r['ket_qua']} |"
           for r in res["chi_tiet"] if r["kind"] == "chinh" or r["ket_qua"] != "-"]

@@ -66,7 +66,30 @@ def test_param_must_intersect_and_empty_gt_param_matches_any():
 def test_markdown_output_lists_fp():
     res = cham_diem.score([f("sqli", "/zzz", "q")], GT)
     md = cham_diem.to_markdown(res, "Công cụ thử")
-    assert "FP ứng viên" in md and "/zzz" in md and "Precision: 0.0%" in md
+    assert "FP ứng viên" in md and "/zzz" in md and "Precision (mọi phát hiện): 0.0%" in md
+
+
+def test_precision_restricted_to_gt_classes_and_per_class_table():
+    findings = [
+        f("sqli", "/vulnerabilities/sqli/", "id"),           # đúng
+        f("sqli", "/khong-co/", "q"),                         # FP, lớp có trong GT
+        f("other", "/a", name="Server Leaks Version"),        # lớp ngoài GT
+        f("other", "/b", name="Timestamp Disclosure"),        # lớp ngoài GT
+    ]
+    res = cham_diem.score(findings, GT)
+    assert res["so_phat_hien_sau_gop"] == 4 and res["dung"] == 1
+    assert abs(res["precision"] - 1 / 4) < 1e-9
+    assert res["so_phat_hien_trong_lop_gt"] == 2 and res["dung_trong_lop_gt"] == 1
+    assert abs(res["precision_trong_lop_gt"] - 1 / 2) < 1e-9
+    t = res["theo_lop"]
+    assert t["sqli"]["TP"] == 1 and t["sqli"]["FN"] == 1 and t["sqli"]["fp"] == 1 and t["sqli"]["phat_hien"] == 2
+    assert t["other"]["fp"] == 2 and t["other"]["dung"] == 0
+    assert "Precision (chỉ lớp có trong ground truth): 50.0% (1/2)" in cham_diem.to_markdown(res, "x")
+
+
+def test_precision_in_gt_classes_is_none_without_findings():
+    res = cham_diem.score([], GT)
+    assert res["precision"] is None and res["precision_trong_lop_gt"] is None
 
 
 def test_zap_alert_mapping():
@@ -95,3 +118,19 @@ def test_zap_convert_api_and_report_formats():
     assert chuyen_doi_zap.convert(report)[0]["class"] == "directory_listing"
     res = cham_diem.score(out, GT)
     assert res["TP"] == 1
+
+
+def test_juiceshop_ground_truth_is_well_formed_and_scores():
+    gt_js = json.loads((EXP / "ground_truth_juiceshop.json").read_text(encoding="utf-8"))
+    ids = [e["id"] for e in gt_js["entries"]]
+    assert len(ids) == len(set(ids)) and {e["kind"] for e in gt_js["entries"]} <= {"chinh", "bo_sung", "tuy_chon"}
+    assert sum(e["kind"] == "chinh" for e in gt_js["entries"]) == 8
+    res = cham_diem.score([f("sqli", "/rest/products/search", "q"), f("directory_listing", "/ftp/")], gt_js)
+    assert res["TP"] == 2 and res["FN"] == 6 and res["fp_ung_vien"] == 0
+
+
+def test_dvwa_ground_truth_changes_keep_main_entries_and_log():
+    assert sum(e["kind"] == "bo_sung" and e["class"] == "csrf" for e in GT["entries"]) == 7
+    assert GT["nhat_ky_thay_doi"][0]["ngay"] == "2026-12-13"
+    cookie = f("insecure_cookie", "/vulnerabilities/weak_id/", "dvwaSession")
+    assert cham_diem.score([cookie], GT)["TP_bo_sung"] == 1

@@ -798,6 +798,86 @@
    "scanner_scope": true,
    "kind": "bo_sung",
    "note": "Thư mục con có listing, tìm bằng duyệt đệ quy các listing bằng curl (xem README)"
+  },
+  {
+   "id": "x_csrf_xss_s",
+   "class": "csrf",
+   "path": "/vulnerabilities/xss_s/",
+   "params": [],
+   "scanner_scope": false,
+   "kind": "bo_sung",
+   "note": "Bổ sung 13/12/2026 sau khi xem tay FP của ZAP: curl cho thấy trang có form nhưng không có user_token/mã chống CSRF"
+  },
+  {
+   "id": "x_csrf_upload",
+   "class": "csrf",
+   "path": "/vulnerabilities/upload/",
+   "params": [],
+   "scanner_scope": false,
+   "kind": "bo_sung",
+   "note": "Bổ sung 13/12/2026 sau khi xem tay FP của ZAP: curl cho thấy trang có form nhưng không có user_token/mã chống CSRF"
+  },
+  {
+   "id": "x_csrf_exec",
+   "class": "csrf",
+   "path": "/vulnerabilities/exec/",
+   "params": [],
+   "scanner_scope": false,
+   "kind": "bo_sung",
+   "note": "Bổ sung 13/12/2026 sau khi xem tay FP của ZAP: curl cho thấy trang có form nhưng không có user_token/mã chống CSRF"
+  },
+  {
+   "id": "x_csrf_weak_id",
+   "class": "csrf",
+   "path": "/vulnerabilities/weak_id/",
+   "params": [],
+   "scanner_scope": false,
+   "kind": "bo_sung",
+   "note": "Bổ sung 13/12/2026 sau khi xem tay FP của ZAP: curl cho thấy trang có form nhưng không có user_token/mã chống CSRF"
+  },
+  {
+   "id": "x_csrf_javascript",
+   "class": "csrf",
+   "path": "/vulnerabilities/javascript/",
+   "params": [],
+   "scanner_scope": false,
+   "kind": "bo_sung",
+   "note": "Bổ sung 13/12/2026 sau khi xem tay FP của ZAP: curl cho thấy trang có form nhưng không có user_token/mã chống CSRF"
+  },
+  {
+   "id": "x_csrf_captcha",
+   "class": "csrf",
+   "path": "/vulnerabilities/captcha/",
+   "params": [],
+   "scanner_scope": false,
+   "kind": "bo_sung",
+   "note": "Bổ sung 13/12/2026 sau khi xem tay FP của ZAP: curl cho thấy trang có form nhưng không có user_token/mã chống CSRF"
+  },
+  {
+   "id": "x_csrf_csp",
+   "class": "csrf",
+   "path": "/vulnerabilities/csp/",
+   "params": [],
+   "scanner_scope": false,
+   "kind": "bo_sung",
+   "note": "Bổ sung 13/12/2026 sau khi xem tay FP của ZAP: curl cho thấy trang có form nhưng không có user_token/mã chống CSRF"
+  },
+  {
+   "id": "x_cookie_dvwasession",
+   "class": "insecure_cookie",
+   "path": "*",
+   "params": [
+    "dvwaSession"
+   ],
+   "scanner_scope": true,
+   "kind": "bo_sung",
+   "note": "Bổ sung 13/12/2026 sau khi xem tay FP của ZAP: curl -i POST /vulnerabilities/weak_id/ trả 'Set-Cookie: dvwaSession=1' không có HttpOnly/Secure/SameSite"
+  }
+ ],
+ "nhat_ky_thay_doi": [
+  {
+   "ngay": "2026-12-13",
+   "noi_dung": "Thêm 8 mục bo_sung (7 csrf, 1 cookie dvwaSession) vì xem tay FP ứng viên của ZAP thấy là có thật; mục chính không đổi (22). Đã chấm lại cả WebScanner (3 lần) và ZAP."
   }
  ]
 }
