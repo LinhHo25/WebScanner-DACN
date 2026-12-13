@@ -1,0 +1,1390 @@
+{
+ "so_phat_hien_sau_gop": 70,
+ "dung": 20,
+ "fp_ung_vien": 50,
+ "TP": 8,
+ "FN": 14,
+ "TP_bo_sung": 12,
+ "TP_tuy_chon": 0,
+ "precision": 0.2857142857142857,
+ "so_phat_hien_trong_lop_gt": 24,
+ "dung_trong_lop_gt": 20,
+ "precision_trong_lop_gt": 0.8333333333333334,
+ "recall": 0.36363636363636365,
+ "recall_trong_pham_vi_cong_cu": 0.35294117647058826,
+ "recall_theo_lop": {
+  "command_injection": 1.0,
+  "csrf": 0.0,
+  "directory_listing": 0.0,
+  "exposed_file": 0.0,
+  "file_inclusion": 1.0,
+  "missing_security_header": 0.6,
+  "robots_txt": 0.0,
+  "sqli": 1.0,
+  "xss_dom": 0.0,
+  "xss_reflected": 1.0,
+  "xss_stored": 0.0
+ },
+ "theo_lop": {
+  "command_injection": {
+   "TP": 1,
+   "FN": 0,
+   "phat_hien": 1,
+   "dung": 1,
+   "fp": 0
+  },
+  "csrf": {
+   "TP": 0,
+   "FN": 1,
+   "phat_hien": 7,
+   "dung": 7,
+   "fp": 0
+  },
+  "directory_listing": {
+   "TP": 0,
+   "FN": 6,
+   "phat_hien": 0,
+   "dung": 0,
+   "fp": 0
+  },
+  "exposed_file": {
+   "TP": 0,
+   "FN": 2,
+   "phat_hien": 0,
+   "dung": 0,
+   "fp": 0
+  },
+  "file_inclusion": {
+   "TP": 1,
+   "FN": 0,
+   "phat_hien": 1,
+   "dung": 1,
+   "fp": 0
+  },
+  "insecure_cookie": {
+   "TP": 0,
+   "FN": 0,
+   "phat_hien": 1,
+   "dung": 1,
+   "fp": 0
+  },
+  "missing_security_header": {
+   "TP": 3,
+   "FN": 2,
+   "phat_hien": 3,
+   "dung": 3,
+   "fp": 0
+  },
+  "other": {
+   "TP": 0,
+   "FN": 0,
+   "phat_hien": 46,
+   "dung": 0,
+   "fp": 46
+  },
+  "robots_txt": {
+   "TP": 0,
+   "FN": 1,
+   "phat_hien": 0,
+   "dung": 0,
+   "fp": 0
+  },
+  "sqli": {
+   "TP": 2,
+   "FN": 0,
+   "phat_hien": 3,
+   "dung": 3,
+   "fp": 0
+  },
+  "xss_dom": {
+   "TP": 0,
+   "FN": 1,
+   "phat_hien": 2,
+   "dung": 0,
+   "fp": 2
+  },
+  "xss_reflected": {
+   "TP": 1,
+   "FN": 0,
+   "phat_hien": 6,
+   "dung": 4,
+   "fp": 2
+  },
+  "xss_stored": {
+   "TP": 0,
+   "FN": 1,
+   "phat_hien": 0,
+   "dung": 0,
+   "fp": 0
+  }
+ },
+ "chi_tiet": [
+  {
+   "id": "sqli",
+   "class": "sqli",
+   "path": "/vulnerabilities/sqli/",
+   "params": [
+    "id"
+   ],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "TP"
+  },
+  {
+   "id": "sqli_blind",
+   "class": "sqli",
+   "path": "/vulnerabilities/sqli_blind/",
+   "params": [
+    "id"
+   ],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "TP"
+  },
+  {
+   "id": "xss_r",
+   "class": "xss_reflected",
+   "path": "/vulnerabilities/xss_r/",
+   "params": [
+    "name"
+   ],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "TP"
+  },
+  {
+   "id": "xss_s",
+   "class": "xss_stored",
+   "path": "/vulnerabilities/xss_s/",
+   "params": [
+    "txtName",
+    "mtxMessage"
+   ],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "xss_d",
+   "class": "xss_dom",
+   "path": "/vulnerabilities/xss_d/",
+   "params": [
+    "default"
+   ],
+   "kind": "chinh",
+   "scanner_scope": false,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "exec",
+   "class": "command_injection",
+   "path": "/vulnerabilities/exec/",
+   "params": [
+    "ip"
+   ],
+   "kind": "chinh",
+   "scanner_scope": false,
+   "ket_qua": "TP"
+  },
+  {
+   "id": "fi",
+   "class": "file_inclusion",
+   "path": "/vulnerabilities/fi/",
+   "params": [
+    "page"
+   ],
+   "kind": "chinh",
+   "scanner_scope": false,
+   "ket_qua": "TP"
+  },
+  {
+   "id": "csrf",
+   "class": "csrf",
+   "path": "/vulnerabilities/csrf/",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": false,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "phpinfo",
+   "class": "exposed_file",
+   "path": "/phpinfo.php",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "config_bak",
+   "class": "exposed_file",
+   "path": "/config/config.inc.php.bak",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "robots",
+   "class": "robots_txt",
+   "path": "/robots.txt",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "listingconfig",
+   "class": "directory_listing",
+   "path": "/config/",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "listingdocs",
+   "class": "directory_listing",
+   "path": "/docs/",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "listingexternal",
+   "class": "directory_listing",
+   "path": "/external/",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "listingvulnerabilities",
+   "class": "directory_listing",
+   "path": "/vulnerabilities/",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "listingdvwa",
+   "class": "directory_listing",
+   "path": "/dvwa/",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "listinghackable",
+   "class": "directory_listing",
+   "path": "/hackable/",
+   "params": [],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "hdr_content-security-policy",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "Content-Security-Policy"
+   ],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "TP"
+  },
+  {
+   "id": "hdr_x-frame-options",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "X-Frame-Options"
+   ],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "TP"
+  },
+  {
+   "id": "hdr_x-content-type-options",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "X-Content-Type-Options"
+   ],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "TP"
+  },
+  {
+   "id": "hdr_referrer-policy",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "Referrer-Policy"
+   ],
+   "kind": "chinh",
+   "scanner_scope": true,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "hdr_permissions-policy",
+   "class": "missing_security_header",
+   "path": "*",
+   "params": [
+    "Permissions-Policy"
+   ],
+   "kind": "chinh",
+   "scanner_scope": false,
+   "ket_qua": "FN"
+  },
+  {
+   "id": "cookie_phpsessid",
+   "class": "insecure_cookie",
+   "path": "*",
+   "params": [
+    "PHPSESSID"
+   ],
+   "kind": "tuy_chon",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_csp_include",
+   "class": "xss_reflected",
+   "path": "/vulnerabilities/csp/",
+   "params": [
+    "include"
+   ],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "TP_bo_sung"
+  },
+  {
+   "id": "x_brute_sqli",
+   "class": "sqli",
+   "path": "/vulnerabilities/brute/",
+   "params": [
+    "username"
+   ],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "TP_bo_sung"
+  },
+  {
+   "id": "x_brute_xss",
+   "class": "xss_reflected",
+   "path": "/vulnerabilities/brute/",
+   "params": [
+    "username"
+   ],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "TP_bo_sung"
+  },
+  {
+   "id": "x_sqli_xss",
+   "class": "xss_reflected",
+   "path": "/vulnerabilities/sqli/",
+   "params": [
+    "id"
+   ],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "TP_bo_sung"
+  },
+  {
+   "id": "x_listingexternal_phpids",
+   "class": "directory_listing",
+   "path": "/external/phpids/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_recaptcha",
+   "class": "directory_listing",
+   "path": "/external/recaptcha/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingdvwa_css",
+   "class": "directory_listing",
+   "path": "/dvwa/css/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingdvwa_images",
+   "class": "directory_listing",
+   "path": "/dvwa/images/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingdvwa_includes",
+   "class": "directory_listing",
+   "path": "/dvwa/includes/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingdvwa_js",
+   "class": "directory_listing",
+   "path": "/dvwa/js/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listinghackable_flags",
+   "class": "directory_listing",
+   "path": "/hackable/flags/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listinghackable_uploads",
+   "class": "directory_listing",
+   "path": "/hackable/uploads/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listinghackable_users",
+   "class": "directory_listing",
+   "path": "/hackable/users/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingdvwa_includes_DBMS",
+   "class": "directory_listing",
+   "path": "/dvwa/includes/DBMS/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_docs",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/docs/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_tests",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/tests/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_docs_examples",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/docs/examples/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_tests_IDS",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/tests/IDS/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_docs_examples_cakephp",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/docs/examples/cakephp/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_Caching",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/Caching/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_Config",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/Config/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_Filter",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/Filter/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_Log",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/Log/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_tmp",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/tmp/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_AttrDef",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/AttrDef/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_AttrTransform",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/AttrTransform/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_ChildDef",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/ChildDef/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_ConfigDef",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/ConfigDef/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_ConfigSchema",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/ConfigSchema/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_DefinitionCache",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/DefinitionCache/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_EntityLookup",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/EntityLookup/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Filter",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Filter/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_HTMLModule",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/HTMLModule/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Injector",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Injector/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Language",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Language/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Lexer",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Lexer/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Printer",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Printer/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Strategy",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Strategy/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_TagTransform",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/TagTransform/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Token",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Token/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_URIFilter",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/URIFilter/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_URIScheme",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/URIScheme/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_VarParser",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/VarParser/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_AttrDef_CSS",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/AttrDef/CSS/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_AttrDef_HTML",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/AttrDef/HTML/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_AttrDef_URI",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/AttrDef/URI/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_ConfigSchema_Builder",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/ConfigSchema/Builder/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_ConfigSchema_Interchange",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/ConfigSchema/Interchange/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_ConfigSchema_schema",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/ConfigSchema/schema/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_DefinitionCache_Decorator",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/DefinitionCache/Decorator/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_DefinitionCache_Serializer",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/DefinitionCache/Serializer/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_HTMLModule_Tidy",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/HTMLModule/Tidy/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Language_classes",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Language/classes/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_Language_messages",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/Language/messages/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_listingexternal_phpids_0.6_lib_IDS_vendors_htmlpurifier_HTMLPurifier_AttrDef_URI_Email",
+   "class": "directory_listing",
+   "path": "/external/phpids/0.6/lib/IDS/vendors/htmlpurifier/HTMLPurifier/AttrDef/URI/Email/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "-"
+  },
+  {
+   "id": "x_csrf_xss_s",
+   "class": "csrf",
+   "path": "/vulnerabilities/xss_s/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": false,
+   "ket_qua": "TP_bo_sung"
+  },
+  {
+   "id": "x_csrf_upload",
+   "class": "csrf",
+   "path": "/vulnerabilities/upload/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": false,
+   "ket_qua": "TP_bo_sung"
+  },
+  {
+   "id": "x_csrf_exec",
+   "class": "csrf",
+   "path": "/vulnerabilities/exec/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": false,
+   "ket_qua": "TP_bo_sung"
+  },
+  {
+   "id": "x_csrf_weak_id",
+   "class": "csrf",
+   "path": "/vulnerabilities/weak_id/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": false,
+   "ket_qua": "TP_bo_sung"
+  },
+  {
+   "id": "x_csrf_javascript",
+   "class": "csrf",
+   "path": "/vulnerabilities/javascript/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": false,
+   "ket_qua": "TP_bo_sung"
+  },
+  {
+   "id": "x_csrf_captcha",
+   "class": "csrf",
+   "path": "/vulnerabilities/captcha/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": false,
+   "ket_qua": "TP_bo_sung"
+  },
+  {
+   "id": "x_csrf_csp",
+   "class": "csrf",
+   "path": "/vulnerabilities/csp/",
+   "params": [],
+   "kind": "bo_sung",
+   "scanner_scope": false,
+   "ket_qua": "TP_bo_sung"
+  },
+  {
+   "id": "x_cookie_dvwasession",
+   "class": "insecure_cookie",
+   "path": "*",
+   "params": [
+    "dvwaSession"
+   ],
+   "kind": "bo_sung",
+   "scanner_scope": true,
+   "ket_qua": "TP_bo_sung"
+  }
+ ],
+ "danh_sach_fp_ung_vien": [
+  {
+   "class": "other",
+   "path": "/favicon.ico",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/favicon.ico"
+  },
+  {
+   "class": "other",
+   "path": "/dvwa/css/main.css",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/dvwa/css/main.css"
+  },
+  {
+   "class": "other",
+   "path": "/sitemap.xml",
+   "param": "",
+   "severity": "LOW",
+   "name": "In Page Banner Information Leak",
+   "url": "http://dvwa/sitemap.xml"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/csrf",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/csrf/"
+  },
+  {
+   "class": "other",
+   "path": "/dvwa/images/logo.png",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/dvwa/images/logo.png"
+  },
+  {
+   "class": "other",
+   "path": "/dvwa/js/dvwapage.js",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/dvwa/js/dvwaPage.js"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/xss_s",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/xss_s/"
+  },
+  {
+   "class": "other",
+   "path": "/robots.txt",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/robots.txt"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/upload",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/upload/"
+  },
+  {
+   "class": "other",
+   "path": "/dvwa/js/add_event_listeners.js",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/dvwa/js/add_event_listeners.js"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/sqli",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/sqli/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/sqli_blind",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/sqli_blind/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/exec",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/exec/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/brute",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/brute/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/weak_id",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/weak_id/"
+  },
+  {
+   "class": "other",
+   "path": "/instructions.php",
+   "param": "",
+   "severity": "LOW",
+   "name": "Information Disclosure - Debug Error Messages",
+   "url": "http://dvwa/instructions.php?doc=readme"
+  },
+  {
+   "class": "other",
+   "path": "/about.php",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/about.php"
+  },
+  {
+   "class": "other",
+   "path": "/",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/xss_d",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/xss_d/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/fi",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/fi/?page=include.php"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/xss_r",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/xss_r/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/captcha",
+   "param": "https://www.google.com/recaptcha/api.js",
+   "severity": "LOW",
+   "name": "Cross-Domain JavaScript Source File Inclusion",
+   "url": "http://dvwa/vulnerabilities/captcha/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/csp",
+   "param": "Content-Security-Policy",
+   "severity": "MEDIUM",
+   "name": "CSP: Failure to Define Directive with No Fallback",
+   "url": "http://dvwa/vulnerabilities/csp/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/captcha",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/captcha/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/csp",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/csp/"
+  },
+  {
+   "class": "other",
+   "path": "/docs/dvwa_v1.3.pdf",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/docs/DVWA_v1.3.pdf"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/xss_s",
+   "param": "btnSign",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/xss_s/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/javascript",
+   "param": "",
+   "severity": "INFO",
+   "name": "Information Disclosure - Suspicious Comments",
+   "url": "http://dvwa/vulnerabilities/javascript/"
+  },
+  {
+   "class": "other",
+   "path": "/phpinfo.php",
+   "param": "",
+   "severity": "LOW",
+   "name": "Private IP Disclosure",
+   "url": "http://dvwa/phpinfo.php"
+  },
+  {
+   "class": "other",
+   "path": "/dtd/xhtml1-transitional.dtd",
+   "param": "",
+   "severity": "LOW",
+   "name": "In Page Banner Information Leak",
+   "url": "http://dvwa/DTD/xhtml1-transitional.dtd"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/brute",
+   "param": "Login",
+   "severity": "INFO",
+   "name": "Authentication Request Identified",
+   "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/csp/zap",
+   "param": "",
+   "severity": "LOW",
+   "name": "In Page Banner Information Leak",
+   "url": "http://dvwa/vulnerabilities/csp/ZAP"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/brute",
+   "param": "password",
+   "severity": "INFO",
+   "name": "Information Disclosure - Sensitive Information in URL",
+   "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/brute",
+   "param": "username",
+   "severity": "INFO",
+   "name": "Information Disclosure - Sensitive Information in URL",
+   "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/exec",
+   "param": "Submit",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/exec/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/xss_s",
+   "param": "btnClear",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/xss_s/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/upload",
+   "param": "MAX_FILE_SIZE",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/upload/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/csrf",
+   "param": "password_conf",
+   "severity": "INFO",
+   "name": "Information Disclosure - Sensitive Information in URL",
+   "url": "http://dvwa/vulnerabilities/csrf/?Change=Change&password_conf=ZAP&password_new=ZAP"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/upload",
+   "param": "Upload",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/upload/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/csrf",
+   "param": "password_new",
+   "severity": "INFO",
+   "name": "Information Disclosure - Sensitive Information in URL",
+   "url": "http://dvwa/vulnerabilities/csrf/?Change=Change&password_conf=ZAP&password_new=ZAP"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/csrf",
+   "param": "Change",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/csrf/?Change=Change&password_conf=ZAP&password_new=ZAP"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/sqli",
+   "param": "Submit",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/sqli/?Submit=Submit&id=ZAP"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/csp",
+   "param": "include",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/csp/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/captcha",
+   "param": "Change",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/captcha/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/javascript",
+   "param": "phrase",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/javascript/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/javascript",
+   "param": "send",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/javascript/"
+  },
+  {
+   "class": "xss_reflected",
+   "path": "/vulnerabilities/xss_s",
+   "param": "txtName",
+   "severity": "HIGH",
+   "name": "Cross Site Scripting (Reflected)",
+   "url": "http://dvwa/vulnerabilities/xss_s/"
+  },
+  {
+   "class": "xss_reflected",
+   "path": "/vulnerabilities/xss_s",
+   "param": "mtxMessage",
+   "severity": "HIGH",
+   "name": "Cross Site Scripting (Reflected)",
+   "url": "http://dvwa/vulnerabilities/xss_s/"
+  },
+  {
+   "class": "xss_dom",
+   "path": "/vulnerabilities/xss_d",
+   "param": "",
+   "severity": "HIGH",
+   "name": "Cross Site Scripting (DOM Based)",
+   "url": "http://dvwa/vulnerabilities/xss_d#jaVasCript:/*-/*`/*\\`/*'/*\"/**/(/* */oNcliCk=alert(5397) )//%0D%0A%0d%0a//</stYle/</titLe/</teXtarEa/</scRipt/--!>\\x3csVg/<sVg/oNloAd=alert(5397)//>\\x3e"
+  },
+  {
+   "class": "xss_dom",
+   "path": "/vulnerabilities/xss_r",
+   "param": "",
+   "severity": "HIGH",
+   "name": "Cross Site Scripting (DOM Based)",
+   "url": "http://dvwa/vulnerabilities/xss_r#jaVasCript:/*-/*`/*\\`/*'/*\"/**/(/* */oNcliCk=alert(5397) )//%0D%0A%0d%0a//</stYle/</titLe/</teXtarEa/</scRipt/--!>\\x3csVg/<sVg/oNloAd=alert(5397)//>\\x3e"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Kế hoạch thực nghiệm: WebScanner-DACN so với OWASP ZAP
 
-Trạng thái (13/12/2026): **đã chạy chính thức ở tuần 9; kết quả ở `KET_QUA_THUC_NGHIEM.md`.** WebScanner chạy trọn vẹn 3 lần trên mỗi mục tiêu; **ZAP chỉ chạy được một phần** (Active Scan dừng ở 60% trên DVWA sau khoảng 89 phút, bị cắt ở 35% trên Juice Shop). Mục 8 bên dưới là lần chạy thử của tuần 8, giữ lại để tham khảo; các tệp thử đó đã được thay bằng kết quả tuần 9.
+Trạng thái (14/12/2026): **đã chạy chính thức; WebScanner chạy trọn vẹn 3 lần trên mỗi mục tiêu và ZAP đã chạy trọn vẹn (Active Scan 100%) trên cả hai mục tiêu ngày 14/12 (DVWA 105 phút, Juice Shop 18,5 phút); kết quả ở `KET_QUA_THUC_NGHIEM.md`.** Lần chạy ZAP một phần của tuần 9 (60% và 35%) được giữ ở `ket_qua/zap_mot_phan_tuan9/` chỉ để đối chiếu. Mục 8 bên dưới là lần chạy thử của tuần 8, giữ lại để tham khảo.
 
 ## 1. Mục tiêu
 Trả lời hai câu hỏi trên cùng mục tiêu và cùng quy tắc chấm:
@@ -41,9 +41,9 @@ Chỉ quét hai lab này (localhost). Cả hai công cụ đều bị giới h�
 - **Directory listing**: Apache bật Indexes toàn cục nên có 63 thư mục có listing (đã duyệt đệ quy). Mục chính chỉ gồm 6 thư mục cấp 1; 57 thư mục con là `bo_sung` để công cụ nào đi sâu hơn không bị tính FP.
 - **Lớp "cấu hình toàn máy chủ"** (header, cookie) được gộp theo tên header/cookie vì lặp lại ở mọi URL; nếu không gộp, công cụ cảnh báo lặp theo trang sẽ tạo hàng trăm "phát hiện".
 - ZAP chạy trong Docker, thấy mục tiêu qua tên dịch vụ (`http://dvwa/`); so khớp chỉ dùng đường dẫn nên khác host không ảnh hưởng.
-- Chính sách mặc định của ZAP, không tinh chỉnh; ZAP có thể bị cắt do giới hạn thời gian (ghi trong `meta.bi_cat_do_het_gio`), khi đó kết quả là "một phần".
+- Chính sách mặc định của ZAP, không tinh chỉnh; Nếu ZAP bị cắt do giới hạn thời gian (ghi trong `meta.bi_cat_do_het_gio`) thì kết quả là "một phần"; lần chạy ngày 14/12 không bị cắt.
 - ZAP không báo `robots.txt` (không phải lỗ hổng theo định nghĩa của ZAP) nên sẽ là FN ở mục này; ghi chú khi phân tích.
-- Thực tế tuần 9: WebScanner chạy 3 lần (kết quả giống hệt), ZAP chỉ 1 lần và chưa xong.
+- Thực tế: WebScanner chạy 3 lần (kết quả giống hệt), ZAP 1 lần; lần đầu (tuần 9) chỉ một phần, lần chạy lại ngày 14/12 trọn vẹn.
 - Ground truth Juice Shop nhỏ (8 mục chính, không có XSS) nên so sánh ở Juice Shop chỉ mang tính mô tả.
 
 ## 6. Cách lặp lại
@@ -85,4 +85,4 @@ Mục đích: kiểm tra từng bước chạy được từ đầu đến cuố
 ## 9. Thay đổi phương pháp ở tuần 9
 - Đã chốt: báo hai precision (mọi phát hiện; chỉ lớp có trong ground truth) cho cả hai công cụ, cài trong `cham_diem.py` (có kiểm thử), thêm bảng theo lớp.
 - Ground truth DVWA thêm 8 mục `bo_sung` sau khi xem tay FP của ZAP (7 trang thiếu mã CSRF, cookie `dvwaSession`), ghi trong `nhat_ky_thay_doi`; chấm lại cả hai công cụ.
-- Giới hạn ZAP thực tế: DVWA đặt 240 phút nhưng dừng tay ở 60% (khoảng 89 phút) vì hết thời gian; Juice Shop giới hạn 10 phút (35%). Kết quả ZAP là một phần.
+- Giới hạn ZAP thực tế: tuần 9 DVWA dừng tay ở 60% (khoảng 89 phút) và Juice Shop bị cắt ở 35% (10 phút), nên kết quả là một phần. Ngày 14/12 chạy lại trọn vẹn với giới hạn 360 phút (DVWA) và 240 phút (Juice Shop), cả hai xong 100%; chính sách vẫn là mặc định.

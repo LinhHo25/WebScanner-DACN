@@ -1,0 +1,3 @@
+02:17:47 active=35% request=1644 canh_bao=178 dang_chay=['Cross Site Scripting (DOM Based) [99%] 285526ms req=858 alerts=0']
+02:22:48 active=35% request=2120 canh_bao=178 dang_chay=['Cross Site Scripting (DOM Based) [99%] 586822ms req=1547 alerts=0']
+02:27:49 active=35% request=2354 canh_bao=178 dang_chay=['Cross Site Scripting (DOM Based) [99%] 888083ms req=1855 alerts=0']

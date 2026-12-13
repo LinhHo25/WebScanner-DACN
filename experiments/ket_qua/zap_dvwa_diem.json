@@ -1,21 +1,21 @@
 {
- "so_phat_hien_sau_gop": 70,
- "dung": 20,
- "fp_ung_vien": 50,
- "TP": 8,
- "FN": 14,
- "TP_bo_sung": 12,
+ "so_phat_hien_sau_gop": 97,
+ "dung": 26,
+ "fp_ung_vien": 71,
+ "TP": 11,
+ "FN": 11,
+ "TP_bo_sung": 15,
  "TP_tuy_chon": 0,
- "precision": 0.2857142857142857,
- "so_phat_hien_trong_lop_gt": 24,
- "dung_trong_lop_gt": 20,
- "precision_trong_lop_gt": 0.8333333333333334,
- "recall": 0.36363636363636365,
- "recall_trong_pham_vi_cong_cu": 0.35294117647058826,
+ "precision": 0.26804123711340205,
+ "so_phat_hien_trong_lop_gt": 30,
+ "dung_trong_lop_gt": 26,
+ "precision_trong_lop_gt": 0.8666666666666667,
+ "recall": 0.5,
+ "recall_trong_pham_vi_cong_cu": 0.5294117647058824,
  "recall_theo_lop": {
   "command_injection": 1.0,
   "csrf": 0.0,
-  "directory_listing": 0.0,
+  "directory_listing": 0.5,
   "exposed_file": 0.0,
   "file_inclusion": 1.0,
   "missing_security_header": 0.6,
@@ -41,10 +41,10 @@
    "fp": 0
   },
   "directory_listing": {
-   "TP": 0,
-   "FN": 6,
-   "phat_hien": 0,
-   "dung": 0,
+   "TP": 3,
+   "FN": 3,
+   "phat_hien": 6,
+   "dung": 6,
    "fp": 0
   },
   "exposed_file": {
@@ -78,9 +78,9 @@
   "other": {
    "TP": 0,
    "FN": 0,
-   "phat_hien": 46,
+   "phat_hien": 67,
    "dung": 0,
-   "fp": 46
+   "fp": 67
   },
   "robots_txt": {
    "TP": 0,
@@ -249,7 +249,7 @@
    "params": [],
    "kind": "chinh",
    "scanner_scope": true,
-   "ket_qua": "FN"
+   "ket_qua": "TP"
   },
   {
    "id": "listingexternal",
@@ -267,7 +267,7 @@
    "params": [],
    "kind": "chinh",
    "scanner_scope": true,
-   "ket_qua": "FN"
+   "ket_qua": "TP"
   },
   {
    "id": "listingdvwa",
@@ -276,7 +276,7 @@
    "params": [],
    "kind": "chinh",
    "scanner_scope": true,
-   "ket_qua": "FN"
+   "ket_qua": "TP"
   },
   {
    "id": "listinghackable",
@@ -422,7 +422,7 @@
    "params": [],
    "kind": "bo_sung",
    "scanner_scope": true,
-   "ket_qua": "-"
+   "ket_qua": "TP_bo_sung"
   },
   {
    "id": "x_listingdvwa_images",
@@ -431,7 +431,7 @@
    "params": [],
    "kind": "bo_sung",
    "scanner_scope": true,
-   "ket_qua": "-"
+   "ket_qua": "TP_bo_sung"
   },
   {
    "id": "x_listingdvwa_includes",
@@ -449,7 +449,7 @@
    "params": [],
    "kind": "bo_sung",
    "scanner_scope": true,
-   "ket_qua": "-"
+   "ket_qua": "TP_bo_sung"
   },
   {
    "id": "x_listinghackable_flags",
@@ -988,27 +988,11 @@
  "danh_sach_fp_ung_vien": [
   {
    "class": "other",
-   "path": "/favicon.ico",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/favicon.ico"
-  },
-  {
-   "class": "other",
-   "path": "/dvwa/css/main.css",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/dvwa/css/main.css"
-  },
-  {
-   "class": "other",
-   "path": "/sitemap.xml",
-   "param": "",
-   "severity": "LOW",
-   "name": "In Page Banner Information Leak",
-   "url": "http://dvwa/sitemap.xml"
+   "path": "/vulnerabilities/brute",
+   "param": "Login",
+   "severity": "INFO",
+   "name": "Authentication Request Identified",
+   "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
   },
   {
    "class": "other",
@@ -1020,43 +1004,11 @@
   },
   {
    "class": "other",
-   "path": "/dvwa/images/logo.png",
+   "path": "/",
    "param": "",
    "severity": "LOW",
    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/dvwa/images/logo.png"
-  },
-  {
-   "class": "other",
-   "path": "/dvwa/js/dvwapage.js",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/dvwa/js/dvwaPage.js"
-  },
-  {
-   "class": "other",
-   "path": "/vulnerabilities/xss_s",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/vulnerabilities/xss_s/"
-  },
-  {
-   "class": "other",
-   "path": "/robots.txt",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/robots.txt"
-  },
-  {
-   "class": "other",
-   "path": "/vulnerabilities/upload",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/vulnerabilities/upload/"
+   "url": "http://dvwa/"
   },
   {
    "class": "other",
@@ -1068,11 +1020,11 @@
   },
   {
    "class": "other",
-   "path": "/vulnerabilities/sqli",
+   "path": "/robots.txt",
    "param": "",
    "severity": "LOW",
    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/vulnerabilities/sqli/"
+   "url": "http://dvwa/robots.txt"
   },
   {
    "class": "other",
@@ -1084,163 +1036,11 @@
   },
   {
    "class": "other",
-   "path": "/vulnerabilities/exec",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/vulnerabilities/exec/"
-  },
-  {
-   "class": "other",
-   "path": "/vulnerabilities/brute",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/vulnerabilities/brute/"
-  },
-  {
-   "class": "other",
-   "path": "/vulnerabilities/weak_id",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/vulnerabilities/weak_id/"
-  },
-  {
-   "class": "other",
-   "path": "/instructions.php",
-   "param": "",
-   "severity": "LOW",
-   "name": "Information Disclosure - Debug Error Messages",
-   "url": "http://dvwa/instructions.php?doc=readme"
-  },
-  {
-   "class": "other",
-   "path": "/about.php",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/about.php"
-  },
-  {
-   "class": "other",
-   "path": "/",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/"
-  },
-  {
-   "class": "other",
    "path": "/vulnerabilities/xss_d",
    "param": "",
    "severity": "LOW",
    "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/vulnerabilities/xss_d/"
-  },
-  {
-   "class": "other",
-   "path": "/vulnerabilities/fi",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/vulnerabilities/fi/?page=include.php"
-  },
-  {
-   "class": "other",
-   "path": "/vulnerabilities/xss_r",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/vulnerabilities/xss_r/"
-  },
-  {
-   "class": "other",
-   "path": "/vulnerabilities/captcha",
-   "param": "https://www.google.com/recaptcha/api.js",
-   "severity": "LOW",
-   "name": "Cross-Domain JavaScript Source File Inclusion",
-   "url": "http://dvwa/vulnerabilities/captcha/"
-  },
-  {
-   "class": "other",
-   "path": "/vulnerabilities/csp",
-   "param": "Content-Security-Policy",
-   "severity": "MEDIUM",
-   "name": "CSP: Failure to Define Directive with No Fallback",
-   "url": "http://dvwa/vulnerabilities/csp/"
-  },
-  {
-   "class": "other",
-   "path": "/vulnerabilities/captcha",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/vulnerabilities/captcha/"
-  },
-  {
-   "class": "other",
-   "path": "/vulnerabilities/csp",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/vulnerabilities/csp/"
-  },
-  {
-   "class": "other",
-   "path": "/docs/dvwa_v1.3.pdf",
-   "param": "",
-   "severity": "LOW",
-   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
-   "url": "http://dvwa/docs/DVWA_v1.3.pdf"
-  },
-  {
-   "class": "other",
-   "path": "/vulnerabilities/xss_s",
-   "param": "btnSign",
-   "severity": "INFO",
-   "name": "User Controllable HTML Element Attribute (Potential XSS)",
-   "url": "http://dvwa/vulnerabilities/xss_s/"
-  },
-  {
-   "class": "other",
-   "path": "/vulnerabilities/javascript",
-   "param": "",
-   "severity": "INFO",
-   "name": "Information Disclosure - Suspicious Comments",
-   "url": "http://dvwa/vulnerabilities/javascript/"
-  },
-  {
-   "class": "other",
-   "path": "/phpinfo.php",
-   "param": "",
-   "severity": "LOW",
-   "name": "Private IP Disclosure",
-   "url": "http://dvwa/phpinfo.php"
-  },
-  {
-   "class": "other",
-   "path": "/dtd/xhtml1-transitional.dtd",
-   "param": "",
-   "severity": "LOW",
-   "name": "In Page Banner Information Leak",
-   "url": "http://dvwa/DTD/xhtml1-transitional.dtd"
-  },
-  {
-   "class": "other",
-   "path": "/vulnerabilities/brute",
-   "param": "Login",
-   "severity": "INFO",
-   "name": "Authentication Request Identified",
-   "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
-  },
-  {
-   "class": "other",
-   "path": "/vulnerabilities/csp/zap",
-   "param": "",
-   "severity": "LOW",
-   "name": "In Page Banner Information Leak",
-   "url": "http://dvwa/vulnerabilities/csp/ZAP"
+   "url": "http://dvwa/vulnerabilities/xss_d/?default"
   },
   {
    "class": "other",
@@ -1260,6 +1060,142 @@
   },
   {
    "class": "other",
+   "path": "/vulnerabilities/captcha",
+   "param": "https://www.google.com/recaptcha/api.js",
+   "severity": "LOW",
+   "name": "Cross-Domain JavaScript Source File Inclusion",
+   "url": "http://dvwa/vulnerabilities/captcha/"
+  },
+  {
+   "class": "other",
+   "path": "/sitemap.xml",
+   "param": "",
+   "severity": "LOW",
+   "name": "In Page Banner Information Leak",
+   "url": "http://dvwa/sitemap.xml"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/brute",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/brute/?Login=Login&password=ZAP&username=ZAP"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/weak_id",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/weak_id/"
+  },
+  {
+   "class": "other",
+   "path": "/instructions.php",
+   "param": "",
+   "severity": "LOW",
+   "name": "Information Disclosure - Debug Error Messages",
+   "url": "http://dvwa/instructions.php"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/fi",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/fi/?page=include.php"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/sqli",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/sqli/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/upload",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/upload/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/exec",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/exec/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/captcha",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/captcha/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/captcha",
+   "param": "Change",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/captcha/"
+  },
+  {
+   "class": "other",
+   "path": "/dvwa/css/main.css",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/dvwa/css/main.css"
+  },
+  {
+   "class": "other",
+   "path": "/favicon.ico",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/favicon.ico"
+  },
+  {
+   "class": "other",
+   "path": "/dvwa/images/logo.png",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/dvwa/images/logo.png"
+  },
+  {
+   "class": "other",
+   "path": "/dvwa/js/dvwapage.js",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/dvwa/js/dvwaPage.js"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/xss_r",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/xss_r/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/csp/zap",
+   "param": "",
+   "severity": "LOW",
+   "name": "In Page Banner Information Leak",
+   "url": "http://dvwa/vulnerabilities/csp/ZAP"
+  },
+  {
+   "class": "other",
    "path": "/vulnerabilities/exec",
    "param": "Submit",
    "severity": "INFO",
@@ -1268,19 +1204,19 @@
   },
   {
    "class": "other",
-   "path": "/vulnerabilities/xss_s",
-   "param": "btnClear",
-   "severity": "INFO",
-   "name": "User Controllable HTML Element Attribute (Potential XSS)",
-   "url": "http://dvwa/vulnerabilities/xss_s/"
+   "path": "/vulnerabilities/csp",
+   "param": "Content-Security-Policy",
+   "severity": "MEDIUM",
+   "name": "CSP: Failure to Define Directive with No Fallback",
+   "url": "http://dvwa/vulnerabilities/csp/"
   },
   {
    "class": "other",
-   "path": "/vulnerabilities/upload",
-   "param": "MAX_FILE_SIZE",
-   "severity": "INFO",
-   "name": "User Controllable HTML Element Attribute (Potential XSS)",
-   "url": "http://dvwa/vulnerabilities/upload/"
+   "path": "/vulnerabilities/csp",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/csp/"
   },
   {
    "class": "other",
@@ -1292,11 +1228,27 @@
   },
   {
    "class": "other",
-   "path": "/vulnerabilities/upload",
-   "param": "Upload",
-   "severity": "INFO",
-   "name": "User Controllable HTML Element Attribute (Potential XSS)",
-   "url": "http://dvwa/vulnerabilities/upload/"
+   "path": "/about.php",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/about.php"
+  },
+  {
+   "class": "other",
+   "path": "/docs/dvwa_v1.3.pdf",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/docs/DVWA_v1.3.pdf"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/xss_s",
+   "param": "",
+   "severity": "LOW",
+   "name": "Server Leaks Version Information via \"Server\" HTTP Response Header Field",
+   "url": "http://dvwa/vulnerabilities/xss_s/"
   },
   {
    "class": "other",
@@ -1308,11 +1260,11 @@
   },
   {
    "class": "other",
-   "path": "/vulnerabilities/csrf",
-   "param": "Change",
-   "severity": "INFO",
-   "name": "User Controllable HTML Element Attribute (Potential XSS)",
-   "url": "http://dvwa/vulnerabilities/csrf/?Change=Change&password_conf=ZAP&password_new=ZAP"
+   "path": "/dtd/xhtml1-transitional.dtd",
+   "param": "",
+   "severity": "LOW",
+   "name": "In Page Banner Information Leak",
+   "url": "http://dvwa/DTD/xhtml1-transitional.dtd"
   },
   {
    "class": "other",
@@ -1324,6 +1276,46 @@
   },
   {
    "class": "other",
+   "path": "/vulnerabilities/xss_s",
+   "param": "btnSign",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/xss_s/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/csrf",
+   "param": "Change",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/csrf/?Change=Change&password_conf=ZAP&password_new=ZAP"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/upload",
+   "param": "MAX_FILE_SIZE",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/upload/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/upload",
+   "param": "Upload",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/upload/"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/xss_s",
+   "param": "btnClear",
+   "severity": "INFO",
+   "name": "User Controllable HTML Element Attribute (Potential XSS)",
+   "url": "http://dvwa/vulnerabilities/xss_s/"
+  },
+  {
+   "class": "other",
    "path": "/vulnerabilities/csp",
    "param": "include",
    "severity": "INFO",
@@ -1332,11 +1324,19 @@
   },
   {
    "class": "other",
-   "path": "/vulnerabilities/captcha",
-   "param": "Change",
+   "path": "/phpinfo.php",
+   "param": "",
+   "severity": "LOW",
+   "name": "Private IP Disclosure",
+   "url": "http://dvwa/phpinfo.php"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/javascript",
+   "param": "",
    "severity": "INFO",
-   "name": "User Controllable HTML Element Attribute (Potential XSS)",
-   "url": "http://dvwa/vulnerabilities/captcha/"
+   "name": "Information Disclosure - Suspicious Comments",
+   "url": "http://dvwa/vulnerabilities/javascript/"
   },
   {
    "class": "other",
@@ -1385,6 +1385,174 @@
    "severity": "HIGH",
    "name": "Cross Site Scripting (DOM Based)",
    "url": "http://dvwa/vulnerabilities/xss_r#jaVasCript:/*-/*`/*\\`/*'/*\"/**/(/* */oNcliCk=alert(5397) )//%0D%0A%0d%0a//</stYle/</titLe/</teXtarEa/</scRipt/--!>\\x3csVg/<sVg/oNloAd=alert(5397)//>\\x3e"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/xss_s",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities/xss_s/"
+  },
+  {
+   "class": "other",
+   "path": "/docs",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/docs"
+  },
+  {
+   "class": "other",
+   "path": "/dvwa",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/dvwa"
+  },
+  {
+   "class": "other",
+   "path": "/dvwa/css",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/dvwa/css"
+  },
+  {
+   "class": "other",
+   "path": "/dvwa/images",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/dvwa/images"
+  },
+  {
+   "class": "other",
+   "path": "/dvwa/js",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/dvwa/js"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities"
+  },
+  {
+   "class": "other",
+   "path": "/phpinfo.php",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/phpinfo.php"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/brute",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities/brute"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/captcha",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities/captcha"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/csp",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities/csp"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/csrf",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities/csrf"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/exec",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities/exec"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/javascript",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities/javascript"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/sqli",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities/sqli"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/sqli_blind",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities/sqli_blind"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/upload",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities/upload"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/weak_id",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities/weak_id"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/xss_d",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities/xss_d"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/xss_r",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities/xss_r"
+  },
+  {
+   "class": "other",
+   "path": "/vulnerabilities/fi",
+   "param": "Header User-Agent",
+   "severity": "INFO",
+   "name": "User Agent Fuzzer",
+   "url": "http://dvwa/vulnerabilities/fi"
   }
  ]
 }

@@ -1,0 +1,19 @@
+Khởi động ZAP...
+ZAP 2.17.1
+Spider...
+  spider: 0%  (02:12:25)
+  spider: 90%  (02:12:30)
+  spider: 98%  (02:12:35)
+  spider: 100%  (02:12:45)
+Active scan... (luồng/máy chủ: 48 )
+  active: 0%  (02:12:45)
+  active: 11%  (02:12:50)
+  active: 22%  (02:12:55)
+  active: 34%  (02:13:05)
+  active: 35%  (02:14:26)
+  active: 41%  (02:28:59)
+  active: 56%  (02:29:04)
+  active: 62%  (02:29:09)
+  active: 92%  (02:29:14)
+  active: 100%  (02:30:30)
+Đã lưu E:\DoAnCN\WebScanner\experiments\ket_qua\zap_juiceshop_raw.json: 202 cảnh báo, 95 URL, 1111.2s, bị cắt: {'spider': False, 'active': False}
