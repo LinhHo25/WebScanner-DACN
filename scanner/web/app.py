@@ -15,6 +15,7 @@ from flask import (
 )
 
 from ..checks import AVAILABLE_CHECKS
+from ..grouping import group_findings
 from ..report import SEVERITY_ORDER, TYPE_TITLES, render_html, render_pdf
 from ..scope import compile_exclude, is_lab_target
 from ..storage import ScanStore
@@ -219,26 +220,27 @@ def create_app(db_path: str | None = None, secret_key: str | None = None) -> Fla
     @app.get("/scans/<int:scan_id>")
     def scan_page(scan_id: int):
         scan = _load(scan_id)
-        counts = {s: 0 for s in SEVERITY_ORDER}
-        for f in scan["findings"]:
-            counts[f["severity"]] = counts.get(f["severity"], 0) + 1
-        findings = sorted(scan["findings"], key=lambda f: (
-            SEVERITY_ORDER.index(f["severity"]) if f["severity"] in SEVERITY_ORDER else 99, f["type"], f["url"]))
-        type_counts: dict[str, int] = {}
-        for f in findings:
-            type_counts[f["type"]] = type_counts.get(f["type"], 0) + 1
-        types = sorted(type_counts)
-        # nhóm theo loại: số lượng và mức cao nhất của từng loại, loại nghiêm trọng nhất đứng trước
+        # gộp ở tầng hiển thị: cảnh báo cùng một vấn đề thành một dòng (số liệu thô trong CSDL không đổi)
+        issues = group_findings(scan["findings"])
+        counts = {s: 0 for s in SEVERITY_ORDER}  # số vấn đề theo mức
+        warn_counts = {s: 0 for s in SEVERITY_ORDER}  # số cảnh báo theo mức
+        for g in issues:
+            counts[g["severity"]] = counts.get(g["severity"], 0) + 1
+            warn_counts[g["severity"]] = warn_counts.get(g["severity"], 0) + g["count"]
+        by_type: dict[str, dict] = {}
+        for g in issues:  # issues đã sắp nặng trước nên phần tử đầu của mỗi loại mang mức cao nhất
+            t = by_type.setdefault(g["type"], {"type": g["type"], "issues": 0, "count": 0, "top": g["severity"]})
+            t["issues"] += 1
+            t["count"] += g["count"]
+        types = sorted(by_type)
         type_summary = sorted(
-            ({"type": t, "count": n,
-              "top": min((f["severity"] for f in findings if f["type"] == t),
-                         key=lambda sv: SEVERITY_ORDER.index(sv) if sv in SEVERITY_ORDER else 99)}
-             for t, n in type_counts.items()),
+            by_type.values(),
             key=lambda d: (SEVERITY_ORDER.index(d["top"]) if d["top"] in SEVERITY_ORDER else 99, -d["count"], d["type"]),
         )
         forms = [(p["url"], fm) for p in scan["pages"] for fm in p["forms"]]
         return render_template(
-            "scan.html", scan=scan, counts=counts, findings=findings, types=types, type_summary=type_summary,
+            "scan.html", scan=scan, counts=counts, warn_counts=warn_counts, issues=issues,
+            total_warnings=len(scan["findings"]), types=types, type_summary=type_summary,
             severities=SEVERITY_ORDER, forms=forms,
             check_names=[c for c in scan.get("checks", "").split(",") if c],
         )

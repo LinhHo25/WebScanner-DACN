@@ -20,32 +20,33 @@
 </div>
 
 <h2>Tổng hợp theo mức độ</h2>
+<p class="hint">Mỗi ô đếm <b>số vấn đề</b> (các cảnh báo cùng loại, cùng tham số/header, cùng mức đã gộp thành một); số cảnh báo thô ghi bên dưới.</p>
 <div class="cards">
   {% for sev in severities %}
-  <div class="sevcard {{ sev | sev_class }}" data-sev="{{ sev }}"><div class="n">{{ counts[sev] }}</div><div>{{ sev }}</div></div>
+  <div class="sevcard {{ sev | sev_class }}" data-sev="{{ sev }}"><div class="n">{{ counts[sev] }}</div><div>{{ sev }}</div><div class="sub">vấn đề ({{ warn_counts[sev] }} cảnh báo)</div></div>
   {% endfor %}
 </div>
 
 {% if type_summary %}
 <h2>Tổng hợp theo loại</h2>
 <table class="tbl" id="type-summary">
-  <thead><tr><th>Loại</th><th>Mức cao nhất</th><th class="num">Số phát hiện</th></tr></thead>
+  <thead><tr><th>Loại</th><th>Mức cao nhất</th><th class="num">Số vấn đề</th><th class="num">Số cảnh báo</th></tr></thead>
   <tbody>
   {% for t in type_summary %}
   <tr class="type-row" data-type="{{ t.type }}"><td>{{ t.type | type_title }}</td>
-      <td><span class="badge {{ t.top | sev_class }}">{{ t.top }}</span></td><td class="num">{{ t.count }}</td></tr>
+      <td><span class="badge {{ t.top | sev_class }}">{{ t.top }}</span></td><td class="num">{{ t.issues }}</td><td class="num">{{ t.count }}</td></tr>
   {% endfor %}
   </tbody>
 </table>
-<p class="hint">Bấm vào một dòng (hoặc một thẻ mức độ ở trên) để lọc bảng phát hiện bên dưới; bấm lần nữa để bỏ lọc.</p>
+<p class="hint">Bấm vào một dòng (hoặc một thẻ mức độ ở trên) để lọc bảng vấn đề bên dưới; bấm lần nữa để bỏ lọc.</p>
 {% endif %}
 
-<h2>Phát hiện ({{ findings | length }})</h2>
-{% if findings %}
+<h2>Phát hiện ({{ issues | length }} vấn đề, {{ total_warnings }} cảnh báo)</h2>
+{% if issues %}
 <div class="filters" id="filters">
   <label>Mức độ
     <select id="f-sev"><option value="">Tất cả</option>
-      {% for sev in severities %}{% if counts[sev] %}<option value="{{ sev }}">{{ sev }} ({{ counts[sev] }})</option>{% endif %}{% endfor %}
+      {% for sev in severities %}{% if counts[sev] %}<option value="{{ sev }}">{{ sev }} ({{ counts[sev] }} vấn đề)</option>{% endif %}{% endfor %}
     </select></label>
   <label>Loại
     <select id="f-type"><option value="">Tất cả</option>
@@ -55,19 +56,28 @@
     <input type="text" id="f-text" placeholder="URL, tham số, mô tả..."></label>
   <span class="muted" id="f-count"></span>
 </div>
+<p class="hint">Mỗi dòng là một vấn đề; bấm &ldquo;Xem cảnh báo&rdquo; để mở danh sách URL, bằng chứng và cách khắc phục.</p>
 <table class="tbl" id="findings">
-  <thead><tr><th>Mức</th><th>Loại</th><th>URL</th><th>Tham số</th><th>Chi tiết</th></tr></thead>
+  <thead><tr><th>Mức</th><th>Loại</th><th>Tham số / header</th><th class="num">Số cảnh báo</th><th>Chi tiết</th></tr></thead>
   <tbody>
-  {% for f in findings %}
-  <tr data-sev="{{ f.severity }}" data-type="{{ f.type }}">
-    <td><span class="badge {{ f.severity | sev_class }}">{{ f.severity }}</span></td>
-    <td>{{ f.type | type_title }}</td>
-    <td class="url">{{ f.url }}</td>
-    <td>{{ f.param }}</td>
+  {% for g in issues %}
+  <tr data-sev="{{ g.severity }}" data-type="{{ g.type }}">
+    <td><span class="badge {{ g.severity | sev_class }}">{{ g.severity }}</span></td>
+    <td>{{ g.type | type_title }}</td>
+    <td>{{ g.param }}{% if g.detail %} <span class="muted">(thiếu {{ g.detail }})</span>{% endif %}{% if g.origin %}<div class="muted url">{{ g.origin }}</div>{% endif %}</td>
+    <td class="num">{{ g.count }}</td>
     <td>
-      <details><summary>{{ f.description }}</summary>
-        {% if f.evidence %}<div class="lbl">Bằng chứng</div><pre class="evidence">{{ f.evidence }}</pre>{% endif %}
-        <div class="lbl">Khuyến nghị</div><div>{{ f.recommendation }}</div>
+      <details><summary>{{ g.descriptions[0] if g.descriptions else 'Xem cảnh báo' }} &mdash; xem {{ g.count }} cảnh báo</summary>
+        {% for d in g.descriptions[1:] %}<div>{{ d }}</div>{% endfor %}
+        {% if g.common_evidence %}<div class="lbl">Bằng chứng (chung)</div><pre class="evidence">{{ g.common_evidence }}</pre>{% endif %}
+        <div class="lbl">URL bị ảnh hưởng ({{ g.count }})</div>
+        <ul class="warnlist">
+        {% for f in g.findings %}
+          <li><span class="url">{{ f.url }}</span>
+            {% if not g.common_evidence and f.evidence %}<pre class="evidence">{{ f.evidence }}</pre>{% endif %}</li>
+        {% endfor %}
+        </ul>
+        {% for r in g.recommendations %}<div class="lbl">Khuyến nghị</div><div>{{ r }}</div>{% endfor %}
       </details>
     </td>
   </tr>

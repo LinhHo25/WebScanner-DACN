@@ -149,7 +149,7 @@ và bị giới hạn số request (`--max-requests`).
   phpinfo, directory listing, thiếu header; bỏ sót XSS DOM (listing `/external/` đã được sửa ở tuần 8). Juice Shop là SPA nên crawler HTML chỉ thấy trang gốc;
   lỗi API chỉ phát hiện được khi cung cấp thủ công `--seed-url`. So sánh với OWASP ZAP (ZAP chạy trọn vẹn ngày 14/12/2026): trên DVWA Low WebScanner đạt recall 68,2% và precision 100% (ground truth nhóm lập, nên thiên lệch); ZAP đạt recall 50,0% và precision 26,8% (86,7% nếu chỉ tính các lớp có trong ground truth), rộng hơn về lớp lỗ hổng nhưng Active Scan mất 105 phút so với khoảng 77 giây; xem `experiments/KET_QUA_THUC_NGHIEM.md`.
 - Web UI chưa có đăng nhập/phân quyền (chỉ nghe 127.0.0.1, một người dùng); trạng thái tiến trình nằm trong bộ nhớ nên mất khi tắt máy chủ (kết quả đã lưu vẫn còn). PDF dựng bằng xhtml2pdf nên bố cục đơn giản hơn bản HTML.
-- Crawler chưa đăng nhập tự động (dùng `--cookie`), chưa chạy JavaScript (`--js-discovery` chỉ tìm đường dẫn trong mã script). Với `--js-discovery`, mỗi endpoint API là một trang nên cảnh báo thiếu header lặp lại nhiều lần.
+- Crawler chưa đăng nhập tự động (dùng `--cookie`), chưa chạy JavaScript (`--js-discovery` chỉ tìm đường dẫn trong mã script). Với `--js-discovery`, mỗi endpoint API là một trang nên plugin `headers` vẫn sinh một cảnh báo thô cho mỗi trang; Web UI, báo cáo HTML/PDF và đầu ra CLI gộp các cảnh báo cùng origin, loại, tham số/header và mức độ thành một vấn đề (ví dụ 73 cảnh báo thành 5 vấn đề trên Juice Shop), bấm vào vấn đề mới xem danh sách URL (PDF in sẵn danh sách). Việc gộp chỉ ở tầng hiển thị (`scanner/grouping.py`); finding thô, CSDL và JSON giữ nguyên nên số liệu thực nghiệm không đổi.
 
 ## Chuẩn bị demo và thực nghiệm
 

@@ -1,4 +1,4 @@
-// Lọc bảng phát hiện theo mức độ, loại và từ khóa (chạy hoàn toàn ở trình duyệt).
+// Lọc bảng vấn đề (mỗi dòng là một nhóm cảnh báo) theo mức độ, loại và từ khóa (chạy hoàn toàn ở trình duyệt).
 (function () {
   var table = document.getElementById("findings");
   if (!table) return;
@@ -18,7 +18,7 @@
       tr.style.display = ok ? "" : "none";
       if (ok) shown++;
     });
-    count.textContent = "Hiển thị " + shown + "/" + rows.length;
+    count.textContent = "Hiển thị " + shown + "/" + rows.length + " vấn đề";
   }
   // bấm dòng của bảng "Tổng hợp theo loại" hoặc thẻ mức độ để đặt bộ lọc tương ứng (bấm lại để bỏ)
   function toggle(select, value) {

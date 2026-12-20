@@ -51,24 +51,25 @@ pre.evidence { background-color: #f3f5f7; border: 1px solid #d9e0e6; padding: 4p
 
 <h2>1. Tổng quan kết quả</h2>
 <p>Đã crawl <b>{{ pages | length }}</b> trang, tìm thấy <b>{{ forms | length }}</b> form và ghi nhận
-<b>{{ total_findings }}</b> phát hiện.</p>
+<b>{{ total_issues }}</b> vấn đề (<b>{{ total_findings }}</b> cảnh báo). Các cảnh báo cùng một vấn đề (cùng loại,
+cùng tham số/header, cùng mức) đã được gộp thành một dòng; trong đó liệt kê từng URL bị ảnh hưởng.</p>
 
 <h3>Theo mức độ nghiêm trọng</h3>
 <table>
-  <tr><th>Mức độ</th><th class="num">Số phát hiện</th></tr>
-  {% for sev, n in severity_counts %}
-  <tr><td><span class="badge sev-{{ sev }}">{{ sev }}</span></td><td class="num">{{ n }}</td></tr>
+  <tr><th>Mức độ</th><th class="num">Số vấn đề</th><th class="num">Số cảnh báo</th></tr>
+  {% for sev, n_issues, n in severity_rows %}
+  <tr><td><span class="badge sev-{{ sev }}">{{ sev }}</span></td><td class="num">{{ n_issues }}</td><td class="num">{{ n }}</td></tr>
   {% endfor %}
 </table>
 
 <h3>Theo loại lỗ hổng</h3>
 {% if groups %}
 <table>
-  <tr><th>Loại</th><th>Mức cao nhất</th><th class="num">Số phát hiện</th></tr>
+  <tr><th>Loại</th><th>Mức cao nhất</th><th class="num">Số vấn đề</th><th class="num">Số cảnh báo</th></tr>
   {% for g in groups %}
   <tr><td>{{ g.title }} <span class="sub">({{ g.type }})</span></td>
       <td><span class="badge sev-{{ g.top_severity }}">{{ g.top_severity }}</span></td>
-      <td class="num">{{ g.findings | length }}</td></tr>
+      <td class="num">{{ g.issues | length }}</td><td class="num">{{ g.findings | length }}</td></tr>
   {% endfor %}
 </table>
 {% else %}
@@ -82,16 +83,34 @@ pre.evidence { background-color: #f3f5f7; border: 1px solid #d9e0e6; padding: 4p
 
 <h2>2. Chi tiết các phát hiện</h2>
 {% for g in groups %}
-<h3>{{ loop.index }}. {{ g.title }} ({{ g.findings | length }})</h3>
-  {% for f in g.findings %}
+<h3>{{ loop.index }}. {{ g.title }} ({{ g.issues | length }} vấn đề, {{ g.findings | length }} cảnh báo)</h3>
+  {% for i in g.issues %}
   <div class="finding">
-    <span class="badge sev-{{ f.severity }}">{{ f.severity }}</span>
-    <b>{{ g.title }}</b>{% if f.param %} - tham số/đối tượng: <b>{{ f.param }}</b>{% endif %}
-    <div class="meta">URL: {{ f.url | wrap_long if pdf else f.url }}</div>
-    <div>{{ f.description }}</div>
-    {% if f.evidence %}<div><b>Bằng chứng:</b></div>
-    <pre class="evidence">{{ f.evidence | wrap_long if pdf else f.evidence }}</pre>{% endif %}
-    <div class="rec"><b>Khuyến nghị:</b> {{ f.recommendation }}</div>
+    <span class="badge sev-{{ i.severity }}">{{ i.severity }}</span>
+    <b>{{ g.title }}</b>{% if i.param %} - tham số/đối tượng: <b>{{ i.param }}</b>{% endif %}{% if i.detail %} (thiếu {{ i.detail }}){% endif %}
+    <div class="meta">{{ i.count }} cảnh báo{% if i.origin %} trên {{ i.origin }}{% endif %}</div>
+    {% for d in i.descriptions %}<div>{{ d }}</div>{% endfor %}
+    {% if i.common_evidence %}<div><b>Bằng chứng:</b></div>
+    <pre class="evidence">{{ i.common_evidence | wrap_long if pdf else i.common_evidence }}</pre>{% endif %}
+    {% if pdf %}
+    <div><b>Các cảnh báo ({{ i.count }}):</b></div>
+    <ul>
+      {% for f in i.findings %}
+      <li>{{ f.url | wrap_long if pdf else f.url }}
+        {% if not i.common_evidence and f.evidence %}<pre class="evidence">{{ f.evidence | wrap_long if pdf else f.evidence }}</pre>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <details open><summary><b>Các cảnh báo ({{ i.count }})</b></summary>
+    <ul>
+      {% for f in i.findings %}
+      <li>{{ f.url | wrap_long if pdf else f.url }}
+        {% if not i.common_evidence and f.evidence %}<pre class="evidence">{{ f.evidence | wrap_long if pdf else f.evidence }}</pre>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    </details>
+    {% endif %}
+    {% for r in i.recommendations %}<div class="rec"><b>Khuyến nghị:</b> {{ r }}</div>{% endfor %}
   </div>
   {% endfor %}
 {% else %}

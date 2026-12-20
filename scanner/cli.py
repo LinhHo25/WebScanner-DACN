@@ -21,6 +21,7 @@ from pathlib import Path
 from . import USER_AGENT, __version__
 from .checks import AVAILABLE_CHECKS, ActiveCheck, checks_by_name, default_checks
 from .engine import Engine, ScanResult
+from .grouping import group_findings
 from .http_client import HttpClient
 from .report import write_report
 from .scope import compile_exclude, is_lab_target
@@ -134,15 +135,30 @@ def print_result(result: ScanResult, out=None) -> None:
         w(f"  {f.method} {f.action}  <- {page_url}")
         w(f"      ô nhập: {fields}")
     w()
-    w(f"== Phát hiện ({len(result.findings)}) ==")
-    for f in result.findings:
-        w(f"  [{f.severity.value}] {f.type} | {f.param} | {f.url}")
-        w(f"      {f.description}")
+    print_issues([f.to_dict() for f in result.findings], w)
     if result.findings:
         w()
         w("Tổng hợp theo mức độ: " + summarize(f.severity.value for f in result.findings))
     for err in result.errors:
         w(f"! {err}")
+
+
+MAX_URLS_PER_ISSUE = 3  # số URL in ra cho mỗi vấn đề (phần còn lại ghi "... và N URL nữa")
+
+
+def print_issues(findings: list[dict], w) -> None:
+    """In phát hiện theo vấn đề (đã gộp), mỗi vấn đề kèm số cảnh báo và vài URL đầu. JSON không bị ảnh hưởng."""
+    issues = group_findings(findings)
+    w(f"== Phát hiện ({len(issues)} vấn đề, {len(findings)} cảnh báo) ==" if findings else "== Phát hiện (0) ==")
+    for g in issues:
+        extra = f" (thiếu {g['detail']})" if g["detail"] else ""
+        w(f"  [{g['severity']}] {g['type']} | {g['param']}{extra} | {g['count']} cảnh báo")
+        if g["descriptions"]:
+            w(f"      {g['descriptions'][0]}")
+        for f in g["findings"][:MAX_URLS_PER_ISSUE]:
+            w(f"      - {f['url']}")
+        if g["count"] > MAX_URLS_PER_ISSUE:
+            w(f"      ... và {g['count'] - MAX_URLS_PER_ISSUE} cảnh báo nữa")
 
 
 def summarize(severities) -> str:
@@ -163,10 +179,7 @@ def print_saved_scan(scan: dict, out) -> None:
     for p in scan["pages"]:
         w(f"  [{p['status_code']}] depth={p['depth']} {p['url']}  (form: {len(p['forms'])})")
     w()
-    w(f"== Phát hiện ({len(scan['findings'])}) ==")
-    for f in scan["findings"]:
-        w(f"  [{f['severity']}] {f['type']} | {f['param']} | {f['url']}")
-        w(f"      {f['description']}")
+    print_issues(scan["findings"], w)
     if scan["findings"]:
         w()
         w("Tổng hợp theo mức độ: " + summarize(f["severity"] for f in scan["findings"]))

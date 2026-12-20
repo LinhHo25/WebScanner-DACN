@@ -19,6 +19,7 @@ from markupsafe import Markup
 
 from . import USER_AGENT, __version__
 from .engine import ScanResult
+from .grouping import group_findings
 
 log = logging.getLogger(__name__)
 
@@ -109,14 +110,20 @@ def build_context(source: dict | ScanResult, checks: list[str] | None = None) ->
     for f in findings:
         counts[f["severity"]] = counts.get(f["severity"], 0) + 1
 
+    # gộp ở tầng hiển thị: các cảnh báo cùng một vấn đề thành một dòng (xem scanner/grouping.py)
+    issues = group_findings(findings)
+    issue_counts = {s: 0 for s in SEVERITY_ORDER}
+    for i in issues:
+        issue_counts[i["severity"]] = issue_counts.get(i["severity"], 0) + 1
+
     groups: dict[str, dict] = {}
-    for f in findings:
-        g = groups.setdefault(f["type"], {
-            "type": f["type"], "title": TYPE_TITLES.get(f["type"], f["type"]),
-            "findings": [], "top_severity": f["severity"],
+    for i in issues:  # issues đã sắp nặng trước nên nhóm đầu tiên của mỗi loại mang mức cao nhất
+        g = groups.setdefault(i["type"], {
+            "type": i["type"], "title": TYPE_TITLES.get(i["type"], i["type"]),
+            "findings": [], "issues": [], "top_severity": i["severity"],
         })
-        g["findings"].append(f)
-    # nhóm có mức cao nhất đứng trước (findings đã sắp theo mức giảm dần)
+        g["issues"].append(i)
+        g["findings"].extend(i["findings"])
     group_list = sorted(groups.values(), key=lambda g: (-SEVERITY_RANK.get(g["top_severity"], 0), g["type"]))
 
     pages = scan.get("pages", [])
@@ -142,7 +149,10 @@ def build_context(source: dict | ScanResult, checks: list[str] | None = None) ->
         "config": cfg,
         "findings": findings,
         "total_findings": len(findings),
+        "total_issues": len(issues),
+        "issues": issues,
         "severity_counts": [(s, counts[s]) for s in SEVERITY_ORDER],
+        "severity_rows": [(s, issue_counts[s], counts[s]) for s in SEVERITY_ORDER],
         "groups": group_list,
         "pages": pages,
         "forms": forms,
